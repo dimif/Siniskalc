@@ -214,19 +214,7 @@
         /// <returns>The module of the game, or <see langword="null"/>.</returns>
         public IGameModule<IObservableGameEditor>? Recognize(string filePath)
         {
-            try
-            {
-                var head = new byte[this.modules.Max(m => m.HeadLength)];
-                using var stream = System.IO.File.OpenRead(filePath);
-                var read = stream.Read(head, 0, head.Length);
-                return this.modules.FirstOrDefault(m => m.IsOwnSavefile(filePath, head.AsSpan(0, Math.Min(read, m.HeadLength))));
-            }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-            {
-                // The editor that is shown tells the user why the file cannot be opened.
-                Logger.LogDebug(ex, "Could not read {File} to find its game", System.IO.Path.GetFileName(filePath));
-                return null;
-            }
+            return this.modules.Recognize(filePath);
         }
 
         /// <summary>

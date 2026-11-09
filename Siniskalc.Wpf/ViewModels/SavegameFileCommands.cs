@@ -158,7 +158,7 @@
                 return null;
             }
 
-            this.recentFiles.Add(path);
+            this.recentFiles.Add(shell.CurrentModule.Id, path);
             return path;
         }
 
@@ -240,7 +240,7 @@
                 return null;
             }
 
-            this.recentFiles.Add(path);
+            this.recentFiles.Add(shell.CurrentModule.Id, path);
             return path;
         }
 

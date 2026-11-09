@@ -9,9 +9,20 @@
     public interface IGameModule<out TEditor>
     {
         /// <summary>
+        /// Gets the stable identifier of the game, such as <c>homm3</c>. It keys what the settings keep per game (the recent files), so it
+        /// never changes once released, and no two games share one.
+        /// </summary>
+        string Id { get; }
+
+        /// <summary>
         /// Gets what the game is called, for the title of the window.
         /// </summary>
         string Name { get; }
+
+        /// <summary>
+        /// Gets the short name of the game, such as <c>HoMM3</c>, for the headers of the recent files menu.
+        /// </summary>
+        string ShortName { get; }
 
         /// <summary>
         /// Gets the file types to offer when opening a savefile of the game, as a Windows file dialog filter entry (<c>"*.GM1;*.GM2"</c>, no

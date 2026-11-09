@@ -25,7 +25,13 @@
         }
 
         /// <inheritdoc/>
+        public string Id => "homm2";
+
+        /// <inheritdoc/>
         public string Name => "Heroes of Might and Magic II";
+
+        /// <inheritdoc/>
+        public string ShortName => "HoMM2";
 
         /// <inheritdoc/>
         public string OpenPattern => "*.GM?;*.GX?";

@@ -29,7 +29,7 @@ The portable ZIP does not register file associations with Windows.
 ## Open, edit, save
 
 1. **File > Open** (Ctrl+O) and pick a savegame.
-   **File > Recent** lists the last ones.
+   **File > Recent** lists the last ones of each game, under the name of the game; each list has its own **Clear list**, and **Clear all** empties every list.
 2. Pick what to edit in the tree on the left.
    The tree shows the game, then one node per player, each with its heroes, towns, mines and dwellings, then **Neutral** and the **Map**.
    Below **Mines** the mines are grouped by the resource they give (Gold, Wood, ...), and below **Dwellings** (HoMM3) the dwellings are grouped by the faction of their creature, so `Red > Mines > Gold` holds the gold mines Red owns.

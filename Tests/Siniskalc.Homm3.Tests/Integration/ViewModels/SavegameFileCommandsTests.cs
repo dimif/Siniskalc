@@ -65,7 +65,7 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
 
             Assert.That(status, Is.EqualTo(Save));
             Assert.That(this.shell.IsGameLoaded, Is.True);
-            Assert.That(this.recent.Entries, Is.EqualTo(new[] { Save }));
+            Assert.That(this.recent.GetEntries(this.shell.CurrentModule.Id), Is.EqualTo(new[] { Save }));
         }
 
         [Test]
@@ -89,20 +89,20 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
 
             this.messages.Verify(m => m.ShowError(It.IsAny<string>(), It.Is<string>(message => !message.StartsWith("Failed to"))), Times.Once);
             this.messages.VerifyNoOtherCalls();
-            Assert.That(this.recent.Entries, Is.Empty);
+            Assert.That(this.recent.GetEntries(this.shell.CurrentModule.Id), Is.Empty);
         }
 
         [Test]
         public void ARecentFileThatIsGoneIsTakenOffTheList()
         {
             var path = Path.Combine(this.folder, "gone.GM1");
-            this.recent.Add(path);
+            this.recent.Add(this.shell.CurrentModule.Id, path);
 
             Assert.That(this.commands.OpenRecent(this.shell, path), Is.Null);
 
             this.messages.Verify(m => m.ShowWarning(It.IsAny<string>(), It.IsAny<string>()), Times.Once);
             this.messages.VerifyNoOtherCalls();
-            Assert.That(this.recent.Entries, Is.Empty);
+            Assert.That(this.recent.GetEntries(this.shell.CurrentModule.Id), Is.Empty);
         }
 
         [Test]
@@ -116,7 +116,7 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
             Assert.That(this.asked, Is.EqualTo(1));
             Assert.That(this.commands.Save(this.shell), Is.EqualTo(path));
             Assert.That(this.asked, Is.EqualTo(1));
-            Assert.That(this.recent.Entries, Is.EqualTo(new[] { path }));
+            Assert.That(this.recent.GetEntries(this.shell.CurrentModule.Id), Is.EqualTo(new[] { path }));
         }
 
         [Test]
@@ -129,7 +129,7 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
 
             this.messages.Verify(m => m.ShowError(It.IsAny<string>(), It.Is<string>(message => message.StartsWith("Failed to save game"))), Times.Once);
             this.messages.VerifyNoOtherCalls();
-            Assert.That(this.recent.Entries, Is.Empty);
+            Assert.That(this.recent.GetEntries(this.shell.CurrentModule.Id), Is.Empty);
         }
 
         [Test]

@@ -8,13 +8,19 @@ namespace Siniskalc.Wpf.ViewModels
         /// <summary>A recent file; picking it opens the file.</summary>
         File,
 
-        /// <summary>The note that there are no recent files; it cannot be picked.</summary>
+        /// <summary>The note that a game has no recent files; it cannot be picked.</summary>
         Empty,
 
         /// <summary>A line between groups of items.</summary>
         Separator,
 
-        /// <summary>The command that empties the list.</summary>
+        /// <summary>The command that empties the list of one game.</summary>
         Clear,
+
+        /// <summary>The name of a game, above its files; it cannot be picked.</summary>
+        Header,
+
+        /// <summary>The command that empties the list of every game.</summary>
+        ClearAll,
     }
 }

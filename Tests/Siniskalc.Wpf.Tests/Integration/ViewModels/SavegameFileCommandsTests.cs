@@ -51,7 +51,7 @@ namespace Siniskalc.Wpf.Tests.Integration.ViewModels
             Assert.That(this.shell.CurrentModule, Is.SameAs(module));
             Assert.That(module.Editor.Loaded, Is.EqualTo(new[] { path }));
             Assert.That(this.shell.IsGameLoaded, Is.True);
-            this.recentFiles.Verify(r => r.Add(path), Times.Once);
+            this.recentFiles.Verify(r => r.Add(module.Id, path), Times.Once);
             this.dialogs.VerifyNoOtherCalls();
             this.messages.VerifyNoOtherCalls();
         }
@@ -68,7 +68,7 @@ namespace Siniskalc.Wpf.Tests.Integration.ViewModels
             Assert.That(opened, Is.Null);
             Assert.That(this.shell.IsGameLoaded, Is.False);
             this.messages.Verify(m => m.ShowError("Load Game Error", "Failed to load game: not a savegame"), Times.Once);
-            this.recentFiles.Verify(r => r.Add(It.IsAny<string>()), Times.Never);
+            this.recentFiles.Verify(r => r.Add(It.IsAny<string>(), It.IsAny<string>()), Times.Never);
             this.dialogs.VerifyNoOtherCalls();
         }
     }

@@ -123,7 +123,7 @@
                 TestApplication.Ensure();
 
                 var window = new ShellWindow(
-                    new RecentFilesMenuViewModel(this.services.RecentFiles),
+                    new RecentFilesMenuViewModel(this.services.RecentFiles, this.shell.Modules),
                     new ShellUrlLauncher(_ => { }),
                     this.services.About,
                     this.services.Help,

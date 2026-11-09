@@ -38,12 +38,27 @@ namespace Siniskalc.Wpf.Tests.ViewModels
         }
 
         [TestCase(RecentMenuItemKind.Empty, false)]
+        [TestCase(RecentMenuItemKind.Header, false)]
         [TestCase(RecentMenuItemKind.File, true)]
         [TestCase(RecentMenuItemKind.Clear, true)]
+        [TestCase(RecentMenuItemKind.ClearAll, true)]
         [TestCase(RecentMenuItemKind.Separator, true)]
-        public void EveryEntryCanBeChosenExceptTheOneThatSaysTheListIsEmpty(RecentMenuItemKind kind, bool expected)
+        public void EveryEntryCanBeChosenExceptTheNoteThatAListIsEmptyAndTheNameOfAGame(RecentMenuItemKind kind, bool expected)
         {
             Assert.That(new RecentMenuItemViewModel(kind, string.Empty).IsEnabled, Is.EqualTo(expected));
+        }
+
+        [Test]
+        public void ACommandMadeDisabledCannotBeChosen()
+        {
+            Assert.That(new RecentMenuItemViewModel(RecentMenuItemKind.Clear, "_Clear list", isEnabled: false).IsEnabled, Is.False);
+        }
+
+        [Test]
+        public void OnlyTheNameOfAGameIsAHeader()
+        {
+            Assert.That(new RecentMenuItemViewModel(RecentMenuItemKind.Header, "HoMM3").IsHeader, Is.True);
+            Assert.That(new RecentMenuItemViewModel(RecentMenuItemKind.File, "a").IsHeader, Is.False);
         }
     }
 }

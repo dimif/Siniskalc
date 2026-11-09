@@ -17,9 +17,15 @@
         private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
 
         /// <summary>
-        /// Gets or sets a list of recently loaded files.
+        /// Gets or sets the recent files from before each game had its own list. It is only read, once, by <see cref="RecentFilesMigration"/>,
+        /// which moves its paths to <see cref="RecentFilesByGame"/> and empties it.
         /// </summary>
         public List<string> RecentFiles { get; set; } = [];
+
+        /// <summary>
+        /// Gets or sets the recently loaded files of each game, the most recent first, by the id of the game.
+        /// </summary>
+        public Dictionary<string, List<string>> RecentFilesByGame { get; set; } = [];
 
         /// <summary>
         /// Gets or sets a value indicating whether a copy of a savefile is kept before it is replaced. On by default.

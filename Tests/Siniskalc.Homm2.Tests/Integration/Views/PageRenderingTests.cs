@@ -44,7 +44,7 @@
             shell.LoadGame(Saves.BrokenAllianceSave(24));
             var editor = (Homm2EditorViewModel)shell.Editor;
             var window = new ShellWindow(
-                new RecentFilesMenuViewModel(services.RecentFiles),
+                new RecentFilesMenuViewModel(services.RecentFiles, shell.Modules),
                 new ShellUrlLauncher(_ => { }),
                 services.About,
                 services.Help,

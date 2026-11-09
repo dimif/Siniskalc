@@ -1,5 +1,6 @@
 ﻿namespace Siniskalc
 {
+    using System.Collections.Generic;
     using System.Diagnostics;
     using System.Reflection;
     using System.Runtime.InteropServices;
@@ -65,6 +66,10 @@
             var homm3 = new Homm3ModuleFactory(heroNameEncoding, backup, bytesPatcher, banishingText, service => service, definitions);
             var homm2 = new H2Runtime.Homm2ModuleFactory(backup, bytesPatcher, banishingText, definitions);
 
+            // The order of the games is the order of their groups in the recent files menu; the first takes the old recent files no game recognises.
+            IReadOnlyList<IGameModule<object>> modules = [homm3.Module, homm2.Module];
+            new RecentFilesMigration(settings, recentFiles, modules).Run();
+
             Logger.LogInformation(
                 "Started {App} {Version} on {Os} with {Runtime}",
                 about.Name,
@@ -76,7 +81,7 @@
                 loggerFactory,
                 settings,
                 recentFiles,
-                new RecentFilesMenuViewModel(recentFiles),
+                new RecentFilesMenuViewModel(recentFiles, modules),
                 backup,
                 bytesPatcher,
                 banishingText,

@@ -125,6 +125,9 @@
                             <Setter Property="Command" Value="{Binding Command}"/>
                             <Setter Property="IsEnabled" Value="{Binding IsEnabled}"/>
                             <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsHeader}" Value="True">
+                                    <Setter Property="FontWeight" Value="Bold"/>
+                                </DataTrigger>
                                 <DataTrigger Binding="{Binding IsSeparator}" Value="True">
                                     <Setter Property="Template">
                                         <Setter.Value>

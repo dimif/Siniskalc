@@ -47,6 +47,10 @@ Large pieces of work that would benefit all supported games, current and future.
 1. **Guardians of a mine:** spell codes, counts and clearing after an enemy capture are established (see `KNOWLEDGE_BASE.md`). Still to find out: the largest guardian count (it seems to be 255).
 2. **Daemon cave, windmill and water mill:** isolate first use, repeat use and reset transitions to locate their state before enabling edits.
 
+## Death Rally
+
+- **Register the Death Rally game module.** `Siniskalc.DeathRally` has only the data layer for now. When its `IGameModule` is added to the module lists (`AppCompositionRoot`, `AppServices.CreateShellViewModel`), it must supply a stable `Id` (such as `deathrally`; it keys the recent files in the settings, so it must never change) and the `ShortName` and `Name` "Death Rally". The File > Recent menu then shows its group, after HoMM3 and HoMM2, without any other change.
+
 ## Architecture and code
 
 - **Use Async I/O** Currently most of the I/O is synchronous. Test with large files and slow read speeds. If blocking is significant, move the operation off the UI thread with a busy state and overlapping-command protection; apply UI changes on the UI thread. Consider using async in I/O operations.

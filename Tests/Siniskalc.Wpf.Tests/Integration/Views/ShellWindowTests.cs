@@ -35,7 +35,7 @@ namespace Siniskalc.Wpf.Tests.Integration.Views
                 var recent = new RecentFilesStore(settings);
                 var shell = new ShellViewModel([new FakeGameModule("First Game", 0x11, "*.F1")], settings, "Editor");
                 var window = new ShellWindow(
-                    new RecentFilesMenuViewModel(recent),
+                    new RecentFilesMenuViewModel(recent, shell.Modules),
                     new ShellUrlLauncher(_ => { }),
                     new AboutInfo("Editor", "1.0", "A test.", "https://example.org", "https://example.org/releases", "MIT", []),
                     new HelpLinks("https://example.org/guide", "https://example.org/issues"),
@@ -78,6 +78,66 @@ namespace Siniskalc.Wpf.Tests.Integration.Views
             }
 
             Assert.That(errors.Messages, Is.Empty, string.Join(Environment.NewLine, errors.Messages));
+        }
+
+        [Test]
+        public void TheRecentMenuShowsABoldHeaderPerGameAndTheClearCommandsAreDisabledWhileEmpty()
+        {
+            var folder = Path.Combine(Path.GetTempPath(), "siniskalc-shell-recent-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(folder);
+
+            try
+            {
+                EnsureApplication();
+                var settings = new SettingsStore(Path.Combine(folder, "settings.json"));
+                var recent = new RecentFilesStore(settings);
+                var shell = new ShellViewModel([new FakeGameModule("First Game", 0x11, "*.F1"), new FakeGameModule("Second Game", 0x22, "*.F2")], settings, "Editor");
+                var window = new ShellWindow(
+                    new RecentFilesMenuViewModel(recent, shell.Modules),
+                    new ShellUrlLauncher(_ => { }),
+                    new AboutInfo("Editor", "1.0", "A test.", "https://example.org", "https://example.org/releases", "MIT", []),
+                    new HelpLinks("https://example.org/guide", "https://example.org/issues"),
+                    SilentMessages(),
+                    new SavegameFileCommands(recent, new Mock<IFileDialogs>().Object, SilentMessages())) { DataContext = shell };
+                window.Show();
+
+                try
+                {
+                    var recentMenu = Descendants<Menu>(window).Single().Items.OfType<MenuItem>().SelectMany(Subitems).Single(m => (m.Header as string) == "_Recent");
+                    ((MenuItem)recentMenu.Parent).IsSubmenuOpen = true;
+                    window.UpdateLayout();
+                    recentMenu.IsSubmenuOpen = true;
+                    window.UpdateLayout();
+                    var lines = recentMenu.Items.Cast<object>().Select(i => (MenuItem)recentMenu.ItemContainerGenerator.ContainerFromItem(i)).ToList();
+
+                    // Header, (empty), Clear list, separator: twice, then Clear all.
+                    Assert.That(lines, Has.Count.EqualTo(9));
+                    Assert.That(lines[0].Header, Is.EqualTo("First Game"));
+                    Assert.That(lines[0].FontWeight, Is.EqualTo(FontWeights.Bold));
+                    Assert.That(lines[0].IsEnabled, Is.False);
+                    Assert.That(lines[1].Header, Is.EqualTo("(empty)"));
+                    Assert.That(lines[2].IsEnabled, Is.False);
+                    Assert.That(lines[4].Header, Is.EqualTo("Second Game"));
+                    Assert.That(lines[8].IsEnabled, Is.False);
+
+                    recent.Add(shell.Modules[1].Id, Path.Combine(folder, "a.F2"));
+                    Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
+                    window.UpdateLayout();
+                    lines = recentMenu.Items.Cast<object>().Select(i => (MenuItem)recentMenu.ItemContainerGenerator.ContainerFromItem(i)).ToList();
+
+                    Assert.That(lines.Last().IsEnabled, Is.True);
+                    Assert.That(lines[1].Header, Is.EqualTo("(empty)"));
+                    Assert.That(lines[6].IsEnabled, Is.True);
+                }
+                finally
+                {
+                    window.Close();
+                }
+            }
+            finally
+            {
+                Directory.Delete(folder, recursive: true);
+            }
         }
 
         private static void EnsureApplication()

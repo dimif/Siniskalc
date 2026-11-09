@@ -19,7 +19,13 @@
         }
 
         /// <inheritdoc/>
+        public string Id => "homm3";
+
+        /// <inheritdoc/>
         public string Name => "Heroes of Might and Magic III";
+
+        /// <inheritdoc/>
+        public string ShortName => "HoMM3";
 
         /// <inheritdoc/>
         public string OpenPattern => "*.CGM;*.GM*";

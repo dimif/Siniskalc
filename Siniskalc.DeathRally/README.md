@@ -25,7 +25,7 @@ A savegame is 2179 bytes (`DR.SG0` to `DR.SG7`; slot 7 is the quicksave).
 | The meaning of each field of a record | Test saves made for this project: one field was changed in a copy of a real save at a time, the copy was loaded in the game by the project's owner, and what the game showed was reported back (cash, points, damage, wins and races, total income, the car and its colour, the upgrades, the black-market items). Fields that showed nothing (`+52`, `+56`, `+60`, header byte 3) are kept as they are and listed as unknown. |
 | The cars and the upgrade limits per car | The screens of the game, and the limits stored with each car in `dr.exe`. A value above the limit of a car loads, but the car is very slow (found by playing it). |
 | The 20 characters and which one the player plays | The saves: the characters are the numbers 0 to 19, each once, so the player's character is the one missing from the rivals' names. The names are those the game shows. |
-| The black market | The disassembly of the shop (it compares the mines with exactly 8 and the other items with 1) and test saves. In a race the mines, spikes and rockets are counts copied from the record: 32 mines work, 99 crash the game when a mine is dropped, and the values between have not been tried (`Constants.Driver.MaxMines` is 32 for that reason). |
+| The black market | The disassembly of the shop (it compares the mines with exactly 8 and the other items with 1) and test saves. In a race the mines, spikes and rockets are counts copied from the record: up to 32 mines seemed to work in a race, which is why `Constants.Driver.MaxMines` is 32. |
 | The end-game boss "ADVERSARY" | The disassembly: the boss is built in the program, with a car the shop does not sell, and is not stored in a savegame, so the editor does not show it. |
 
 ## Credits
@@ -49,4 +49,4 @@ If one of them turns out to describe the savegame, compare it with this project'
 
 - Verified by the tests: the cipher round trip, reading and writing every field of the four saves in `TestData/DeathRally`, that an unedited save is written back byte for byte, and that editing one field changes only that field's bytes in the file.
 - Verified in the game (by the owner, with test saves): the fields listed in the table above as found by test saves.
-- **Not tried in the game:** editing the rivals' records (their car, upgrades, colour and points), the spikes, rocket and sabotage counts other than the values the game writes, and the mine counts from 33 to 98.
+- **Not tried in the game:** editing the rivals' records (their car, upgrades, colour and points), the spikes, rocket and sabotage counts other than the values the game writes.

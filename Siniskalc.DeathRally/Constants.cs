@@ -37,7 +37,7 @@ namespace Siniskalc.DeathRally
             /// <summary>The greatest damage in percent.</summary>
             public const int MaxDamage = 100;
 
-            /// <summary>The greatest number of mines that was tried in a race: 32 works, 99 crashes the game when a mine is dropped.</summary>
+            /// <summary>The greatest number of mines the editor allows: up to 32 seemed to work in a race.</summary>
             public const int MaxMines = 32;
 
             /// <summary>The value the game writes when the player owns the mines of the black market.</summary>

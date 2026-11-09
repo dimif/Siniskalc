@@ -2,7 +2,6 @@ namespace Siniskalc.DeathRally.Data
 {
     using System;
     using System.Buffers.Binary;
-    using System.Text;
     using Siniskalc.Core.Data;
     using Siniskalc.DeathRally.Models;
 
@@ -43,9 +42,7 @@ namespace Siniskalc.DeathRally.Data
         /// <returns>The name.</returns>
         internal static string ReadName(ReadOnlySpan<byte> record)
         {
-            var field = record.Slice(DriverLayout.NameOffset, DriverLayout.NameLength);
-            var end = field.IndexOf((byte)0);
-            return Encoding.Latin1.GetString(end < 0 ? field : field[..end]);
+            return NameField.Read(record.Slice(DriverLayout.NameOffset, DriverLayout.NameLength));
         }
 
         private static int Int(ReadOnlySpan<byte> record, int offset) => BinaryPrimitives.ReadInt32LittleEndian(record[offset..]);

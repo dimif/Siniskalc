@@ -31,15 +31,35 @@ namespace Siniskalc.DeathRally.Tests.Integration.Data
             }
         }
 
+        [TestCaseSource(typeof(Saves), nameof(Saves.Names))]
+        public void EverySaveIsRecognisedAsADeathRallySaveWithTwentyDriversAndItsPlayerInTheHeader(string save)
+        {
+            var layout = new SaveLayoutLocator().Locate(Saves.ReadPlain(save));
+
+            Assert.That(layout, Is.Not.Null);
+            Assert.Multiple(() =>
+            {
+                Assert.That(layout!.Drivers, Has.Count.EqualTo(Constants.DriverCount));
+                Assert.That(layout.Header.ToArray()[HeaderLayout.PlayerIndexOffset], Is.LessThan(Constants.DriverCount));
+                Assert.That(layout.Drivers.Select(d => d.StartIndex), Is.EqualTo(Enumerable.Range(0, Constants.DriverCount).Select(DriverLayout.RecordStart)));
+            });
+        }
+
+        [Test]
+        public void TheEncryptedFileOfASaveIsNotRecognisedUntilItIsDecrypted()
+        {
+            Assert.That(new SaveLayoutLocator().Locate(Saves.ReadFile("fresh_dimi_vagabond")), Is.Null);
+        }
+
         [Test]
         public void ThePlayerOfTheDeliveratorSaveIsTheFourthDriverWithCar5AndAnEngineOfZero()
         {
             var plain = Saves.ReadPlain("mimidi_deliverator_rank_4");
-            var player = new DriverDeserializer().Deserialize(Saves.Driver("mimidi_deliverator_rank_4", plain[DriverLayout.PlayerIndexOffset]));
+            var player = new DriverDeserializer().Deserialize(Saves.Driver("mimidi_deliverator_rank_4", plain[HeaderLayout.PlayerIndexOffset]));
 
             Assert.Multiple(() =>
             {
-                Assert.That(plain[DriverLayout.PlayerIndexOffset], Is.EqualTo(3));
+                Assert.That(plain[HeaderLayout.PlayerIndexOffset], Is.EqualTo(3));
                 Assert.That((player.Name, player.Car, player.Engine, player.Tires, player.Armor), Is.EqualTo(("Mimidi", 5, 0, 2, 0)));
                 Assert.That((player.Cash, player.Points), Is.EqualTo((9755, 201)));
             });

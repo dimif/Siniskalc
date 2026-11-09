@@ -11,6 +11,18 @@ namespace Siniskalc.DeathRally
         /// <summary>The number of drivers in a savegame, the player included.</summary>
         public const int DriverCount = 20;
 
+        /// <summary>The number of cars in the game (Vagabond, Dervish, Sentinel, Shrieker, Wraith, Deliverator).</summary>
+        public const int CarCount = 6;
+
+        /// <summary>
+        /// The limits of the header.
+        /// </summary>
+        public static class Header
+        {
+            /// <summary>The longest slot name (the field has 15 bytes and the game ends the name with a zero).</summary>
+            public const int MaxSlotNameLength = 14;
+        }
+
         /// <summary>
         /// The limits of one driver.
         /// </summary>

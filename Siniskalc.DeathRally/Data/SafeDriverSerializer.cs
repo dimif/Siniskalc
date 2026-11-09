@@ -2,7 +2,6 @@ namespace Siniskalc.DeathRally.Data
 {
     using System;
     using System.Buffers.Binary;
-    using System.Text;
     using Siniskalc.Core;
     using Siniskalc.Core.Data;
     using Siniskalc.DeathRally.Models;
@@ -47,9 +46,7 @@ namespace Siniskalc.DeathRally.Data
         private static void WriteName(byte[] bytes, string name)
         {
             RangeGuard.ThrowIfOutOfRange(name.Length, 0, Constants.Driver.MaxNameLength, nameof(name));
-            var field = bytes.AsSpan(DriverLayout.NameOffset, DriverLayout.NameLength);
-            field.Clear();
-            Encoding.Latin1.GetBytes(name, field);
+            NameField.Write(bytes.AsSpan(DriverLayout.NameOffset, DriverLayout.NameLength), name);
         }
     }
 }

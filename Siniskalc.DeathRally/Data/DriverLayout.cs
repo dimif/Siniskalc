@@ -5,12 +5,6 @@ namespace Siniskalc.DeathRally.Data
     /// </summary>
     public static class DriverLayout
     {
-        /// <summary>The length of the header: seed, the index of the record of the player, a constant 1, one unknown byte and the 15-byte slot name.</summary>
-        public const int HeaderLength = 19;
-
-        /// <summary>The offset of the byte that holds the index of the record of the player.</summary>
-        public const int PlayerIndexOffset = 1;
-
         /// <summary>The length of one driver record.</summary>
         public const int RecordLength = 108;
 
@@ -74,6 +68,6 @@ namespace Siniskalc.DeathRally.Data
         /// <summary>Returns the offset of the record of the driver at <paramref name="index"/> in the plain savegame.</summary>
         /// <param name="index">The position of the driver, 0 to 19, in rank order.</param>
         /// <returns>The offset of the first byte of the record.</returns>
-        public static int RecordStart(int index) => HeaderLength + (index * RecordLength);
+        public static int RecordStart(int index) => HeaderLayout.Length + (index * RecordLength);
     }
 }

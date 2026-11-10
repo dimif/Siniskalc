@@ -5,11 +5,13 @@ namespace Siniskalc.DeathRally.Data
     using System.Collections.Generic;
     using System.Linq;
     using Microsoft.Extensions.Logging;
+    using Siniskalc.Core.Data;
     using Siniskalc.Core.Runtime;
 
     /// <summary>
-    /// Recognises a Death Rally savegame by what no other file has: its size, a constant byte in the header, and 20 records that hold
-    /// 20 different characters and a car the game has. The saves have no signature.
+    /// Recognises a Death Rally savegame by what no other file has: its size (that of the full game or that of the shareware release,
+    /// which has 16 more bytes after the records), a constant byte in the header, and 20 records that hold 20 different characters and a
+    /// car the game has. The saves have no signature.
     /// </summary>
     public sealed class SaveLayoutLocator : ISaveLayoutLocator
     {
@@ -18,9 +20,9 @@ namespace Siniskalc.DeathRally.Data
         /// <inheritdoc/>
         public SaveLayout? Locate(byte[] plain)
         {
-            if (plain.Length != Constants.SaveLength)
+            if (plain.Length is not (Constants.SaveLength or Constants.SharewareSaveLength))
             {
-                Logger.LogDebug("Not a Death Rally savegame: {Length} bytes, not {Expected}", plain.Length, Constants.SaveLength);
+                Logger.LogDebug("Not a Death Rally savegame: {Length} bytes, not {Expected} or {ExpectedShareware}", plain.Length, Constants.SaveLength, Constants.SharewareSaveLength);
                 return null;
             }
 
@@ -35,7 +37,7 @@ namespace Siniskalc.DeathRally.Data
             {
                 var start = DriverLayout.RecordStart(index);
                 var record = plain[start..(start + DriverLayout.RecordLength)];
-                drivers.Add(new DriverChunk(DriverDeserializer.ReadName(record), record, start));
+                drivers.Add(new DriverChunk(ZeroTerminatedText.Read(record.AsSpan(DriverLayout.NameOffset, DriverLayout.NameLength)), record, start));
             }
 
             var characters = drivers.Select(d => BinaryPrimitives.ReadInt32LittleEndian(d.ToArray().AsSpan(DriverLayout.CharacterOffset))).Order().ToList();

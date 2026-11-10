@@ -31,7 +31,7 @@ namespace Siniskalc.DeathRally.Tests.Integration.Runtime
             {
                 Assert.That(game.Bytes, Is.EqualTo(Saves.ReadPlain(Save)));
                 Assert.That(game.PlayerIndex, Is.EqualTo(3));
-                Assert.That(game.VersionName, Is.EqualTo("Death Rally"));
+                Assert.That(game.VersionName, Is.Empty, "the full game needs no version beside its name");
             });
         }
 

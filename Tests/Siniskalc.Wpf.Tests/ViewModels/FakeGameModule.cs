@@ -27,6 +27,8 @@ namespace Siniskalc.Wpf.Tests.ViewModels
 
         public string ShortName => this.Name;
 
+        public GameAbout About { get; init; } = new([]);
+
         public string OpenPattern { get; }
 
         public string SavePattern { get; }

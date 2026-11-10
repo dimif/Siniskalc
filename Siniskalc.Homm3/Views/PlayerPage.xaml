@@ -29,7 +29,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <heroes:PageHeader Grid.Row="0" Margin="16,14,16,4" ColorHex="{Binding ColorHex}" Title="{Binding Name}"
+        <wpf:PageHeader Grid.Row="0" Margin="16,14,16,4" ColorHex="{Binding ColorHex}" Title="{Binding Name}"
                            EditedToolTip="This player has changes that are not saved yet"
                            ResetToolTip="Put every resource of this player back to what the savegame had">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom">
@@ -38,7 +38,7 @@
                     <TextBlock Text="{Binding BanishingText}"/>
                 </Border>
             </StackPanel>
-        </heroes:PageHeader>
+        </wpf:PageHeader>
 
         <!-- The pages of a player, as tabs. -->
         <ListBox Grid.Row="1" Style="{StaticResource TabStripStyle}" x:Name="tabs" SelectedIndex="{Binding SelectedTab, Mode=TwoWay}">

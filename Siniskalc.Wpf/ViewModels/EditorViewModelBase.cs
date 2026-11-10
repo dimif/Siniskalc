@@ -54,6 +54,12 @@
         public ObservableCollection<NavNodeViewModel> NavigationNodes => this.navigation.Nodes;
 
         /// <inheritdoc/>
+        public abstract string NavigationSearchPlaceholder { get; }
+
+        /// <inheritdoc/>
+        public abstract string NavigationSearchHint { get; }
+
+        /// <inheritdoc/>
         public string NavigationFilter
         {
             get => this.navigationFilter;
@@ -85,6 +91,9 @@
 
         /// <inheritdoc/>
         public bool HasPendingChanges => this.PendingChanges.Count > 0;
+
+        /// <inheritdoc/>
+        public virtual bool HasCatalogs => true;
 
         /// <summary>
         /// Gets the page that shows the whole savegame, which is what opens first.
@@ -135,7 +144,8 @@
         {
             var game = this.Loaded();
             var name = string.IsNullOrWhiteSpace(game.Name) ? "Savefile" : System.IO.Path.GetFileName(game.Name);
-            return SaveHexDump.Create($"{name} ({game.VersionName})", game.History, this.saveRegions);
+            var title = game.VersionName.Length > 0 ? $"{name} ({game.VersionName})" : name;
+            return SaveHexDump.Create(title, game.History, this.saveRegions);
         }
 
         /// <inheritdoc/>

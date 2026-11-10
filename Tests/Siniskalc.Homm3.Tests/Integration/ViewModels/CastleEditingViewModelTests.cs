@@ -227,18 +227,18 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
                 try
                 {
                     var frame = window.HeroFrame();
-                    Pump();
+                    VisualTree.Pump();
 
                     foreach (var node in this.main.NavigationNodes.Descendants().Where(c => c.Kind == NavNodeKind.Castle && (c.Title == "Still Water" || c.Title == "Jotunngard")).ToList())
                     {
                         node.IsSelected = true;
-                        Pump();
+                        VisualTree.Pump();
                         var page = (CastlePage)frame.Content;
                         var tabs = (ListBox)page.FindName("tabs");
                         foreach (var tab in tabs.Items.OfType<NavButton>())
                         {
                             tabs.SelectedItem = tab;
-                            Pump();
+                            VisualTree.Pump();
                         }
 
                         tabs.SelectedIndex = 0;
@@ -249,22 +249,22 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
                         castle.GarrisonEditor.CreatureSlots[0].SelectedCreature = "Angel";
                         castle.BuiltThisTurn = true;
                         castle.SelectedOwner = "Teal";
-                        Pump();
+                        VisualTree.Pump();
                         foreach (var tab in tabs.Items.OfType<NavButton>())
                         {
                             tabs.SelectedItem = tab;
-                            Pump();
+                            VisualTree.Pump();
                         }
                     }
 
                     shell.IsPendingChangesOpen = true;
-                    Pump();
+                    VisualTree.Pump();
                     Assert.That(this.main.PendingChanges, Is.Not.Empty);
                     this.main.RevertAll();
-                    Pump();
+                    VisualTree.Pump();
                     Assert.That(this.main.PendingChanges, Is.Empty);
                     this.main.ShowOverview();
-                    Pump();
+                    VisualTree.Pump();
                 }
                 finally
                 {
@@ -282,11 +282,6 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
         private static void EnsureApplication()
         {
             TestApplication.Ensure();
-        }
-
-        private static void Pump()
-        {
-            Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
         }
 
         private sealed class BindingErrorListener : TraceListener

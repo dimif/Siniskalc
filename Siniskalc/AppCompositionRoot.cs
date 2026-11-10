@@ -12,6 +12,7 @@
     using Siniskalc.Homm3.Runtime;
     using Siniskalc.Wpf.ViewModels;
     using Siniskalc.Wpf.Views;
+    using DRRuntime = Siniskalc.DeathRally.Runtime;
     using H2Runtime = Siniskalc.Homm2.Runtime;
 
     /// <summary>
@@ -65,9 +66,10 @@
 
             var homm3 = new Homm3ModuleFactory(heroNameEncoding, backup, bytesPatcher, banishingText, service => service, definitions);
             var homm2 = new H2Runtime.Homm2ModuleFactory(backup, bytesPatcher, banishingText, definitions);
+            var deathRally = new DRRuntime.DeathRallyModuleFactory(backup, bytesPatcher);
 
             // The order of the games is the order of their groups in the recent files menu; the first takes the old recent files no game recognises.
-            IReadOnlyList<IGameModule<object>> modules = [homm3.Module, homm2.Module];
+            IReadOnlyList<IGameModule<object>> modules = [homm3.Module, homm2.Module, deathRally.Module];
             new RecentFilesMigration(settings, recentFiles, modules).Run();
 
             Logger.LogInformation(
@@ -92,7 +94,8 @@
                 about,
                 new HelpLinks(AppInfo.UserGuideUrl, AppInfo.IssuesUrl, LogPaths.Resolve(settings.Settings, AppInfo.Name)),
                 homm3,
-                homm2);
+                homm2,
+                deathRally);
         }
 
         private static AboutInfo CreateAboutInfo()
@@ -102,12 +105,11 @@
             return new AboutInfo(
                 AppInfo.Name,
                 plus < 0 ? version : version[..plus],
-                "A savegame editor for Heroes of Might and Magic II & III.",
+                "A savegame editor for classic games.",
                 AppInfo.RepositoryUrl,
                 AppInfo.ReleasesUrl,
                 "Copyright (c) 2026 @dimif. Released under the MIT License.",
                 [
-                    "Heroes of Might and Magic is a trademark of Ubisoft. This project is not affiliated with or endorsed by Ubisoft.",
                     "The menu and toolbar icons are from the Microsoft Visual Studio Image Library and are not covered by the MIT License. See the README for the third-party notices.",
                     "Always keep a backup of your savegames.",
                 ]);

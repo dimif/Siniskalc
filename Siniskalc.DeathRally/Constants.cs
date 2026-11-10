@@ -5,8 +5,11 @@ namespace Siniskalc.DeathRally
     /// </summary>
     public static class Constants
     {
-        /// <summary>The size of a savegame in bytes.</summary>
+        /// <summary>The size of a savegame of the full game in bytes.</summary>
         public const int SaveLength = 2179;
+
+        /// <summary>The size of a savegame of the shareware release in bytes: the same header and 20 records, then 16 bytes of unknown use.</summary>
+        public const int SharewareSaveLength = 2195;
 
         /// <summary>The number of drivers in a savegame, the player included.</summary>
         public const int DriverCount = 20;
@@ -48,6 +51,27 @@ namespace Siniskalc.DeathRally
 
             /// <summary>The greatest number of points.</summary>
             public const int MaxPoints = 9999;
+
+            /// <summary>The lowest engine, tire or armor upgrade: the car as it is sold.</summary>
+            public const int MinUpgrade = 0;
+
+            /// <summary>The highest engine, tire or armor upgrade any car takes (the Deliverator); <see cref="Entities.Car"/> has the limit of each car.</summary>
+            public const int MaxUpgrade = 4;
+
+            /// <summary>The lowest amount of money the editor writes (the cash, the last prize, the total income).</summary>
+            public const int MinMoney = 0;
+
+            /// <summary>The highest amount of money the editor writes: what the four bytes of the field hold.</summary>
+            public const int MaxMoney = int.MaxValue;
+
+            /// <summary>The step of the money fields.</summary>
+            public const int MoneyStep = 1000;
+
+            /// <summary>The highest number of wins or of races the editor writes.</summary>
+            public const int MaxRaces = 9999;
+
+            /// <summary>The value the game writes for spikes, rockets or sabotage that were bought.</summary>
+            public const int ItemOwned = 1;
         }
     }
 }

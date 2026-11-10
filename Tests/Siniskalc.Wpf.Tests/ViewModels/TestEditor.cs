@@ -73,6 +73,10 @@
 
         public override AbstractFinderViewModel CreateCreatureCatalog() => throw new NotSupportedException();
 
+        public override string NavigationSearchPlaceholder => "Search records...";
+
+        public override string NavigationSearchHint => "Type part of the name of a record";
+
         protected override object? OverviewPage => this.Overview;
 
         public void Show(object? page) => this.SetCurrentPage(page is string text ? string.Intern(text) : page);

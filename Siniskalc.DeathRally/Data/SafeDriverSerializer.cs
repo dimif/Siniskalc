@@ -16,9 +16,11 @@ namespace Siniskalc.DeathRally.Data
         {
             RangeGuard.ThrowIfOutOfRange(model.Damage, Constants.Driver.MinDamage, Constants.Driver.MaxDamage, nameof(model));
             var bytes = chunk.ToArray();
-            if (DriverDeserializer.ReadName(bytes) != model.Name)
+            var name = bytes.AsSpan(DriverLayout.NameOffset, DriverLayout.NameLength);
+            if (ZeroTerminatedText.Read(name) != model.Name)
             {
-                WriteName(bytes, model.Name);
+                RangeGuard.ThrowIfOutOfRange(model.Name.Length, 0, Constants.Driver.MaxNameLength, nameof(model));
+                ZeroTerminatedText.Write(name, model.Name);
             }
 
             Write(bytes, DriverLayout.DamageOffset, model.Damage);
@@ -42,11 +44,5 @@ namespace Siniskalc.DeathRally.Data
         }
 
         private static void Write(byte[] bytes, int offset, int value) => BinaryPrimitives.WriteInt32LittleEndian(bytes.AsSpan(offset), value);
-
-        private static void WriteName(byte[] bytes, string name)
-        {
-            RangeGuard.ThrowIfOutOfRange(name.Length, 0, Constants.Driver.MaxNameLength, nameof(name));
-            NameField.Write(bytes.AsSpan(DriverLayout.NameOffset, DriverLayout.NameLength), name);
-        }
     }
 }

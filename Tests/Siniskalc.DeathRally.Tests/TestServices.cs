@@ -4,6 +4,7 @@ namespace Siniskalc.DeathRally.Tests
     using Siniskalc.Core.Data;
     using Siniskalc.Core.Runtime;
     using Siniskalc.DeathRally.Data;
+    using Siniskalc.DeathRally.Models;
     using Siniskalc.DeathRally.Runtime;
 
     /// <summary>
@@ -15,14 +16,9 @@ namespace Siniskalc.DeathRally.Tests
         /// <returns>The parser.</returns>
         public static SavegameParser Parser()
         {
-            var driverDeserializer = new DriverDeserializer();
             var factory = new SaveDocumentFactory(
-                new SaveHeaderDeserializer(),
-                new SafeSaveHeaderSerializer(),
-                new SaveHeaderDiffer(),
-                driverDeserializer,
-                new SafeDriverSerializer(),
-                new DriverDiffer(),
+                new RecordKit<SaveHeaderChunk, SaveHeaderModel>(new SaveHeaderDeserializer(), new SafeSaveHeaderSerializer(), new SaveHeaderDiffer()),
+                new RecordKit<DriverChunk, DriverModel>(new DriverDeserializer(), new SafeDriverSerializer(), new DriverDiffer()),
                 new SavefileBytesPatcher());
             return new SavegameParser(new SaveLayoutLocator(), factory);
         }

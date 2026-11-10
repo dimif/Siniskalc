@@ -87,6 +87,12 @@
         public bool IsCastle => this.Kind == NavNodeKind.Castle;
 
         /// <summary>
+        /// Gets what the filter of the tree also finds the node by, besides its title: words the node does not show in its title, such as
+        /// the car of a driver. Empty for a node that is found by its title only.
+        /// </summary>
+        public string Keywords { get; init; } = string.Empty;
+
+        /// <summary>
         /// Gets the nodes under this one.
         /// </summary>
         public ObservableCollection<NavNodeViewModel> Children { get; } = [];
@@ -214,14 +220,17 @@
         public string ChangesMark => this.hasChanges ? "  ●" : string.Empty;
 
         /// <summary>
-        /// Shows the node if its title matches <paramref name="filter"/>, or if any node below it does.
-        /// A node that matches by its own title shows everything below it.
+        /// Shows the node if its title or its <see cref="Keywords"/> match <paramref name="filter"/>, or if any node below it does.
+        /// A node that matches by itself shows everything below it.
         /// </summary>
         /// <param name="parentMatches"><see langword="true"/> when a node above this one matched by its own title, so this one shows too.</param>
         /// <param name="filter">The text to look for in the titles.</param>
         public void ApplyFilter(string filter, bool parentMatches = false)
         {
-            var matches = parentMatches || string.IsNullOrWhiteSpace(filter) || this.Title.Contains(filter.Trim(), StringComparison.OrdinalIgnoreCase);
+            var matches = parentMatches
+                || string.IsNullOrWhiteSpace(filter)
+                || this.Title.Contains(filter.Trim(), StringComparison.OrdinalIgnoreCase)
+                || this.Keywords.Contains(filter.Trim(), StringComparison.OrdinalIgnoreCase);
 
             foreach (var child in this.Children)
             {

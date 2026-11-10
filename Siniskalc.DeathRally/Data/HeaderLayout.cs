@@ -17,6 +17,9 @@ namespace Siniskalc.DeathRally.Data
         /// <summary>The offset of the byte that is always 1.</summary>
         public const int ConstantOffset = 2;
 
+        /// <summary>The offset of the difficulty of the career: 0 easy, 1 medium, 2 hard.</summary>
+        public const int DifficultyOffset = 3;
+
         /// <summary>The offset of the slot name that the game lists.</summary>
         public const int SlotNameOffset = 4;
 

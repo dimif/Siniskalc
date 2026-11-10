@@ -1,5 +1,6 @@
 ﻿namespace Siniskalc.Homm3.Tests.Models
 {
+    using Siniskalc.Core.Models;
     using Siniskalc.Heroes.Models;
     using Siniskalc.Homm3.Entities;
     using Siniskalc.Homm3.Models;

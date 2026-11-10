@@ -45,6 +45,30 @@ namespace Siniskalc.DeathRally.Tests.Integration.Data
             });
         }
 
+        [TestCase("new_career_easy", "Easy")]
+        [TestCase("new_career_medium", "Medium")]
+        [TestCase("new_career_hard", "Hard")]
+        [TestCase("fresh_dimi_vagabond", "Easy")]
+        [TestCase("mimidi_deliverator_rank_4", "Medium")]
+        public void TheHeaderOfASaveHoldsTheDifficultyItsCareerWasStartedOn(string save, string expected)
+        {
+            var layout = new SaveLayoutLocator().Locate(Saves.ReadPlain(save));
+
+            Assert.That(new SaveHeaderDeserializer().Deserialize(layout!.Header).Difficulty.Name, Is.EqualTo(expected));
+        }
+
+        [Test]
+        public void TheThreeNewCareersStartThePlayerLastWithAVagabondAnd495Cash()
+        {
+            foreach (var save in new[] { "new_career_easy", "new_career_medium", "new_career_hard" })
+            {
+                var plain = Saves.ReadPlain(save);
+                var player = new DriverDeserializer().Deserialize(Saves.Driver(save, plain[HeaderLayout.PlayerIndexOffset]));
+
+                Assert.That((plain[HeaderLayout.PlayerIndexOffset], player.Car, player.Cash, player.Points), Is.EqualTo((19, 0, 495, 0)), save);
+            }
+        }
+
         [Test]
         public void TheEncryptedFileOfASaveIsNotRecognisedUntilItIsDecrypted()
         {

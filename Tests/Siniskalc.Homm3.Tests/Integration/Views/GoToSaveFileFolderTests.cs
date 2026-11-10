@@ -31,8 +31,8 @@ namespace Siniskalc.Homm3.Tests.Integration.Views
 
             try
             {
-                Pump();
-                var buttons = Descendants<Button>(window).Where(b => b.Command != null && System.Windows.Automation.AutomationProperties.GetName(b).Length > 0).ToList();
+                VisualTree.Pump();
+                var buttons = VisualTree.Descendants<Button>(window).Where(b => b.Command != null && System.Windows.Automation.AutomationProperties.GetName(b).Length > 0).ToList();
                 var names = buttons.Select(System.Windows.Automation.AutomationProperties.GetName).ToList();
                 Assert.That(names.IndexOf("Go to save file folder"), Is.EqualTo(names.IndexOf("Reload") + 1));
 
@@ -40,7 +40,7 @@ namespace Siniskalc.Homm3.Tests.Integration.Views
                 Assert.That(button.IsEnabled, Is.False, "there is no folder before a savegame is open");
 
                 shell.LoadGame(SavePath);
-                Pump();
+                VisualTree.Pump();
                 Assert.That(button.IsEnabled, Is.True);
 
                 button.Command.Execute(null);
@@ -65,9 +65,9 @@ namespace Siniskalc.Homm3.Tests.Integration.Views
 
             try
             {
-                Pump();
+                VisualTree.Pump();
                 window.UpdateLayout();
-                var tree = Descendants<TreeView>(window).Single();
+                var tree = VisualTree.Descendants<TreeView>(window).Single();
                 var game = (TreeViewItem)tree.ItemContainerGenerator.ContainerFromIndex(0);
 
                 Assert.That(game.ContextMenu, Is.Not.Null);
@@ -87,25 +87,5 @@ namespace Siniskalc.Homm3.Tests.Integration.Views
                 window.Close();
             }
         }
-
-        private static IEnumerable<T> Descendants<T>(DependencyObject root)
-            where T : DependencyObject
-        {
-            for (var i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
-            {
-                var child = VisualTreeHelper.GetChild(root, i);
-                if (child is T match)
-                {
-                    yield return match;
-                }
-
-                foreach (var nested in Descendants<T>(child))
-                {
-                    yield return nested;
-                }
-            }
-        }
-
-        private static void Pump() => Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
     }
 }

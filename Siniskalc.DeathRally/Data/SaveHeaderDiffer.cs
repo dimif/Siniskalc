@@ -14,15 +14,9 @@ namespace Siniskalc.DeathRally.Data
         {
             var sink = new ChangeSink<SaveHeaderModel>((change, revert) =>
                 ChunkPendingChange.For<SaveHeaderChunk, SaveHeaderModel>(DeathRallyChunkKinds.Header, "Savegame", index, change, revert));
-            if (original.SlotName != current.SlotName)
-            {
-                sink.Add(DeathRallyChangeAreas.General, "Slot name", original.SlotName, current.SlotName, model => model with { SlotName = original.SlotName });
-            }
-
-            if (original.PlayerIndex != current.PlayerIndex)
-            {
-                sink.Add(DeathRallyChangeAreas.General, "Player's record", $"{original.PlayerIndex}", $"{current.PlayerIndex}", model => model with { PlayerIndex = original.PlayerIndex });
-            }
+            sink.AddIfChanged(DeathRallyChangeAreas.General, "Slot name", original, current, m => m.SlotName, (m, v) => m with { SlotName = v });
+            sink.AddIfChanged(DeathRallyChangeAreas.General, "Player's record", original, current, m => m.PlayerIndex, (m, v) => m with { PlayerIndex = v });
+            sink.AddIfChanged(DeathRallyChangeAreas.General, "Difficulty", original, current, m => m.Difficulty.Name, (m, _) => m with { Difficulty = original.Difficulty });
 
             return sink.All;
         }

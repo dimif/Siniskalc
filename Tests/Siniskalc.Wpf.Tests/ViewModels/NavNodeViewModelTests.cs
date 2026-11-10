@@ -157,6 +157,18 @@ namespace Siniskalc.Wpf.Tests.ViewModels
         }
 
         [Test]
+        public void AFilterAlsoFindsANodeByItsKeywordsWhichItsTitleDoesNotHold()
+        {
+            var tree = Node("Drivers", children: [Node("Jane"), Node("Duke")]);
+            var jane = new NavNodeViewModel("Jane", "you", "#000000", NavNodeKind.Hero) { Keywords = "Vagabond" };
+            tree.Children[0] = jane;
+
+            tree.ApplyFilter("vaga");
+
+            Assert.That(tree.Children.Select(c => (c.Title, c.IsVisible)), Is.EqualTo(new[] { ("Jane", true), ("Duke", false) }));
+        }
+
+        [Test]
         public void ANodeStaysVisibleWhenAChildMatchesAndIsExpandedSoThatTheMatchShows()
         {
             var tree = Node("Players", children: [Node("Red"), Node("Blue")]);

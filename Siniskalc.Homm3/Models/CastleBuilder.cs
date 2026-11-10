@@ -5,7 +5,6 @@
     using System.Linq;
     using Siniskalc.Core;
     using Siniskalc.Core.Models;
-    using Siniskalc.Heroes.Models;
     using Siniskalc.Homm3.Entities;
 
     /// <summary>

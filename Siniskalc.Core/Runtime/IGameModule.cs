@@ -25,6 +25,11 @@
         string ShortName { get; }
 
         /// <summary>
+        /// Gets what the About window says about the game: the application lists its games there, and each links to this.
+        /// </summary>
+        GameAbout About { get; }
+
+        /// <summary>
         /// Gets the file types to offer when opening a savefile of the game, as a Windows file dialog filter entry (<c>"*.GM1;*.GM2"</c>, no
         /// description).
         /// </summary>

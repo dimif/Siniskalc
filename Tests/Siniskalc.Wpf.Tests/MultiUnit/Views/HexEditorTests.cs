@@ -4,6 +4,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
 using Siniskalc.Core.Data;
+using Siniskalc.Tests.Common;
 using Siniskalc.Wpf.Views;
 
 namespace Siniskalc.Wpf.Tests.MultiUnit.Views
@@ -34,11 +35,11 @@ namespace Siniskalc.Wpf.Tests.MultiUnit.Views
             try
             {
                 editor.Bind(target);
-                Pump();
+                VisualTree.Pump();
                 window.UpdateLayout();
-                Pump();
-                var grid = Descendants<DataGrid>(editor).First(g => g.Name == "bytesGrid");
-                var items = Descendants<TreeViewItem>(editor).ToList();
+                VisualTree.Pump();
+                var grid = VisualTree.Descendants<DataGrid>(editor).First(g => g.Name == "bytesGrid");
+                var items = VisualTree.Descendants<TreeViewItem>(editor).ToList();
                 var army = items.First(i => ((dynamic)i.DataContext).Label == "Army");
                 var id = items.First(i => ((dynamic)i.DataContext).Label == "Id");
 
@@ -101,7 +102,7 @@ namespace Siniskalc.Wpf.Tests.MultiUnit.Views
                 RoutedEvent = UIElement.MouseLeftButtonUpEvent,
                 Source = item,
             });
-            Pump();
+            VisualTree.Pump();
         }
 
         private static void EnsureApplication()
@@ -110,26 +111,6 @@ namespace Siniskalc.Wpf.Tests.MultiUnit.Views
             {
                 var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
                 app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("pack://application:,,,/Siniskalc.Wpf;component/Styles/SiniskalcStyles.xaml") });
-            }
-        }
-
-        private static void Pump() => Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
-
-        private static IEnumerable<T> Descendants<T>(DependencyObject root)
-            where T : DependencyObject
-        {
-            for (var i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
-            {
-                var child = VisualTreeHelper.GetChild(root, i);
-                if (child is T match)
-                {
-                    yield return match;
-                }
-
-                foreach (var nested in Descendants<T>(child))
-                {
-                    yield return nested;
-                }
             }
         }
 

@@ -49,7 +49,10 @@ Large pieces of work that would benefit all supported games, current and future.
 
 ## Death Rally
 
-- **Register the Death Rally game module.** `Siniskalc.DeathRally` has only the data layer for now. When its `IGameModule` is added to the module lists (`AppCompositionRoot`, `AppServices.CreateShellViewModel`), it must supply a stable `Id` (such as `deathrally`; it keys the recent files in the settings, so it must never change) and the `ShortName` and `Name` "Death Rally". The File > Recent menu then shows its group, after HoMM3 and HoMM2, without any other change.
+- The module is registered (`DeathRallyModule`, `Id` `deathrally`: it keys the recent files in the settings, so it must never change).
+- **Try in the game what the editor writes.** Load a save edited on the pages, and try the edits of a rival (car, upgrades, colour, points), the spikes, rocket and sabotage values, and a changed difficulty (does the game follow it in a running career?); record the result in `Siniskalc.DeathRally/README.md`.
+- **The other places of `carcol.pal`.** The table of the rivals' colours has a second set of twenty colours at 32 to 51 that no savegame of the project uses; find out when the game uses them before offering them.
+- **The three unknown fields** (`+52`, `+56`, `+60` of a record) are kept as they are.
 
 ## Architecture and code
 

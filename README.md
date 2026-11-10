@@ -14,6 +14,8 @@ For HoMM2:
   - Base, AKA: The Succession Wars
   - The Price of Loyalty.
 
+It also edits the savegames of **Death Rally** (1996, `DR.SG0` to `DR.SG7`): the player's car, upgrades, cash, points and black-market items, and the rivals' cars, upgrades, colours and points (see `Siniskalc.DeathRally/README.md`).
+
 With Siniskalc you can edit Heroes (skills, armies, spells, artifacts), Towns (buildings, garrisons, spells), Players (resources, mines, dwellings) and more!
 See [Features](#features) for an expanded list.
 

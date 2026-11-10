@@ -110,10 +110,10 @@ namespace Siniskalc.Homm2.Tests.Integration.Data
             {
                 Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
                 window.UpdateLayout();
-                var texts = Descendants<TextBlock>(window).Where(t => t.IsVisible).Select(t => t.Text).ToArray();
+                var texts = VisualTree.Descendants<TextBlock>(window).Where(t => t.IsVisible).Select(t => t.Text).ToArray();
 
                 Assert.That(texts, Does.Contain("Star Library").And.Contain("Astral Garden"));
-                Assert.That(Descendants<CheckBox>(window).Count(), Is.GreaterThanOrEqualTo(2), "The shared building template must have rendered real controls.");
+                Assert.That(VisualTree.Descendants<CheckBox>(window).Count(), Is.GreaterThanOrEqualTo(2), "The shared building template must have rendered real controls.");
             }
             finally
             {
@@ -168,24 +168,6 @@ namespace Siniskalc.Homm2.Tests.Integration.Data
             Array.Fill(bytes, (byte)255, heroAt + HeroLayout.Artifacts, Constants.Hero.ArtifactSlotCount);
             Array.Clear(bytes, heroAt + HeroLayout.Spells, HeroLayout.SpellsLength);
             return (bytes, layout, index);
-        }
-
-        private static IEnumerable<T> Descendants<T>(DependencyObject root)
-            where T : DependencyObject
-        {
-            for (var i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
-            {
-                var child = VisualTreeHelper.GetChild(root, i);
-                if (child is T match)
-                {
-                    yield return match;
-                }
-
-                foreach (var nested in Descendants<T>(child))
-                {
-                    yield return nested;
-                }
-            }
         }
     }
 }

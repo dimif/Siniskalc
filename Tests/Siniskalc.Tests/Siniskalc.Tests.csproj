@@ -16,7 +16,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Include="../Siniskalc.Tests.Homm.Common/TestFixtureConventions.cs" Link="TestFixtureConventions.cs" />
+    <Compile Include="../Siniskalc.Tests.Common/TestFixtureConventions.cs" Link="TestFixtureConventions.cs" />
   </ItemGroup>
 
   <ItemGroup>
@@ -35,6 +35,9 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Include="..\..\TestData\Sod\conflux_00_baseline.GM1" Link="TestData\Sod\%(Filename)%(Extension)">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\..\TestData\DeathRally\Careers\mimidi_deliverator_rank_4.SG0" Link="TestData\DeathRally\Careers\%(Filename)%(Extension)">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>

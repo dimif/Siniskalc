@@ -2,6 +2,7 @@
 {
     using System.Collections.Generic;
     using Siniskalc.Heroes.ViewModels;
+    using Siniskalc.Wpf.ViewModels;
 
     /// <summary>
     /// The page of what nobody owns, in any game: the heroes and towns that belong to no player, with the mines and dwellings a game adds.

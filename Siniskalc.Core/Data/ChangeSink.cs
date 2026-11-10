@@ -40,5 +40,26 @@
         {
             this.changes.Add(this.make(new Change(area, what, before, after), revert));
         }
+
+        /// <summary>
+        /// Adds a change when a value of the record differs between the model before and after the edit. The texts of the change
+        /// are the values as text, and putting it back sets the value of before.
+        /// </summary>
+        /// <typeparam name="T">The type of the value.</typeparam>
+        /// <param name="area">The part of the record the value belongs to.</param>
+        /// <param name="what">What the value is, as shown to the user.</param>
+        /// <param name="original">The model before the edit.</param>
+        /// <param name="current">The model after the edit.</param>
+        /// <param name="get">Reads the value from a model.</param>
+        /// <param name="set">Returns a model with the value set.</param>
+        public void AddIfChanged<T>(ChangeArea area, string what, TModel original, TModel current, Func<TModel, T> get, Func<TModel, T, TModel> set)
+        {
+            var before = get(original);
+            var after = get(current);
+            if (!EqualityComparer<T>.Default.Equals(before, after))
+            {
+                this.Add(area, what, $"{before}", $"{after}", model => set(model, before));
+            }
+        }
     }
 }

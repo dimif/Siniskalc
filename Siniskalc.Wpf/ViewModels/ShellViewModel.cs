@@ -19,6 +19,7 @@
     public sealed class ShellViewModel : AbstractViewModelBase
     {
         private const string NoGameSubtitle = "Save game editor";
+        private const string AllFilesFilter = "All files |*.*";
 
         // What the shell mirrors from the editor it shows, so its bindings read the same names.
         private static readonly string[] Mirrored =
@@ -189,11 +190,18 @@
         public bool HasPendingChanges => this.editor.HasPendingChanges;
 
         /// <summary>
-        /// Gets the file dialog filter for opening a savegame: with several games, every game's types together and then each game's alone; with one, just its types.
+        /// Gets a value indicating whether the game that is shown has artifacts and creatures to list in the View menu.
         /// </summary>
-        public string OpenFilter => this.modules.Count == 1
+        public bool HasCatalogs => this.editor.HasCatalogs;
+
+        /// <summary>
+        /// Gets the file dialog filter for opening a savegame: with several games, every game's types together and then each game's alone; with one, just its types.
+        /// "All files" comes last, for a savegame whose name does not follow the game's pattern: the game is found from the bytes of the file, not from its name.
+        /// </summary>
+        public string OpenFilter => (this.modules.Count == 1
             ? $"{this.modules[0].Name} savegames |{this.modules[0].OpenPattern}"
-            : "Savegames |" + string.Join(";", this.modules.Select(m => m.OpenPattern)) + "|" + string.Join("|", this.modules.Select(m => $"{m.Name} savegames |{m.OpenPattern}"));
+            : "Savegames |" + string.Join(";", this.modules.Select(m => m.OpenPattern)) + "|" + string.Join("|", this.modules.Select(m => $"{m.Name} savegames |{m.OpenPattern}")))
+            + "|" + AllFilesFilter;
 
         /// <summary>
         /// Gets the file filter of the Save As dialog for the game being edited.

@@ -17,13 +17,8 @@ namespace Siniskalc.DeathRally.Data
             var sink = new ChangeSink<DriverModel>((change, revert) =>
                 ChunkPendingChange.For<DriverChunk, DriverModel>(DeathRallyChunkKinds.Driver, current.Name, index, change, revert));
 
-            void Add<T>(ChangeArea area, string what, Func<DriverModel, T> get, Func<DriverModel, T, DriverModel> set)
-            {
-                if (!EqualityComparer<T>.Default.Equals(get(original), get(current)))
-                {
-                    sink.Add(area, what, $"{get(original)}", $"{get(current)}", model => set(model, get(original)));
-                }
-            }
+            void Add<T>(ChangeArea area, string what, Func<DriverModel, T> get, Func<DriverModel, T, DriverModel> set) =>
+                sink.AddIfChanged(area, what, original, current, get, set);
 
             Add(DeathRallyChangeAreas.General, "Name", m => m.Name, (m, v) => m with { Name = v });
             Add(DeathRallyChangeAreas.General, "Character", m => m.Character, (m, v) => m with { Character = v });

@@ -15,7 +15,7 @@ namespace Siniskalc.DeathRally.Data
         {
             ReadOnlySpan<byte> r = chunk.ToArray();
             return new DriverModel(
-                ReadName(r),
+                ZeroTerminatedText.Read(r.Slice(DriverLayout.NameOffset, DriverLayout.NameLength)),
                 Int(r, DriverLayout.DamageOffset),
                 Int(r, DriverLayout.EngineOffset),
                 Int(r, DriverLayout.TiresOffset),
@@ -33,16 +33,6 @@ namespace Siniskalc.DeathRally.Data
                 Int(r, DriverLayout.SpikesOffset),
                 Int(r, DriverLayout.RocketsOffset),
                 Int(r, DriverLayout.SabotageOffset));
-        }
-
-        /// <summary>
-        /// Reads the name of a record: its bytes up to the first zero, as Latin-1. The serializer calls this on the bytes it is about to write, to see whether the name changed.
-        /// </summary>
-        /// <param name="record">The bytes of the record.</param>
-        /// <returns>The name.</returns>
-        internal static string ReadName(ReadOnlySpan<byte> record)
-        {
-            return NameField.Read(record.Slice(DriverLayout.NameOffset, DriverLayout.NameLength));
         }
 
         private static int Int(ReadOnlySpan<byte> record, int offset) => BinaryPrimitives.ReadInt32LittleEndian(record[offset..]);

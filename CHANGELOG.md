@@ -3,6 +3,13 @@
 All notable changes to Siniskalc.
 Versions follow [Semantic Versioning](https://semver.org/); a release is made by pushing a tag `vMAJOR.MINOR.PATCH` (see `.github/workflows/release.yml`).
 
+## [Unreleased]
+
+- Siniskalc now edits **Death Rally** (1996) savegames (`DR.SG0` to `DR.SG7`, and `DR.SW0` to `DR.SW7` of the shareware release): the player's car, upgrades, colour, damage, cash, points, record and black-market items, and each rival's car, upgrades, colour and points; also the name of the slot and the difficulty of the career. In advanced mode a driver's page has a Hex tab with the bytes of its record.
+- **Help > About** lists the games; each is a link to the legal notices of that game.
+- **File > Open** asks each game which files it reads, and has an "All files" entry: a savegame is recognised by its content, so one under an unusual name opens too.
+- **File > Recent** keeps a list per game.
+
 ## [2.0.0] - 2026-11-06
 
 - On top of **Heroes of Might and Magic III** (all official expansions + Horn of the Abyss), Siniskalc now edits **Heroes of Might and Magic II** savegames, both for base (The Succession Wars) and the expansion (The Price of Loyalty).

@@ -50,28 +50,28 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
 
                     // The overview, then a player's page with an edit, before the hero pages.
                     var frame = window.HeroFrame();
-                    Pump();
+                    VisualTree.Pump();
                     Assert.That(frame.Content, Is.InstanceOf<OverviewPage>());
                     viewModel.PlayerNodes().Single(n => n.Title == "Purple").IsSelected = true;
-                    Pump();
+                    VisualTree.Pump();
                     Assert.That(frame.Content, Is.InstanceOf<PlayerPage>());
                     (viewModel.CurrentPageOf<PlayerViewModel>()).Resources[0].Value = 12345;
                     shell.IsPendingChangesOpen = true;
-                    Pump();
+                    VisualTree.Pump();
                     Assert.That(viewModel.PendingChanges.Single().Path, Is.EqualTo("Purple › Resources"));
 
                     // The hex tab of the player shows the edited resource.
                     (viewModel.CurrentPageOf<PlayerViewModel>()).SelectedTab = OwnerTabs.Hex;
-                    Pump();
+                    VisualTree.Pump();
                     var playerHex = (HexEditor)((PlayerPage)frame.Content).FindName("hexEditor");
                     Assert.That(playerHex.IsVisible, Is.True);
                     viewModel.ShowOverview();
-                    Pump();
+                    VisualTree.Pump();
                     viewModel.RevertAll();
-                    Pump();
+                    VisualTree.Pump();
 
                     Assert.That(viewModel.ShowHero("Christian"), Is.True);
-                    Pump();
+                    VisualTree.Pump();
 
                     var heroFrame = window.HeroFrame();
                     var heroPage = (HeroPage)heroFrame.Content;
@@ -80,7 +80,7 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
                     foreach (var tab in new[] { "General", "Skills", "Creatures", "Spells", "Artifacts", "Backpack", "Hex" })
                     {
                         tabs.SelectedItem = tabs.Items.OfType<NavButton>().Single(t => t.Text == tab);
-                        Pump();
+                        VisualTree.Pump();
                     }
 
                     // Edit through the view model and look at the pending changes drawer.
@@ -88,13 +88,13 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
                     hero.ArmyViewModel.CreatureSlots[0].SelectedCreature = "Angel";
                     hero.GeneralInfoViewModel.PrimarySkills.Attack.Base = 33;
                     shell.IsPendingChangesOpen = true;
-                    Pump();
+                    VisualTree.Pump();
 
                     Assert.That(viewModel.PendingChanges, Is.Not.Empty);
                     Assert.That(viewModel.NavigationNodes.Any(n => n.HasChanges), Is.True);
 
                     viewModel.RevertAll();
-                    Pump();
+                    VisualTree.Pump();
                     Assert.That(viewModel.PendingChanges, Is.Empty);
                     Assert.That(viewModel.NavigationNodes.Any(n => n.HasChanges), Is.False);
                 }
@@ -134,19 +134,19 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
                 try
                 {
                     var frame = window.HeroFrame();
-                    Pump();
+                    VisualTree.Pump();
                     Assert.That(frame.Content, Is.InstanceOf<OverviewPage>());
 
                     viewModel.PlayerNodes().Single(n => n.Title == "Blue").IsSelected = true;
-                    Pump();
+                    VisualTree.Pump();
                     Assert.That(frame.Content, Is.InstanceOf<PlayerPage>());
                     var page = viewModel.CurrentPageOf<PlayerViewModel>();
                     page.DaysLeftCard.DayChoices.Single(c => c.Days == 3).SelectCommand.Execute(null);
-                    Pump();
+                    VisualTree.Pump();
                     Assert.That(page.BanishingText, Is.EqualTo("No towns: 3 days left"));
 
                     viewModel.PlayerNodes().Single(n => n.Title == "Red").IsSelected = true;
-                    Pump();
+                    VisualTree.Pump();
                     Assert.That(viewModel.CurrentPageOf<PlayerViewModel>().HasBanishing, Is.False);
                 }
                 finally
@@ -186,20 +186,20 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
                 {
                     var frame = window.HeroFrame();
                     viewModel.PlayerNodes().Single(n => n.Title == "Purple").IsSelected = true;
-                    Pump();
+                    VisualTree.Pump();
                     var tabs = (ListBox)((PlayerPage)frame.Content).FindName("tabs");
                     var hexTab = tabs.Items.OfType<NavButton>().Single(t => t.Text == "Hex");
                     Assert.That(hexTab.Visibility, Is.EqualTo(Visibility.Collapsed));
 
                     shell.IsAdvancedMode = true;
-                    Pump();
+                    VisualTree.Pump();
                     Assert.That(hexTab.Visibility, Is.EqualTo(Visibility.Visible));
 
                     // Switching it off while the hex tab is the one shown goes back to the first tab.
                     tabs.SelectedItem = hexTab;
-                    Pump();
+                    VisualTree.Pump();
                     shell.IsAdvancedMode = false;
-                    Pump();
+                    VisualTree.Pump();
                     Assert.That(tabs.SelectedIndex, Is.EqualTo(0));
                     Assert.That(viewModel.CurrentPageOf<PlayerViewModel>().SelectedTab, Is.EqualTo(0));
                 }
@@ -238,18 +238,18 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
                 try
                 {
                     var frame = window.HeroFrame();
-                    Pump();
+                    VisualTree.Pump();
                     Assert.That(frame.Content, Is.InstanceOf<OverviewPage>());
 
                     foreach (var node in viewModel.NavigationNodes.Descendants().Where(c => c.Kind == NavNodeKind.Castle).ToList())
                     {
                         node.IsSelected = true;
-                        Pump();
+                        VisualTree.Pump();
                         Assert.That(frame.Content, Is.InstanceOf<CastlePage>(), node.Title);
                     }
 
                     viewModel.ShowOverview();
-                    Pump();
+                    VisualTree.Pump();
                 }
                 finally
                 {
@@ -289,20 +289,20 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
                     var viewer = (HexViewer)window.FindName("viewer");
                     var grid = (DataGrid)viewer.FindName("bytesGrid");
                     var tree = (TreeView)viewer.FindName("regionTree");
-                    Pump();
+                    VisualTree.Pump();
 
                     Assert.That(grid.Items.Count, Is.GreaterThan(1000));
                     Assert.That(tree.Items.Count, Is.GreaterThan(10));
 
                     // Scroll to the middle and to the end, so that rows are made for what is shown there.
                     grid.ScrollIntoView(grid.Items[grid.Items.Count / 2]);
-                    Pump();
+                    VisualTree.Pump();
                     grid.ScrollIntoView(grid.Items[grid.Items.Count - 1]);
-                    Pump();
+                    VisualTree.Pump();
 
                     // Reading the savefile again keeps the view working.
                     viewer.Reload();
-                    Pump();
+                    VisualTree.Pump();
                     Assert.That(grid.Items.Count, Is.GreaterThan(1000));
                 }
                 finally
@@ -339,7 +339,7 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
                     window.Show();
                     try
                     {
-                        Pump();
+                        VisualTree.Pump();
                         Assert.That(finder.Items.Count, Is.GreaterThan(10));
                         Assert.That(finder.Columns[0].Header, Is.EqualTo("Code"));
                     }
@@ -379,41 +379,41 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
                 try
                 {
                     var frame = window.HeroFrame();
-                    Pump();
+                    VisualTree.Pump();
                     Assert.That(frame.Content, Is.InstanceOf<OverviewPage>());
 
                     // The tavern, on the heroes tab of the player, and its obelisks on the first tab.
                     viewModel.PlayerNodes().Single(n => n.Title == "Red").IsSelected = true;
-                    Pump();
+                    VisualTree.Pump();
                     var player = viewModel.CurrentPageOf<PlayerViewModel>();
                     Assert.That(player.Obelisks.HasObelisks, Is.True);
                     player.SelectedTab = OwnerTabs.Obelisks;
-                    Pump();
+                    VisualTree.Pump();
                     player.Obelisks.Obelisks[0].IsVisited = true;
-                    Pump();
+                    VisualTree.Pump();
                     Assert.That(player.Obelisks.Summary, Is.EqualTo("1 of 5 visited"));
                     player.SelectedTab = 1;
-                    Pump();
+                    VisualTree.Pump();
                     player.TavernPlaces[0].Selected = player.TavernPlaces[0].Choices[0];
-                    Pump();
+                    VisualTree.Pump();
 
                     // The heroes in the Inferno castle, on its title row.
                     var inferno = viewModel.NavigationNodes.Descendants().Single(n => n.Kind == NavNodeKind.Castle && n.Title == "4_Inferno");
                     inferno.IsSelected = true;
-                    Pump();
+                    VisualTree.Pump();
                     Assert.That(frame.Content, Is.InstanceOf<CastlePage>());
                     Assert.That(viewModel.CurrentPageOf<CastleViewModel>().Heroes.Select(h => (h.Role, h.Name)), Is.EqualTo(new[] { ("Garrisoned", "Nymus"), ("Visiting", "Tazar") }));
 
                     // The asleep box of a hero.
                     Assert.That(viewModel.ShowHero("Nymus"), Is.True);
-                    Pump();
+                    VisualTree.Pump();
                     Assert.That(viewModel.SelectedHero().CanSleep, Is.True);
                     viewModel.SelectedHero().IsAsleep = true;
-                    Pump();
+                    VisualTree.Pump();
 
                     Assert.That(viewModel.PendingChanges.Select(c => c.Path), Is.EquivalentTo(new[] { "Obelisks › General", "Red › General", "Nymus › General" }));
                     viewModel.RevertAll();
-                    Pump();
+                    VisualTree.Pump();
                 }
                 finally
                 {
@@ -443,24 +443,24 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
             try
             {
                 var frame = window.HeroFrame();
-                Pump();
+                VisualTree.Pump();
                 var castle = viewModel.NavigationNodes.Descendants().First(c => c.Kind == NavNodeKind.Castle);
                 castle.IsSelected = true;
-                Pump();
+                VisualTree.Pump();
                 var page = (CastlePage)frame.Content;
                 ((ListBox)page.FindName("tabs")).SelectedIndex = 3;
-                Pump();
+                VisualTree.Pump();
 
-                var combo = Descendants<ComboBox>(page).First(c => c.ItemsSource is IEnumerable<Siniskalc.Homm3.Entities.Spell> && c.SelectedItem != null);
+                var combo = VisualTree.Descendants<ComboBox>(page).First(c => c.ItemsSource is IEnumerable<Siniskalc.Homm3.Entities.Spell> && c.SelectedItem != null);
                 var before = (Siniskalc.Homm3.Entities.Spell)combo.SelectedItem;
                 var other = ((IEnumerable<Siniskalc.Homm3.Entities.Spell>)combo.ItemsSource).First(s => s != before);
 
                 // Picked from the drop-down list, as a user does: the item of the open list is selected.
                 combo.IsDropDownOpen = true;
-                Pump();
+                VisualTree.Pump();
                 var item = (ComboBoxItem)combo.ItemContainerGenerator.ContainerFromItem(other);
                 item.IsSelected = true;
-                Pump();
+                VisualTree.Pump();
 
                 Assert.That(viewModel.LoadedGame().History.Current.Castles().GetModels().SelectMany(c => c.MageGuildSpells).SelectMany(l => l), Does.Contain(other));
             }
@@ -470,32 +470,9 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
             }
         }
 
-        private static IEnumerable<T> Descendants<T>(DependencyObject root)
-            where T : DependencyObject
-        {
-            for (var i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(root); i++)
-            {
-                var child = System.Windows.Media.VisualTreeHelper.GetChild(root, i);
-                if (child is T match)
-                {
-                    yield return match;
-                }
-
-                foreach (var nested in Descendants<T>(child))
-                {
-                    yield return nested;
-                }
-            }
-        }
-
         private static void EnsureApplication()
         {
             TestApplication.Ensure();
-        }
-
-        private static void Pump()
-        {
-            Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
         }
 
         private sealed class BindingErrorListener : TraceListener

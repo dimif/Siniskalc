@@ -2,7 +2,6 @@
 {
     using System;
     using System.Linq;
-    using System.Text;
     using Microsoft.Extensions.Logging;
     using Siniskalc.Core.Data;
     using Siniskalc.Core.Entities;
@@ -42,13 +41,7 @@
         /// <returns>The text, decoded as Latin-1.</returns>
         public static string ReadText(byte[] bytes, int offset, int maxLength)
         {
-            var length = 0;
-            while (length < maxLength && offset + length < bytes.Length && bytes[offset + length] != 0)
-            {
-                length++;
-            }
-
-            return Encoding.Latin1.GetString(bytes, offset, length);
+            return ZeroTerminatedText.Read(bytes.AsSpan(offset, Math.Max(0, Math.Min(maxLength, bytes.Length - offset))));
         }
 
         /// <summary>

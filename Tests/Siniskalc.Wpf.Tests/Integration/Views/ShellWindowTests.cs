@@ -7,6 +7,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Moq;
 using Siniskalc.Core.Runtime;
+using Siniskalc.Tests.Common;
 using Siniskalc.Wpf.Tests.ViewModels;
 using Siniskalc.Wpf.ViewModels;
 using Siniskalc.Wpf.Views;
@@ -50,7 +51,7 @@ namespace Siniskalc.Wpf.Tests.Integration.Views
 
                     Assert.That(window.Title, Is.EqualTo("Editor - Save game editor"));
 
-                    var images = Descendants<Image>(window).ToList();
+                    var images = VisualTree.Descendants<Image>(window).ToList();
                     Assert.That(images, Has.Count.EqualTo(6), "the toolbar icons");
                     foreach (var image in images)
                     {
@@ -59,7 +60,7 @@ namespace Siniskalc.Wpf.Tests.Integration.Views
                     }
 
                     // The icons of the menus are not in the visual tree until a menu opens: they are in the items.
-                    var menuIcons = Descendants<Menu>(window).Single().Items.OfType<MenuItem>().SelectMany(Subitems).Select(m => m.Icon).OfType<Image>().ToList();
+                    var menuIcons = VisualTree.Descendants<Menu>(window).Single().Items.OfType<MenuItem>().SelectMany(Subitems).Select(m => m.Icon).OfType<Image>().ToList();
                     Assert.That(menuIcons, Has.Count.EqualTo(10), "one for each item of the menus that has an icon");
                     foreach (var image in menuIcons)
                     {
@@ -103,7 +104,7 @@ namespace Siniskalc.Wpf.Tests.Integration.Views
 
                 try
                 {
-                    var recentMenu = Descendants<Menu>(window).Single().Items.OfType<MenuItem>().SelectMany(Subitems).Single(m => (m.Header as string) == "_Recent");
+                    var recentMenu = VisualTree.Descendants<Menu>(window).Single().Items.OfType<MenuItem>().SelectMany(Subitems).Single(m => (m.Header as string) == "_Recent");
                     ((MenuItem)recentMenu.Parent).IsSubmenuOpen = true;
                     window.UpdateLayout();
                     recentMenu.IsSubmenuOpen = true;
@@ -122,6 +123,12 @@ namespace Siniskalc.Wpf.Tests.Integration.Views
 
                     recent.Add(shell.Modules[1].Id, Path.Combine(folder, "a.F2"));
                     Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
+
+                    // A menu closes when another window takes the focus (the other test projects open windows at the same time), and a
+                    // closed menu has no containers: open it again before reading them.
+                    ((MenuItem)recentMenu.Parent).IsSubmenuOpen = true;
+                    window.UpdateLayout();
+                    recentMenu.IsSubmenuOpen = true;
                     window.UpdateLayout();
                     lines = recentMenu.Items.Cast<object>().Select(i => (MenuItem)recentMenu.ItemContainerGenerator.ContainerFromItem(i)).ToList();
 
@@ -150,24 +157,6 @@ namespace Siniskalc.Wpf.Tests.Integration.Views
         }
 
         private static IEnumerable<MenuItem> Subitems(MenuItem item) => item.Items.OfType<MenuItem>().SelectMany(Subitems).Prepend(item);
-
-        private static IEnumerable<T> Descendants<T>(DependencyObject root)
-            where T : DependencyObject
-        {
-            for (var i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
-            {
-                var child = VisualTreeHelper.GetChild(root, i);
-                if (child is T match)
-                {
-                    yield return match;
-                }
-
-                foreach (var nested in Descendants<T>(child))
-                {
-                    yield return nested;
-                }
-            }
-        }
 
         private sealed class BindingErrorListener : TraceListener
         {

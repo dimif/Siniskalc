@@ -55,8 +55,8 @@ Separate **defects** (something to fix) from **intentional exceptions** (somethi
 
 ## Lessons from earlier reviews
 
-- A fixture's `[Category]` can bind to `System.ComponentModel` instead of NUnit; check the attribute resolves to NUnit's. `TestFixtureConventionsTests` in each test project (rules in `TestFixtureConventions`, `Siniskalc.Tests.Homm.Common`) now enforces one `[Category]` per fixture and the folder for its kind, so a violation there is a defect in the check, not just in a fixture.
-- A savefile is read through `SavedGames` (HoMM3, over `SaveCache` of `Siniskalc.Tests.Homm.Common`): it parses a file once per run and gives every call a game of its own, so a test may edit it. Report a read-only test that parses the file itself. A test whose subject is loading or saving uses `TestServices.GameService`, which reads each time.
+- A fixture's `[Category]` can bind to `System.ComponentModel` instead of NUnit; check the attribute resolves to NUnit's. `TestFixtureConventionsTests` in each test project (rules in `TestFixtureConventions`, `Siniskalc.Tests.Common`) now enforces one `[Category]` per fixture and the folder for its kind, so a violation there is a defect in the check, not just in a fixture.
+- A savefile is read through `SavedGames` (HoMM3, over `SaveCache` of `Siniskalc.Tests.Common`): it parses a file once per run and gives every call a game of its own, so a test may edit it. Report a read-only test that parses the file itself. A test whose subject is loading or saving uses `TestServices.GameService`, which reads each time.
 - Find weak assertions by searching `Is.Not.Null)` and `Is.Not.Empty)`, then read the hits; most are fine.
 - A test should watch the notification, not only the value, when the getter reads the model anyway (a `Refresh` test that watches `PropertyChanged`).
 - Check a claim that a test covers a behaviour by changing the production code and watching the test fail (mutation check); say which findings were and were not mutation-checked.

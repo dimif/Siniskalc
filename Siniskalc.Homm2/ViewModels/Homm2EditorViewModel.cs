@@ -57,6 +57,12 @@
         public OverviewViewModel? Overview => this.overview;
 
         /// <inheritdoc/>
+        public override string NavigationSearchPlaceholder => "Search players, heroes, castles...";
+
+        /// <inheritdoc/>
+        public override string NavigationSearchHint => "Type part of a player's, hero's or castle's name";
+
+        /// <inheritdoc/>
         protected override object? OverviewPage => this.overview;
 
         /// <summary>

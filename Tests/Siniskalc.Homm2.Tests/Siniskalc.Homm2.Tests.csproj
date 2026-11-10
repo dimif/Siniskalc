@@ -23,6 +23,7 @@
 
   <ItemGroup>
     <Using Include="NUnit.Framework" />
+    <Using Include="Siniskalc.Tests.Common" />
     <Using Include="Siniskalc.Tests.Homm.Common" />
     <Using Include="System.IO" />
   </ItemGroup>

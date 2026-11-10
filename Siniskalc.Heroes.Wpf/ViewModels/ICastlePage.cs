@@ -2,6 +2,7 @@
 {
     using System.Collections.Generic;
     using Siniskalc.Heroes.ViewModels;
+    using Siniskalc.Wpf.ViewModels;
 
     /// <summary>
     /// The page of a castle in any game: its name and colour, the heroes in it, its owner, and why the owner could not be changed.

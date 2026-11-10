@@ -1,6 +1,7 @@
 namespace Siniskalc.DeathRally.Tests.Data
 {
     using Siniskalc.DeathRally.Data;
+    using Siniskalc.DeathRally.Entities;
 
     [TestFixture]
     [Category(TestKinds.Unit)]
@@ -16,7 +17,7 @@ namespace Siniskalc.DeathRally.Tests.Data
             bytes[HeaderLayout.SeedOffset] = 0x9C;
             bytes[HeaderLayout.PlayerIndexOffset] = 3;
             bytes[HeaderLayout.ConstantOffset] = 1;
-            bytes[3] = 1;
+            bytes[HeaderLayout.DifficultyOffset] = 1;
             "d2"u8.CopyTo(bytes.AsSpan(HeaderLayout.SlotNameOffset));
             return new SaveHeaderChunk(bytes);
         }
@@ -47,6 +48,44 @@ namespace Siniskalc.DeathRally.Tests.Data
             var expected = chunk.ToArray();
             expected[HeaderLayout.PlayerIndexOffset] = 7;
             Assert.That(written, Is.EqualTo(expected));
+        }
+
+        [Test]
+        public void ANewDifficultyChangesOnlyTheByteOfTheDifficulty()
+        {
+            var chunk = Header();
+
+            var written = this.serializer.Serialize(chunk, this.deserializer.Deserialize(chunk) with { Difficulty = Difficulty.Hard }).ToArray();
+
+            var expected = chunk.ToArray();
+            expected[HeaderLayout.DifficultyOffset] = 2;
+            Assert.That(written, Is.EqualTo(expected));
+        }
+
+        [Test]
+        public void ADifficultyThatIsNoneOfTheThreeIsLeftAsItIsWhileTheModelHoldsEasy()
+        {
+            var chunk = Header();
+            var model = this.deserializer.Deserialize(chunk) with { Difficulty = Difficulty.Easy };
+            var bytes = chunk.ToArray();
+            bytes[HeaderLayout.DifficultyOffset] = 7;
+
+            var written = this.serializer.Serialize(new SaveHeaderChunk(bytes), model).ToArray();
+
+            Assert.That(written, Is.EqualTo(bytes));
+        }
+
+        [Test]
+        public void ADifficultyThatIsNoneOfTheThreeIsReplacedWhenTheModelHoldsMedium()
+        {
+            var chunk = Header();
+            var model = this.deserializer.Deserialize(chunk) with { Difficulty = Difficulty.Medium };
+            var bytes = chunk.ToArray();
+            bytes[HeaderLayout.DifficultyOffset] = 7;
+
+            var written = this.serializer.Serialize(new SaveHeaderChunk(bytes), model).ToArray();
+
+            Assert.That(written[HeaderLayout.DifficultyOffset], Is.EqualTo(1));
         }
 
         [Test]

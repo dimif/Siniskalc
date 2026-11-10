@@ -22,6 +22,12 @@ namespace Siniskalc.DeathRally.Tests.Data
         }
 
         [Test]
+        public void ABufferOfTheSharewareSizeWithNoHeaderIsNotASavegame()
+        {
+            Assert.That(this.locator.Locate(new byte[Constants.SharewareSaveLength]), Is.Null);
+        }
+
+        [Test]
         public void ARandomBufferOfTheRightSizeIsNotASavegame()
         {
             var bytes = new byte[Constants.SaveLength];

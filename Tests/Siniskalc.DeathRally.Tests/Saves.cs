@@ -14,13 +14,20 @@ namespace Siniskalc.DeathRally.Tests
             "quicksave_scoti_dervish",
             "mimidi_shrieker_rank_8",
             "mimidi_deliverator_rank_4",
+            "new_career_easy",
+            "new_career_medium",
+            "new_career_hard",
         ];
 
         /// <summary>Returns the bytes of a savegame as they are in the file.</summary>
         /// <param name="name">The name of the save, without folder and extension.</param>
         /// <returns>The encrypted bytes.</returns>
-        public static byte[] ReadFile(string name) =>
-            File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestData", "DeathRally", "Careers", name + ".SG0"));
+        public static byte[] ReadFile(string name) => File.ReadAllBytes(PathOf(name));
+
+        /// <summary>Returns the path of a savegame next to the tests.</summary>
+        /// <param name="name">The name of the save, without folder and extension.</param>
+        /// <returns>The path.</returns>
+        public static string PathOf(string name) => Path.Combine(AppContext.BaseDirectory, "TestData", "DeathRally", "Careers", name + ".SG0");
 
         /// <summary>Returns the plain bytes of a savegame.</summary>
         /// <param name="name">The name of the save, without folder and extension.</param>

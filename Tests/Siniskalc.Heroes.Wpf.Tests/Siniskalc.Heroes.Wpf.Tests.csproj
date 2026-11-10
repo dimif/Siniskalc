@@ -18,7 +18,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Include="../Siniskalc.Tests.Homm.Common/TestFixtureConventions.cs" Link="TestFixtureConventions.cs" />
+    <Compile Include="../Siniskalc.Tests.Common/TestFixtureConventions.cs" Link="TestFixtureConventions.cs" />
+    <Compile Include="../Siniskalc.Tests.Common/VisualTree.cs" Link="VisualTree.cs" />
   </ItemGroup>
 
   <ItemGroup>

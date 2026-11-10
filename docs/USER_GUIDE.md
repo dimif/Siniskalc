@@ -2,6 +2,7 @@
 
 Siniskalc edits savegames of Heroes of Might and Magic III (Restoration of Erathia, Armageddon's Blade, Shadow of Death and Horn of the Abyss) and Heroes of Might and Magic II (The Succession Wars and The Price of Loyalty).
 Heroes Chronicles support is speculative and limited to heroes and towns.
+It also edits savegames of Death Rally (1996): the tree lists the player and the 19 rivals in the order of the standings, each with its rank and a dot in the colour of its car, and the search box finds a driver by name or by car. The overview has the name of the slot and the difficulty of the career. A driver's page has the car (with **Dwn** and **Upg** to the next cheaper and dearer one), its colour (click the strip, or type the number), the upgrades (as many marks as the car takes, with **Max** and **None**) and, for the player, the cash, the record (the wins never exceed the races) and the black-market items (a tile each, **All**, and a count for the mines with **Max**). In advanced mode a driver's page has a **Hex** tab with the 108 bytes of its record, as the hero and castle pages have. Save As accepts only the names the game lists, `DR.SG0` to `DR.SG7`. The Catalogs menu is hidden for this game. **Help > About** lists the games; each is a link to the legal notices of that game.
 
 It needs Windows and the .NET 8 runtime; there is nothing to install, unzip a release and run `Siniskalc.exe`.
 

@@ -2,6 +2,7 @@ namespace Siniskalc.Heroes.Wpf.Tests.MultiUnit.Views
 {
     using System.Windows.Controls;
     using Siniskalc.Heroes.Wpf.Views;
+    using Siniskalc.Tests.Common;
 
     /// <summary>
     /// Tests the card with a heading, a summary and content.
@@ -19,10 +20,10 @@ namespace Siniskalc.Heroes.Wpf.Tests.MultiUnit.Views
         {
             var card = new HeadedCard { Heading = "Mage guild", Summary = "Level 2", Content = new TextBlock { Text = "Spells" }, CardWidth = 400 };
 
-            using var hosted = WpfTestApplication.Show(card);
+            using var hosted = VisualTree.Show(card);
 
-            Assert.That(WpfTestApplication.Descendants<TextBlock>(card).Select(t => t.Text), Is.SupersetOf(new[] { "Mage guild", "Level 2", "Spells" }));
-            Assert.That(WpfTestApplication.Descendants<Border>(card).First().Width, Is.EqualTo(400));
+            Assert.That(VisualTree.Descendants<TextBlock>(card).Select(t => t.Text), Is.SupersetOf(new[] { "Mage guild", "Level 2", "Spells" }));
+            Assert.That(VisualTree.Descendants<Border>(card).First().Width, Is.EqualTo(400));
         }
     }
 }

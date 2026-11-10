@@ -13,7 +13,7 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" Margin="16,14,16,4">
-            <heroes:PageHeader ColorHex="{Binding ColorHex}" Title="{Binding Name}"
+            <wpf:PageHeader ColorHex="{Binding ColorHex}" Title="{Binding Name}"
                                EditedToolTip="This hero has changes that are not saved yet"
                                ResetToolTip="Put everything of this hero back to what the savegame had">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom">
@@ -34,7 +34,7 @@
                                 FontSize="14" ToolTip="Go to castle"/>
                     </StackPanel>
                 </StackPanel>
-            </heroes:PageHeader>
+            </wpf:PageHeader>
             <heroes:OwnerPicker Margin="0,8,0,0"
                                 PickerToolTip="Which player the hero belongs to. The hero is added to the list of heroes of its new owner and taken from the old one; a neutral hero has no move to finish."/>
             <TextBlock Margin="0,6,0,0" TextWrapping="Wrap" Foreground="{StaticResource AccentBrush}" Text="{Binding Notice}">

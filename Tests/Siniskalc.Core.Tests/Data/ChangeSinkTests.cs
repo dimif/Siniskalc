@@ -25,6 +25,33 @@ namespace Siniskalc.Core.Tests.Data
         }
 
         [Test]
+        public void AValueThatIsTheSameBeforeAndAfterAddsNoChange()
+        {
+            var sink = new ChangeSink<TestModel>((change, _) => new PendingChange("Thing", change, TestChunkKinds.Unit, 0, _ => { }));
+            var model = new TestModel(1);
+
+            sink.AddIfChanged(Area, "Value", model, model with { }, m => m.Value, (m, v) => m with { Value = v });
+
+            Assert.That(sink.All, Is.Empty);
+        }
+
+        [Test]
+        public void AValueThatDiffersAddsAChangeWithBothValuesAsTextAndPutsTheOldOneBack()
+        {
+            Func<TestModel, TestModel>? putBack = null;
+            var sink = new ChangeSink<TestModel>((change, revert) =>
+            {
+                putBack = revert;
+                return new PendingChange("Thing", change, TestChunkKinds.Unit, 0, _ => { });
+            });
+
+            sink.AddIfChanged(Area, "Value", new TestModel(1), new TestModel(2), m => m.Value, (m, v) => m with { Value = v });
+
+            Assert.That(sink.All.Select(c => c.Change), Is.EqualTo(new[] { new Change(Area, "Value", "1", "2") }));
+            Assert.That(putBack!(new TestModel(9)).Value, Is.EqualTo(1));
+        }
+
+        [Test]
         public void TheChangesComeInTheOrderTheyWereAdded()
         {
             var sink = new ChangeSink<TestModel>((change, _) => new PendingChange("Thing", change, TestChunkKinds.Unit, 0, _ => { }));

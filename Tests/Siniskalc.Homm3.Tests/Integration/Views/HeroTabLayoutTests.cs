@@ -29,20 +29,20 @@ namespace Siniskalc.Homm3.Tests.Integration.Views
             var starts = new List<(int Tab, Point At)>();
             try
             {
-                Pump();
+                VisualTree.Pump();
                 var node = editor.NavigationNodes.Descendants().First(n => n.Kind == NavNodeKind.Hero);
                 node.IsSelected = true;
-                Pump();
+                VisualTree.Pump();
                 var hero = editor.CurrentPageOf<HeroViewModel>();
                 foreach (var tab in new[] { 0, 1, 2, 3, 4, 5 })
                 {
                     hero.SelectedTab = tab;
-                    Pump();
+                    VisualTree.Pump();
                     window.UpdateLayout();
-                    Pump();
+                    VisualTree.Pump();
                     var frame = window.HeroFrame();
                     var page = (Page)frame.Content;
-                    var cards = Find<Border>(page).Where(b => b.IsVisible && b.CornerRadius.TopLeft == 4 && b.Padding.Left == 14).ToList();
+                    var cards = VisualTree.Descendants<Border>(page).Where(b => b.IsVisible && b.CornerRadius.TopLeft == 4 && b.Padding.Left == 14).ToList();
                     var first = cards.OrderBy(b => b.TranslatePoint(new Point(0, 0), page).Y).ThenBy(b => b.TranslatePoint(new Point(0, 0), page).X).FirstOrDefault();
                     Assert.That(first, Is.Not.Null, $"tab {tab} shows no card");
                     starts.Add((tab, first!.TranslatePoint(new Point(0, 0), page)));
@@ -72,17 +72,17 @@ namespace Siniskalc.Homm3.Tests.Integration.Views
             window.Show();
             try
             {
-                Pump();
+                VisualTree.Pump();
                 editor.NavigationNodes.Descendants().First(n => n.Kind == NavNodeKind.Hero).IsSelected = true;
-                Pump();
+                VisualTree.Pump();
                 window.UpdateLayout();
-                Pump();
+                VisualTree.Pump();
                 var page = (Page)window.HeroFrame().Content;
-                var headings = Find<Border>(page)
+                var headings = VisualTree.Descendants<Border>(page)
                     .Where(b => b.IsVisible && b.CornerRadius.TopLeft == 4 && b.Padding.Left == 14)
                     .OrderBy(b => b.TranslatePoint(new Point(0, 0), page).Y)
                     .ThenBy(b => b.TranslatePoint(new Point(0, 0), page).X)
-                    .Select(b => Find<TextBlock>(b).FirstOrDefault(t => t.IsVisible && !string.IsNullOrEmpty(t.Text))?.Text)
+                    .Select(b => VisualTree.Descendants<TextBlock>(b).FirstOrDefault(t => t.IsVisible && !string.IsNullOrEmpty(t.Text))?.Text)
                     .ToList();
 
                 Assert.That(headings.Last(), Is.EqualTo("Other"));
@@ -93,25 +93,5 @@ namespace Siniskalc.Homm3.Tests.Integration.Views
                 window.Close();
             }
         }
-
-        private static IEnumerable<T> Find<T>(DependencyObject root)
-            where T : DependencyObject
-        {
-            for (var i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
-            {
-                var child = VisualTreeHelper.GetChild(root, i);
-                if (child is T m)
-                {
-                    yield return m;
-                }
-
-                foreach (var n in Find<T>(child))
-                {
-                    yield return n;
-                }
-            }
-        }
-
-        private static void Pump() => Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
     }
 }

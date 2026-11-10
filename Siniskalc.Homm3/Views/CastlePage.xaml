@@ -155,7 +155,7 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" Margin="16,14,16,4">
-            <heroes:PageHeader ColorHex="{Binding ColorHex}" Title="{Binding Name}"
+            <wpf:PageHeader ColorHex="{Binding ColorHex}" Title="{Binding Name}"
                                EditedToolTip="This town has changes that are not saved yet"
                                ResetToolTip="Put everything in this town (owner, garrison, buildings, creatures and Mage Guild) back to what the savegame had">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom">
@@ -171,7 +171,7 @@
                         </ItemsControl.ItemsPanel>
                     </ItemsControl>
                 </StackPanel>
-            </heroes:PageHeader>
+            </wpf:PageHeader>
             <TextBlock Margin="0,4,0,0" Style="{StaticResource FieldNoteStyle}">
                 <Run Text="{Binding StatusText, Mode=OneWay}"/><Run Text=" · "/><Run Text="{Binding ShipyardText, Mode=OneWay}"/>
             </TextBlock>

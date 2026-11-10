@@ -61,10 +61,10 @@
                 CanExecute="GameLoadedCanExecute"/>
         <CommandBinding Command="{x:Static cmd:EditorCommands.ViewArtifacts}"
                 Executed="ViewArtifactsCmdExecuted"
-                CanExecute="GameLoadedCanExecute"/>
+                CanExecute="CatalogsCanExecute"/>
         <CommandBinding Command="{x:Static cmd:EditorCommands.ViewCreatures}"
                 Executed="ViewCreaturesCmdExecuted"
-                CanExecute="GameLoadedCanExecute"/>
+                CanExecute="CatalogsCanExecute"/>
         <CommandBinding Command="{x:Static ApplicationCommands.Help}"
                 Executed="HelpCmdExecuted"
                 CanExecute="AlwaysCanExecute"/>
@@ -164,8 +164,8 @@
             </MenuItem>
             <MenuItem Header="_View">
                 <MenuItem Header="_Pending changes" IsCheckable="True" IsChecked="{Binding IsPendingChangesOpen, Mode=TwoWay}" IsEnabled="{Binding IsGameLoaded}"/>
-                <MenuItem Command="{x:Static cmd:EditorCommands.ViewArtifacts}"/>
-                <MenuItem Command="{x:Static cmd:EditorCommands.ViewCreatures}"/>
+                <MenuItem Command="{x:Static cmd:EditorCommands.ViewArtifacts}" Visibility="{Binding HasCatalogs, Converter={StaticResource BoolToVisibility}}"/>
+                <MenuItem Command="{x:Static cmd:EditorCommands.ViewCreatures}" Visibility="{Binding HasCatalogs, Converter={StaticResource BoolToVisibility}}"/>
             </MenuItem>
             <MenuItem Header="_Settings..." Command="{x:Static cmd:EditorCommands.EditSettings}"
                       ToolTip="Saving, the advanced tools and the logging"/>

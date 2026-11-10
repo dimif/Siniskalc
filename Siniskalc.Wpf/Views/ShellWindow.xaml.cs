@@ -83,6 +83,11 @@
             e.CanExecute = this.IsGameLoaded;
         }
 
+        private void CatalogsCanExecute(object sender, CanExecuteRoutedEventArgs e)
+        {
+            e.CanExecute = this.ViewModel is { IsGameLoaded: true, HasCatalogs: true };
+        }
+
         private void OpenCmdExecuted(object sender, ExecutedRoutedEventArgs e)
         {
             this.WithViewModel(this.files.Open);
@@ -167,7 +172,7 @@
 
         private void ShowCatalog(string what, Func<ShellViewModel, AbstractFinderViewModel> create)
         {
-            if (this.ViewModel is not { IsGameLoaded: true } viewModel)
+            if (this.ViewModel is not { IsGameLoaded: true, HasCatalogs: true } viewModel)
             {
                 return;
             }
@@ -204,7 +209,7 @@
 
         private void AboutCmdExecuted(object sender, ExecutedRoutedEventArgs e)
         {
-            new AboutWindow(new AboutViewModel(this.about, this.urlLauncher)) { Owner = this }.ShowDialog();
+            new AboutWindow(new AboutViewModel(this.about, this.urlLauncher, this.ViewModel?.Modules ?? [])) { Owner = this }.ShowDialog();
         }
 
         private T? WithViewModel<T>(Func<ShellViewModel, T> action)

@@ -10,7 +10,7 @@ namespace Siniskalc.Wpf.Tests
         [Test]
         public void EveryFixtureHasOneKindAndSitsInTheFolderOfThatKind()
         {
-            Assert.That(Siniskalc.Tests.Homm.Common.TestFixtureConventions.Violations(typeof(TestFixtureConventionsTests).Assembly), Is.Empty);
+            Assert.That(Siniskalc.Tests.Common.TestFixtureConventions.Violations(typeof(TestFixtureConventionsTests).Assembly), Is.Empty);
         }
     }
 }

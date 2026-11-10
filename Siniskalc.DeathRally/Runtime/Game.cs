@@ -21,8 +21,8 @@ namespace Siniskalc.DeathRally.Runtime
         {
         }
 
-        /// <inheritdoc/>
-        public override string VersionName => "Death Rally";
+        /// <summary>Gets "Shareware" for a savegame of the shareware release and nothing for one of the full game, which needs no name beside the game.</summary>
+        public override string VersionName => this.Bytes.Length == Constants.SharewareSaveLength ? "Shareware" : string.Empty;
 
         /// <summary>Gets the position, in rank order, of the driver the player controls.</summary>
         public int PlayerIndex => this.History.Current.Header().GetModel(0).PlayerIndex;

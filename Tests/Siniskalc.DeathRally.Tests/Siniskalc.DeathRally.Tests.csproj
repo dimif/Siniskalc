@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
     <LangVersion>latest</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
     <IsPackable>false</IsPackable>
@@ -18,12 +19,12 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Siniskalc.DeathRally\Siniskalc.DeathRally.csproj" />
-    <ProjectReference Include="..\Siniskalc.Tests.Homm.Common\Siniskalc.Tests.Homm.Common.csproj" />
+    <ProjectReference Include="..\Siniskalc.Tests.Common\Siniskalc.Tests.Common.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <Using Include="NUnit.Framework" />
-    <Using Include="Siniskalc.Tests.Homm.Common" />
+    <Using Include="Siniskalc.Tests.Common" />
     <Using Include="System.IO" />
   </ItemGroup>
 

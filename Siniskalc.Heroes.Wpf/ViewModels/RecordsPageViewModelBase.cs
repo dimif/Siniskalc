@@ -3,6 +3,7 @@
     using System.Collections.Generic;
     using System.Linq;
     using Siniskalc.Core.Data;
+    using Siniskalc.Wpf.ViewModels;
 
     /// <summary>
     /// A page that edits the records of one or more kinds of a savegame (the mines, the shrines, the dwellings of a map): it has pending changes

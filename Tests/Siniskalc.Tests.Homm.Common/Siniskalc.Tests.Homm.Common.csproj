@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- What the test projects of Siniskalc.Homm2 and Siniskalc.Homm3 would otherwise each carry a copy of. It holds no test and references no game. -->
+  <!-- What the test projects of Siniskalc.Homm2 and Siniskalc.Homm3 would otherwise each carry a copy of, and that needs Siniskalc.Heroes. It holds no test and references no game; what knows no Heroes game is in Siniskalc.Tests.Common. -->
   <PropertyGroup>
     <TargetFramework>net8.0-windows</TargetFramework>
     <LangVersion>latest</LangVersion>
@@ -17,6 +17,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Siniskalc.Core\Siniskalc.Core.csproj" />
     <ProjectReference Include="..\..\Siniskalc.Heroes\Siniskalc.Heroes.csproj" />
+    <ProjectReference Include="..\Siniskalc.Tests.Common\Siniskalc.Tests.Common.csproj" />
   </ItemGroup>
 
   <ItemGroup>

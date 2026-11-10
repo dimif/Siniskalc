@@ -22,6 +22,8 @@ namespace Siniskalc.Core.Tests.Runtime
 
         public string ShortName { get; }
 
+        public GameAbout About { get; } = new([]);
+
         public string OpenPattern => "*.*";
 
         public string SavePattern => "*.*";

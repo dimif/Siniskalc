@@ -53,6 +53,18 @@ namespace Siniskalc.DeathRally.Tests.Data
         }
 
         [Test]
+        public void ANameThatDidNotChangeKeepsTheBytesTheGameLeftAfterItsZero()
+        {
+            var bytes = DriverSamples.Record().ToArray();
+            "Easy\0R TED\0\0"u8.CopyTo(bytes.AsSpan(DriverLayout.NameOffset));
+            var chunk = DriverSamples.Record().WithBytes(bytes);
+
+            var written = this.serializer.Serialize(chunk, this.deserializer.Deserialize(chunk) with { Mines = 32 });
+
+            Assert.That(written.ToArray()[..DriverLayout.NameLength], Is.EqualTo("Easy\0R TED\0\0"u8.ToArray()));
+        }
+
+        [Test]
         public void ANameLongerThanElevenCharactersIsRejected()
         {
             var chunk = DriverSamples.Record();

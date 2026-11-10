@@ -67,7 +67,7 @@ A non extensive list of entities extracted from the save files:
 * Advanced mode (**Settings... > Tools > Advanced mode**): a raw hex editor page for anything the editor does not model yet, and the Advanced menu to export the save bytes to a file and load them back, useful for diffing saves.
 
 New to the editor?
-Read the [user guide](docs/USER_GUIDE.md); it is also behind **Help > User guide** (F1).
+Read the [user guide](docs/USER_GUIDE.md); it is also behind **Help > User guide** (F1). What the pages of each game hold is in the guides of [Heroes of Might and Magic III and II](docs/USER_GUIDE_HOMM.md) and of [Death Rally](docs/USER_GUIDE_DEATH_RALLY.md).
 
 See [FUTURE_WORK.md](docs/FUTURE_WORK.md) for what is planned.
 

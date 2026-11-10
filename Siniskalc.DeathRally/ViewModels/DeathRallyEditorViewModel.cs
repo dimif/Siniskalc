@@ -18,6 +18,7 @@ namespace Siniskalc.DeathRally.ViewModels
         private readonly IByteEditTargetFactory byteEditTargets;
         private readonly Dictionary<int, DriverViewModel> drivers = [];
         private OverviewViewModel? overview;
+        private int pagesPlayer = -1;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DeathRallyEditorViewModel"/> class.
@@ -78,6 +79,27 @@ namespace Siniskalc.DeathRally.ViewModels
         /// <inheritdoc/>
         protected override object? PrepareGame(Game game) => new OverviewViewModel(game, this.text, this.ShowDriver);
 
+        /// <summary>
+        /// The pages of the drivers are built for the player they were made with (a rival and the player show different things), so when
+        /// an edit, an undo or a redo moves the player to another record they are built again.
+        /// </summary>
+        protected override void OnHistoryChanged()
+        {
+            var game = this.Loaded();
+            if (game.PlayerIndex == this.pagesPlayer)
+            {
+                return;
+            }
+
+            this.pagesPlayer = game.PlayerIndex;
+            var shown = this.CurrentPage as DriverViewModel;
+            this.CloseGame();
+            if (shown != null)
+            {
+                this.ShowDriver(shown.DriverIndex);
+            }
+        }
+
         /// <inheritdoc/>
         protected override void CloseGame()
         {
@@ -93,6 +115,7 @@ namespace Siniskalc.DeathRally.ViewModels
         protected override void OpenGame(Game game, object? prepared)
         {
             this.overview = (OverviewViewModel?)prepared;
+            this.pagesPlayer = game.PlayerIndex;
             this.RaisePropertyChanged(nameof(this.Overview));
         }
 

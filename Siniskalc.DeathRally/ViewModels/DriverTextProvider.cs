@@ -109,5 +109,26 @@ namespace Siniskalc.DeathRally.ViewModels
         /// </summary>
         /// <returns>The note on the page of a rival.</returns>
         public string RivalNote() => "Of a rival the editor changes the car, the upgrades, the colour and the points.";
+
+        /// <summary>
+        /// Says what the Adversary button does, and what to expect of it.
+        /// </summary>
+        /// <returns>The text under the button.</returns>
+        public string AdversaryExplanation() =>
+            "In the next race you drive the car of the Adversary, the end-game boss, painted in your colour and with its weapons, and the game "
+            + "calls you ADVERSARY. The game gives that car to whoever starts first, and the grid is the drivers in reverse order, so the button "
+            + "moves your record to the end of the list. It also gives you more points than the drivers before you, but fewer than the driver "
+            + "just before you, so the game does not see you as the champion and does not start the one-on-one against the Adversary. "
+            + "It lasts one race: after it the game sorts the drivers by their points again. The order of the drivers and your points change; "
+            + "Undo puts them back. Found by trying saves in the game, not read from a description of the game.";
+
+        /// <summary>
+        /// Says that the Adversary setup is done, or that it could not be.
+        /// </summary>
+        /// <param name="changed">Whether the savegame was changed.</param>
+        /// <returns>The line under the explanation.</returns>
+        public string AdversaryResult(bool changed) => changed
+            ? "Done: you are the last driver of the list, and the next race gives you the Adversary's car."
+            : "Nothing changed: the savegame is already set up, or the points of the drivers are too close to the greatest the game holds.";
     }
 }

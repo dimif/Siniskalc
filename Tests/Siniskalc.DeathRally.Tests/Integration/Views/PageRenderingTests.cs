@@ -1,4 +1,4 @@
-﻿namespace Siniskalc.DeathRally.Tests.Integration.Views
+namespace Siniskalc.DeathRally.Tests.Integration.Views
 {
     using System.Windows;
     using System.Windows.Controls;
@@ -53,7 +53,7 @@
                 VisualTree.Settle(window);
                 Assert.That(
                     Texts(window),
-                    Is.SupersetOf(new[] { "Death Rally", "Mimidi drives a Deliverator and is number 4 of 20.", "Savegame", "Slot name", "Difficulty", "Standings", "you" }),
+                    Is.SupersetOf(new[] { "Death Rally", "Mimidi drives a Deliverator and is number 4 of 20.", "Savegame", "Slot name", "Difficulty", "Adversary's car", "Drive the Adversary's car next race", "Standings", "you" }),
                     "the overview did not render");
                 Assert.That(VisualTree.Descendants<ComboBox>(VisualTree.Find<Page>(window)!).Single(c => c.IsVisible).SelectedItem, Is.EqualTo("Medium (I live to ride)"), "the overview does not show the difficulty");
                 var difficulty = VisualTree.Descendants<ComboBox>(VisualTree.Find<Page>(window)!).Single(c => c.IsVisible);

@@ -3,6 +3,7 @@ namespace Siniskalc.DeathRally.ViewModels
     using System;
     using System.Collections.Generic;
     using System.Linq;
+    using System.Windows.Input;
     using Siniskalc.Core.Data;
     using Siniskalc.DeathRally.Data;
     using Siniskalc.DeathRally.Entities;
@@ -34,6 +35,7 @@ namespace Siniskalc.DeathRally.ViewModels
             this.text = text;
             this.openDriver = openDriver;
             this.Standings = this.ReadStandings();
+            this.ArrangeAdversaryCommand = new DelegateCommand(_ => this.ArrangeAdversary());
             this.Difficulty = new ChoiceFieldViewModel(
                 "Difficulty",
                 Entities.Difficulty.All.Select(text.DifficultyName).ToList(),
@@ -41,6 +43,21 @@ namespace Siniskalc.DeathRally.ViewModels
                 this.SetDifficulty,
                 toolTip: text.DifficultyHint());
         }
+
+        /// <summary>
+        /// Gets the command that arranges the drivers so that the player drives the Adversary's car in the next race.
+        /// </summary>
+        public ICommand ArrangeAdversaryCommand { get; }
+
+        /// <summary>
+        /// Gets the text that explains what the Adversary button does.
+        /// </summary>
+        public string AdversaryExplanation => this.text.AdversaryExplanation();
+
+        /// <summary>
+        /// Gets what the last use of the Adversary button did, empty before it is used.
+        /// </summary>
+        public string AdversaryResult { get; private set; } = string.Empty;
 
         /// <summary>
         /// Gets the difficulty of the career, as a choice among the three of the game.
@@ -90,6 +107,12 @@ namespace Siniskalc.DeathRally.ViewModels
             this.Standings = this.ReadStandings();
             this.Difficulty.Refresh();
             this.RaiseAllPropertiesChanged();
+        }
+
+        private void ArrangeAdversary()
+        {
+            this.AdversaryResult = this.text.AdversaryResult(this.game.History.ArrangeAdversaryRace());
+            this.RaisePropertyChanged(nameof(this.AdversaryResult));
         }
 
         private void SetDifficulty(string name)

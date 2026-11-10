@@ -83,6 +83,51 @@ namespace Siniskalc.DeathRally.Tests.Integration.ViewModels
         }
 
         [Test]
+        public void TheAdversaryButtonMovesThePlayerToTheLastPlaceInTheStandingsAndInTheTree()
+        {
+            var overview = this.editor.Overview!;
+
+            overview.ArrangeAdversaryCommand.Execute(null);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(overview.Standings[19].IsPlayer, Is.True);
+                Assert.That(overview.Standings[19].Name, Is.EqualTo("Mimidi"));
+                Assert.That(overview.Summary, Is.EqualTo("Mimidi drives a Deliverator and is number 20 of 20."));
+                Assert.That(overview.AdversaryResult, Does.StartWith("Done"));
+                Assert.That(this.editor.NavigationNodes.Single().Children[0].Index, Is.EqualTo(19), "the tree lists the player first, now record 19");
+            });
+        }
+
+        [Test]
+        public void ThePageOfTheDriverThatTheButtonMovedIsBuiltAgainForItsNewPlace()
+        {
+            this.editor.ShowDriver(3);
+            var before = (DriverViewModel)this.editor.CurrentPage!;
+
+            this.editor.Overview!.ArrangeAdversaryCommand.Execute(null);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(before.IsPlayer, Is.True, "the page that was showing record 3 was the player's, and the driver of record 4 moved up to it");
+                var shown = (DriverViewModel)this.editor.CurrentPage!;
+                Assert.That(shown, Is.Not.SameAs(before));
+                Assert.That((shown.DriverIndex, shown.IsPlayer, shown.Name), Is.EqualTo((3, false, "MATT MILER")));
+            });
+        }
+
+        [Test]
+        public void TheAdversaryButtonSaysWhenThereWasNothingToChange()
+        {
+            var overview = this.editor.Overview!;
+            overview.ArrangeAdversaryCommand.Execute(null);
+
+            overview.ArrangeAdversaryCommand.Execute(null);
+
+            Assert.That(overview.AdversaryResult, Does.StartWith("Nothing changed"));
+        }
+
+        [Test]
         public void TheTreeIsSearchedByTheNameOfADriverAndByItsCar()
         {
             this.editor.NavigationFilter = "wraith";

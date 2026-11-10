@@ -69,6 +69,18 @@
 
                 <Border Style="{StaticResource CardStyle}" Width="420">
                     <StackPanel>
+                        <TextBlock Style="{StaticResource CardHeadingStyle}" Text="Adversary's car"/>
+                        <Button x:Name="adversaryButton" HorizontalAlignment="Left" Style="{StaticResource TileButton}" Width="260" Command="{Binding ArrangeAdversaryCommand}"
+                                ToolTip="Move your record to the end of the list and set the points, so that the next race gives you the Adversary's car">
+                            <TextBlock FontWeight="SemiBold" Text="Drive the Adversary's car next race"/>
+                        </Button>
+                        <TextBlock Style="{StaticResource FieldNoteStyle}" Margin="0,8,0,0" TextWrapping="Wrap" Text="{Binding AdversaryExplanation}"/>
+                        <TextBlock Style="{StaticResource FieldNoteStyle}" Margin="0,6,0,0" TextWrapping="Wrap" Foreground="{StaticResource AccentBrush}" Text="{Binding AdversaryResult}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardStyle}" Width="420">
+                    <StackPanel>
                         <TextBlock Style="{StaticResource CardHeadingStyle}" Text="Standings"/>
                         <ItemsControl Focusable="False" ItemsSource="{Binding Standings}" ItemTemplate="{StaticResource StandingTemplate}"/>
                     </StackPanel>

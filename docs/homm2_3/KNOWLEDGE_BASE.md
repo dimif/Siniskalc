@@ -2,7 +2,7 @@
 
 What is known about the savefile formats of Heroes of Might and Magic III and II that is not obvious from the code.
 The document has three parts: what is **common to both games**, what is **specific to HoMM2** and what is **specific to HoMM3**. A topic says what is known, what it means for the editor and what is still to be worked out; the saves that show it are listed under "Supporting savegames" at the end of the topic and described in the READMEs of `TestData` (folder names below are under `TestData`).
-How each thing is found is in `docs/LOCATING_ENTITIES.md`.
+How each thing is found is in `docs/homm2_3/LOCATING_ENTITIES.md`.
 Offsets are from the start of the chunk unless said otherwise. "Sure" means confirmed by diffing saves or against the game; anything else is a hypothesis.
 Add new findings to the topic they belong to, in the part of the game it concerns (or in the common part when it is true in both games).
 

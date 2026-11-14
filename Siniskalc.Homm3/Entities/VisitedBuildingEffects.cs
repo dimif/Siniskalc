@@ -4,7 +4,7 @@
 
     /// <summary>
     /// The effects of adventure map buildings that a hero visited and that are still on it: they last until the next battle, or until the
-    /// end of the week for the stables. The game keeps them as bits of three bytes of the hero (see <c>docs/KNOWLEDGE_BASE.md</c>).
+    /// end of the week for the stables. The game keeps them as bits of three bytes of the hero (see <c>docs/homm2_3/KNOWLEDGE_BASE.md</c>).
     /// </summary>
     [Flags]
     public enum VisitedBuildingEffects

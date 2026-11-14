@@ -33,7 +33,7 @@ Things worth knowing that are not obvious from the code:
 
 ## HoMM2
 
-`SaveLayoutLocator` recognises the base game's `.GM1` and the Price of Loyalty's `.GX1` (marker, header shift of 4 or 5 bytes, hero stride 236 or 250) and gives a `SaveLayout` with the date and the starts of the tables of players, heroes and castles. The tables are checked (every hero and every castle holds its own number), so a savegame that does not match is refused with `UnsupportedSavefileException` and never misread. The same class recognises a file from its first 16 bytes, which the shell uses to pick the game. The offsets are documented on the `Siniskalc.Homm2/Data/*Layout.cs` constants and what the saves showed is in the HoMM2 part of `docs/KNOWLEDGE_BASE.md`.
+`SaveLayoutLocator` recognises the base game's `.GM1` and the Price of Loyalty's `.GX1` (marker, header shift of 4 or 5 bytes, hero stride 236 or 250) and gives a `SaveLayout` with the date and the starts of the tables of players, heroes and castles. The tables are checked (every hero and every castle holds its own number), so a savegame that does not match is refused with `UnsupportedSavefileException` and never misread. The same class recognises a file from its first 16 bytes, which the shell uses to pick the game. The offsets are documented on the `Siniskalc.Homm2/Data/*Layout.cs` constants and what the saves showed is in the HoMM2 part of `docs/homm2_3/KNOWLEDGE_BASE.md`.
 
 ## Adding or changing a locator
 

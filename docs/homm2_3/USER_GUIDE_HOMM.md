@@ -3,7 +3,7 @@
 Siniskalc edits savegames of Heroes of Might and Magic III (Restoration of Erathia, Armageddon's Blade, Shadow of Death and Horn of the Abyss) and Heroes of Might and Magic II (The Succession Wars and The Price of Loyalty).
 Heroes Chronicles support is speculative and limited to heroes and towns.
 
-Opening, saving, undo, settings, backups, the log and the hex tools are the same for every game; see the [Siniskalc user guide](USER_GUIDE.md).
+Opening, saving, undo, settings, backups, the log and the hex tools are the same for every game; see the [Siniskalc user guide](../USER_GUIDE.md).
 This page is about what the Heroes pages hold. Savegames are `.GM1`, `.CGM` and similar; a map is not a savegame.
 
 ## Standard game definitions
@@ -59,4 +59,4 @@ Besides the **Hex** tab on every player, hero and town:
 
 - The save does not load: the editor says when the file is not compressed like a savegame (or is damaged), or is not a savegame of a version it knows.
   Check it is a real savegame (`.GM1`, `.CGM`, ...) and not a map.
-- For anything else (the game rejects or crashes on an edited save, reporting a problem) see the [Siniskalc user guide](USER_GUIDE.md#troubleshooting-and-reporting-a-problem).
+- For anything else (the game rejects or crashes on an edited save, reporting a problem) see the [Siniskalc user guide](../USER_GUIDE.md#troubleshooting-and-reporting-a-problem).

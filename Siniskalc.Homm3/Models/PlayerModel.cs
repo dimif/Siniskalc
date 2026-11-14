@@ -10,7 +10,7 @@
     /// </summary>
     /// <param name="Color">The player's colour, which is also how the game names the player.</param>
     /// <param name="Resources">What the player owns.</param>
-    /// <param name="Tavern">The two heroes the tavern of the player offers. Found by comparing savefiles; see docs/KNOWLEDGE_BASE.md.</param>
+    /// <param name="Tavern">The two heroes the tavern of the player offers. Found by comparing savefiles; see docs/homm2_3/KNOWLEDGE_BASE.md.</param>
     /// <param name="DaysLeft">
     /// The days before the player is banished for owning no town, 1 to 7, or 0 when the player has been banished; null while the player owns a town.
     /// </param>

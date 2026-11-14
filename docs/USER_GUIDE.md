@@ -2,8 +2,8 @@
 
 Siniskalc edits savegames of several games. This page is about the editor itself: opening, saving, undo, settings, backups, the log and the hex tools, which work the same for every game. What each game's pages hold is in the guide of that game:
 
-- [Heroes of Might and Magic III and II](USER_GUIDE_HOMM.md): players, heroes, towns, mines, dwellings, the map, the standard game definitions.
-- [Death Rally](USER_GUIDE_DEATH_RALLY.md): the drivers, their cars and upgrades, the black market and the Adversary's car.
+- [Heroes of Might and Magic III and II](homm2_3/USER_GUIDE_HOMM.md): players, heroes, towns, mines, dwellings, the map, the standard game definitions.
+- [Death Rally](../Siniskalc.DeathRally/docs/USER_GUIDE_DEATH_RALLY.md): the drivers, their cars and upgrades, the black market and the Adversary's car.
 
 It needs Windows and the .NET 8 runtime; there is nothing to install, unzip a release and run `Siniskalc.exe`.
 

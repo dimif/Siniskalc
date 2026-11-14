@@ -65,9 +65,9 @@ A non extensive list of entities extracted from the save files:
 * Advanced mode (**Settings... > Tools > Advanced mode**): a raw hex editor page for anything the editor does not model yet, and the Advanced menu to export the save bytes to a file and load them back, useful for diffing saves.
 
 New to the editor?
-Read the [user guide](docs/USER_GUIDE.md); it is also behind **Help > User guide** (F1). What the pages of each game hold is in the guides of [Heroes of Might and Magic III and II](docs/USER_GUIDE_HOMM.md) and of [Death Rally](docs/USER_GUIDE_DEATH_RALLY.md).
+Read the [user guide](docs/USER_GUIDE.md); it is also behind **Help > User guide** (F1). What the pages of each game hold is in the guides of [Heroes of Might and Magic III and II](docs/homm2_3/USER_GUIDE_HOMM.md) and of [Death Rally](Siniskalc.DeathRally/docs/USER_GUIDE_DEATH_RALLY.md).
 
-See [FUTURE_WORK.md](docs/FUTURE_WORK.md) for what is planned.
+See [FUTURE_WORK.md](docs/FUTURE_WORK.md) for what is planned for the editor, and [FUTURE_WORK_HOMM.md](docs/homm2_3/FUTURE_WORK_HOMM.md) for the Heroes of Might and Magic games.
 
 ## How? Download and run
 
@@ -92,8 +92,8 @@ Definitions are loaded once at startup: after editing them, restart the editor t
 
 If you want to add entities, do note that you must know the matching byte codes. You should be able to use Siniskalc's built-in hex viewer to see them (example: Load a save file with an unknown creature on a hero, check the hex for the hero's army, figure out the code of the unknown creature, update the JSON file, restart the editor, reload the file).
 
-See [Standard game definitions](docs/SINISKALC_ARCHITECTURE.md#standard-game-definitions) for the architecture and boundaries.
-See [Editing game definitions](docs/GAME_DEFINITIONS.md) for file formats, version inheritance and adding a faction.
+See [Standard game definitions](docs/homm2_3/SINISKALC_HOMM2_3_ARCHITECTURE.md#standard-game-definitions) for the architecture and boundaries.
+See [Editing game definitions](docs/homm2_3/GAME_DEFINITIONS.md) for file formats, version inheritance and adding a faction.
 
 ## Troubleshooting
 
@@ -122,7 +122,7 @@ I would like to add support other games, and for Siniskalc to be easily extensib
 The editing model is layered: a save is split into chunks (heroes, players, castles, ...), each deserialised into an immutable model.
 Edits go through an *edit session* that records pending changes against the original bytes, and only those bytes are patched on save, so unknown parts of the file are left untouched.
 
-See `CLAUDE.md` for the repo rules and `docs/SINISKALC_ARCHITECTURE.md` for how the view models, models and edit sessions fit together.
+See `CLAUDE.md` for the repo rules and `docs/SINISKALC_ARCHITECTURE.md` for how the view models, models and edit sessions fit together (`docs/homm2_3/SINISKALC_HOMM2_3_ARCHITECTURE.md` for what the Heroes of Might and Magic editors add).
 
 ## Building
 
@@ -135,7 +135,7 @@ dotnet test Siniskalc.sln --artifacts-path .artifacts
 
 ## Documents summary
 
-For a comprehensive list of what's been built, check  `CHANGELOG.md`, for how, check `docs/SINISKALC_ARCHITECTURE.md`, for what is known re: save formats etc. check `docs/KNOWLEDGE_BASE.md`. What is shared between the games and what is kept apart is in `.claude/agents/game-reconciler.md`. 
+For a comprehensive list of what's been built, check  `CHANGELOG.md`, for how, check `docs/SINISKALC_ARCHITECTURE.md`, for what is known re: save formats etc. check `docs/homm2_3/KNOWLEDGE_BASE.md`. What is shared between the games and what is kept apart is in `.claude/agents/game-reconciler.md`. 
 
 ## Feature requests, feedback, bug reports
 
@@ -143,15 +143,15 @@ If you need any feature, want to share feedback, report a bug, feel free to open
 
 ## Contributing
 
-* **Read list**: [`CLAUDE.md`](CLAUDE.md) has the repo rules. [`docs/SINISKALC_ARCHITECTURE.md`](docs/SINISKALC_ARCHITECTURE.md) shows how the projects, edit sessions, models and view models fit together.
-* **Where to start**: [`docs/FUTURE_WORK.md`](docs/FUTURE_WORK.md) lists open work and the saves that would settle open questions.
-* **Finding a new field in a savefile**: see [`docs/FUTURE_WORK.md`](docs/FUTURE_WORK.md) for the saves that would settle open questions, [`docs/LOCATING_ENTITIES.md`](docs/LOCATING_ENTITIES.md) for how things are located, and
-  [`docs/KNOWLEDGE_BASE.md`](docs/KNOWLEDGE_BASE.md) for what is already known. Record new findings there.
+* **Read list**: [`CLAUDE.md`](CLAUDE.md) has the repo rules. [`docs/SINISKALC_ARCHITECTURE.md`](docs/SINISKALC_ARCHITECTURE.md) shows how the projects, edit sessions, models and view models fit together; [`docs/homm2_3/SINISKALC_HOMM2_3_ARCHITECTURE.md`](docs/homm2_3/SINISKALC_HOMM2_3_ARCHITECTURE.md) has what the Heroes of Might and Magic editors add, and [`Siniskalc.DeathRally/README.md`](Siniskalc.DeathRally/README.md) has Death Rally.
+* **Where to start**: [`docs/FUTURE_WORK.md`](docs/FUTURE_WORK.md) lists the open work on the editor, and [`docs/homm2_3/FUTURE_WORK_HOMM.md`](docs/homm2_3/FUTURE_WORK_HOMM.md) the open work on the Heroes of Might and Magic games and the saves that would settle open questions.
+* **Finding a new field in a savefile**: see [`docs/homm2_3/FUTURE_WORK_HOMM.md`](docs/homm2_3/FUTURE_WORK_HOMM.md) for the saves that would settle open questions, [`docs/homm2_3/LOCATING_ENTITIES.md`](docs/homm2_3/LOCATING_ENTITIES.md) for how things are located, and
+  [`docs/homm2_3/KNOWLEDGE_BASE.md`](docs/homm2_3/KNOWLEDGE_BASE.md) for what is already known. Record new findings there.
 * **Test savegames**: name and place them by [`TestData/README.md`](TestData/README.md) and add a row to the README of their folder.
 * **Errors and logging**: see [`docs/ERROR_MODEL.md`](docs/ERROR_MODEL.md) and [`docs/LOGGING.md`](docs/LOGGING.md) (the logger, the levels, `serilog.json`).
 * **Before opening a PR**: run the whole suite (`dotnet test`); if the editor is running and locks the build output, add `--artifacts-path <another folder>`. Note user-visible changes in [`CHANGELOG.md`](CHANGELOG.md).
 
-Write established facts in `KNOWLEDGE_BASE.md`.
+Write established facts in `docs/homm2_3/KNOWLEDGE_BASE.md` (Death Rally's are in `Siniskalc.DeathRally/README.md`).
 
 ## Credits and acknowledgements
 

@@ -1,14 +1,14 @@
 # Siniskalc user guide: Death Rally
 
 Siniskalc edits savegames of Death Rally (1996, Remedy Entertainment): the full game and the shareware release.
-Opening, saving, undo, settings, backups, the log and the hex tools are the same for every game; see the [Siniskalc user guide](USER_GUIDE.md).
-This page is about what the Death Rally pages hold. How the format was found, and what is verified and what is not, is in the [README of the project](../Siniskalc.DeathRally/README.md).
+Opening, saving, undo, settings, backups, the log and the hex tools are the same for every game; see the [Siniskalc user guide](../../docs/USER_GUIDE.md).
+This page is about what the Death Rally pages hold. How the format was found, and what is verified and what is not, is in the [README of the project](../README.md).
 
 ## Savegames
 
 - The game keeps its savegames beside `dr.exe` as `DR.SG0` to `DR.SG7`; the last is the quicksave. The shareware release keeps `DR.SW0` to `DR.SW7` beside `RALLY.EXE`.
 - The window title reads "Death Rally (Shareware)" for a shareware savegame.
-- Copy a savegame before you edit it; the editor also keeps numbered copies on save (see [Backups](USER_GUIDE.md#backups)).
+- Copy a savegame before you edit it; the editor also keeps numbered copies on save (see [Backups](../../docs/USER_GUIDE.md#backups)).
 
 ## Navigation tree
 
@@ -46,4 +46,4 @@ What happens:
 
 - The editor says the file is not a Death Rally savegame: the savegame has to be exactly 2179 bytes (the full game) or 2195 bytes (the shareware release). A savegame that someone edited with a hex editor and broke (for example a character number that is not one of the twenty, each once) is not recognised either.
 - The car is very slow after you changed the car or the upgrades: the upgrades are over what the car takes; use **Max** to see its limits, or **None**.
-- For anything else see the [Siniskalc user guide](USER_GUIDE.md#troubleshooting-and-reporting-a-problem).
+- For anything else see the [Siniskalc user guide](../../docs/USER_GUIDE.md#troubleshooting-and-reporting-a-problem).

@@ -1,6 +1,6 @@
 # Logging
 
-How and what the editor logs. These rules apply to people and agents alike, to both games, and to every project that is not the exe.
+How and what the editor logs. These rules apply to people and agents alike, to every game, and to every project that is not the exe.
 Failures that the user must see are in `ERROR_MODEL.md`; this file is about what goes to the log file.
 
 ## At a glance

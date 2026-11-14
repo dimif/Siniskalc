@@ -135,7 +135,7 @@ dotnet test Siniskalc.sln --artifacts-path .artifacts
 
 ## Documents summary
 
-For a comprehensive list of what's been built, check  `CHANGELOG.md`, for how, check `docs/SINISKALC_ARCHITECTURE.md`, for what is known re: save formats etc. check `docs/homm2_3/KNOWLEDGE_BASE.md`. What is shared between the games and what is kept apart is in `.claude/agents/game-reconciler.md`. 
+For a comprehensive list of what's been built, check  `CHANGELOG.md`, for how, check `docs/SINISKALC_ARCHITECTURE.md`, for what is known re: save formats etc. check `docs/homm2_3/KNOWLEDGE_BASE.md`. What is shared between the Heroes of Might and Magic games and what is kept apart is in `docs/homm2_3/SHARING_DECISIONS.md`. 
 
 ## Feature requests, feedback, bug reports
 
@@ -143,7 +143,7 @@ If you need any feature, want to share feedback, report a bug, feel free to open
 
 ## Contributing
 
-* **Read list**: [`CLAUDE.md`](CLAUDE.md) has the repo rules. [`docs/SINISKALC_ARCHITECTURE.md`](docs/SINISKALC_ARCHITECTURE.md) shows how the projects, edit sessions, models and view models fit together; [`docs/homm2_3/SINISKALC_HOMM2_3_ARCHITECTURE.md`](docs/homm2_3/SINISKALC_HOMM2_3_ARCHITECTURE.md) has what the Heroes of Might and Magic editors add, and [`Siniskalc.DeathRally/README.md`](Siniskalc.DeathRally/README.md) has Death Rally.
+* **Read list**: [`CLAUDE.md`](CLAUDE.md) has the repo rules for every game, and [`docs/homm2_3/RULES_HOMM.md`](docs/homm2_3/RULES_HOMM.md) those of the Heroes of Might and Magic projects. [`docs/SINISKALC_ARCHITECTURE.md`](docs/SINISKALC_ARCHITECTURE.md) shows how the projects, edit sessions, models and view models fit together; [`docs/homm2_3/SINISKALC_HOMM2_3_ARCHITECTURE.md`](docs/homm2_3/SINISKALC_HOMM2_3_ARCHITECTURE.md) has what the Heroes of Might and Magic editors add, and [`Siniskalc.DeathRally/README.md`](Siniskalc.DeathRally/README.md) has Death Rally.
 * **Where to start**: [`docs/FUTURE_WORK.md`](docs/FUTURE_WORK.md) lists the open work on the editor, and [`docs/homm2_3/FUTURE_WORK_HOMM.md`](docs/homm2_3/FUTURE_WORK_HOMM.md) the open work on the Heroes of Might and Magic games and the saves that would settle open questions.
 * **Finding a new field in a savefile**: see [`docs/homm2_3/FUTURE_WORK_HOMM.md`](docs/homm2_3/FUTURE_WORK_HOMM.md) for the saves that would settle open questions, [`docs/homm2_3/LOCATING_ENTITIES.md`](docs/homm2_3/LOCATING_ENTITIES.md) for how things are located, and
   [`docs/homm2_3/KNOWLEDGE_BASE.md`](docs/homm2_3/KNOWLEDGE_BASE.md) for what is already known. Record new findings there.

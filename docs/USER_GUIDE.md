@@ -97,7 +97,7 @@ The first save of a file that does not exist yet has nothing to copy.
 Advanced mode is for finding out where things are in a savefile and for editing what the editor does not model yet.
 It shows:
 
-- a **Hex** tab on the pages of the parts of a savegame (the players, heroes and towns of Heroes of Might and Magic, a driver of Death Rally), which edits the raw bytes of that part of the savefile;
+- a **Hex** tab on the pages of the parts of a savegame, which edits the raw bytes of that part of the savefile;
 - the other Hex cards some games have (see the guide of the game);
 - the **Advanced** menu: **View save hex** shows the whole file with its known regions, **Export save bytes** writes the savegame, decompressed or decrypted, to a `.bin` file and **Load save from bytes** reads one back.
   These files are useful to compare two saves in a diff tool and to attach to a bug report.

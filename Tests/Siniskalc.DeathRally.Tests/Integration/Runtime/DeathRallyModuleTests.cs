@@ -67,7 +67,7 @@ namespace Siniskalc.DeathRally.Tests.Integration.Runtime
         [TestCase("MYSAVE.SG0")]
         [TestCase("DR.SG10")]
         [TestCase("DR.BAK")]
-        public void ANameTheGameWouldNotListIsRefusedWithTheNamesItReads(string name)
+        public void ANameTheGameWouldNotListGetsAReasonWithTheNamesItReads(string name)
         {
             Assert.That(Module().ValidateSavegameName(name), Does.Contain("DR.SG0 to DR.SG7").And.Contain("DR.SW0 to DR.SW7").And.Contain(name));
         }

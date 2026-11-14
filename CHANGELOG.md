@@ -9,6 +9,7 @@ Versions follow [Semantic Versioning](https://semver.org/); a release is made by
 - **Help > About** lists the games; each is a link to the legal notices of that game.
 - **File > Open** asks each game which files it reads, and has an "All files" entry: a savegame is recognised by its content, so one under an unusual name opens too.
 - **File > Recent** keeps a list per game.
+- **Save As** no longer refuses a name the game would not list (a Death Rally name other than its slots, a Heroes II name longer than 8 characters): it says so and asks whether to save under it all the same.
 
 ## [2.0.0] - 2026-11-06
 

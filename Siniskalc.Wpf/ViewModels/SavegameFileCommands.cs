@@ -147,9 +147,9 @@
                 return null;
             }
 
-            if (shell.ValidateSavegameName(path) is { } problem)
+            // A name the game would not list is the user's to choose: they are told, and the game is saved if they still want it.
+            if (shell.ValidateSavegameName(path) is { } problem && !this.messages.Confirm("Save Game", $"{problem}\n\nSave under this name anyway?"))
             {
-                this.messages.ShowWarning("Save Game", problem);
                 return null;
             }
 

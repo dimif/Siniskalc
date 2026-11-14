@@ -61,7 +61,7 @@
 
         /// <summary>
         /// Tells whether the game can list a savegame with this file name (the name with its extension, no folder): <c>null</c> when it can,
-        /// else what is wrong, in a sentence for the user. Used before the game is saved to a new file. Any name is fine by default.
+        /// else what is wrong, in a sentence for the user. Used before the game is saved to a new file: the user is told and may save under the name all the same. Any name is fine by default.
         /// </summary>
         /// <param name="fileName">The file name with its extension, without a folder.</param>
         /// <returns><see langword="null"/> if the name is fine; otherwise a sentence for the user saying what is wrong.</returns>

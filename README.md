@@ -2,7 +2,7 @@
 
 ## What
 
-A Windows desktop savegame editor for **Heroes of Might and Magic III** and **Heroes of Might and Magic II**.
+A Windows desktop savegame editor for classic games such as **Heroes of Might and Magic III** and **Heroes of Might and Magic II** and more (**Death Rally**, 1996, both shareware and full version)
 For HoMM3 it supports the following versions/expansions: 
   - Base, AKA: Restoration of Erathia
   - Armageddon's Blade
@@ -14,8 +14,6 @@ For HoMM2:
   - Base, AKA: The Succession Wars
   - The Price of Loyalty.
 
-It also edits the savegames of **Death Rally** (1996, `DR.SG0` to `DR.SG7`): the player's car, upgrades, cash, points and black-market items, and the rivals' cars, upgrades, colours and points (see `Siniskalc.DeathRally/README.md`).
-
 With Siniskalc you can edit Heroes (skills, armies, spells, artifacts), Towns (buildings, garrisons, spells), Players (resources, mines, dwellings) and more!
 See [Features](#features) for an expanded list.
 
@@ -23,7 +21,7 @@ All the common savefile types used by the 2 titles are supported, for single pla
 
 Saves have been tested with Horn of The Abyss version 1.8.1, HoMM3 Complete and HoMM2 Complete from gog.com
 
-## Features
+## HoMM 2 and 3 Features
 
 Siniskalc lets you edit many of the entities in a HoMM2 and HoMM3 savegame. They are all modelled in an easy-to-navigate UI that tracks all the pending changes and allows undo/redoing.
 

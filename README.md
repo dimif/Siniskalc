@@ -2,15 +2,16 @@
 
 ## What
 
-A Windows desktop savegame editor for classic games. One editor, several games: you open a savegame and Siniskalc recognises which game wrote it.
+A Windows desktop savegame editor for classic games.
 
-| Game | What is supported |
+| Game | What versions are supported |
 |---|---|
 | **Heroes of Might and Magic III** | Restoration of Erathia, Armageddon's Blade, The Shadow of Death, Horn of the Abyss (HotA, v1.8.1) and, in part, Heroes Chronicles |
 | **Heroes of Might and Magic II** | The Succession Wars and The Price of Loyalty |
 | **Death Rally** (1996) | The full game and the shareware release |
 
-Heroes of Might and Magic III and II are what the editor was made for and where most of the work went: with Siniskalc you can edit Heroes (skills, armies, spells, artifacts), Towns (buildings, garrisons, spells), Players (resources, mines, dwellings) and more!
+With Siniskalc, in Heroes of Might and Magic III and II you can edit Heroes (skills, armies, spells, artifacts), Towns (buildings, garrisons, spells), Players (resources, mines, dwellings) and more!
+
 In Death Rally you can edit the player and the rivals (cars, upgrades, colours, points, cash, black-market items).
 See [Features](#features) for an expanded list.
 
@@ -24,7 +25,7 @@ Saves have been tested with Horn of The Abyss version 1.8.1, HoMM3 Complete and 
 
 ## Features
 
-### In every game
+### Game-agnostic
 
 Every game is modelled in an easy-to-navigate UI that tracks all the pending changes and allows undo/redoing.
 
@@ -132,7 +133,7 @@ See [Editing game definitions](docs/homm2_3/GAME_DEFINITIONS.md) for file format
 
 ## Who is this for
 
-Players, map creators and tinkerers in general.
+Players, map creators, modders and tinkerers in general.
 
 ## Why
 

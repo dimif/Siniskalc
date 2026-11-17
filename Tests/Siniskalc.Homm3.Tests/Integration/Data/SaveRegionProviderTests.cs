@@ -1,5 +1,6 @@
 using System.Text;
 using Siniskalc.Core.Data;
+using Siniskalc.Heroes.Data;
 using Siniskalc.Heroes.Entities;
 using Siniskalc.Homm3.Data;
 using Siniskalc.Homm3.Runtime;
@@ -182,7 +183,7 @@ namespace Siniskalc.Homm3.Tests.Integration.Data
         [Test]
         public void ShiftedMovesTheRegionAndItsElementsAndPrefixesTheGroups()
         {
-            var region = new ByteRegion("Types", 10, 8, ByteRegionKind.Creatures, null, null, [new ByteRegion("Slot 1", 10, 4, ByteRegionKind.Creatures, "Types"), new ByteRegion("Slot 2", 14, 4, ByteRegionKind.Creatures, "Types")]);
+            var region = new ByteRegion("Types", 10, 8, HeroesByteRegionKinds.Creatures, null, null, [new ByteRegion("Slot 1", 10, 4, HeroesByteRegionKinds.Creatures, "Types"), new ByteRegion("Slot 2", 14, 4, HeroesByteRegionKinds.Creatures, "Types")]);
 
             var shifted = region.Shifted(100, "Hero");
 

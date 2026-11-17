@@ -77,16 +77,6 @@
         public int Tab { get; }
 
         /// <summary>
-        /// Gets a value indicating whether the node is a hero.
-        /// </summary>
-        public bool IsHero => this.Kind == NavNodeKind.Hero;
-
-        /// <summary>
-        /// Gets a value indicating whether the node is a castle.
-        /// </summary>
-        public bool IsCastle => this.Kind == NavNodeKind.Castle;
-
-        /// <summary>
         /// Gets what the filter of the tree also finds the node by, besides its title: words the node does not show in its title, such as
         /// the car of a driver. Empty for a node that is found by its title only.
         /// </summary>

@@ -264,14 +264,9 @@ namespace Siniskalc.DeathRally.Tests.Integration.ViewModels
         }
 
         [Test]
-        public void TheGameHasNoCatalogsOfArtifactsAndCreatures()
+        public void TheGameHasNoCatalogs()
         {
-            Assert.Multiple(() =>
-            {
-                Assert.That(this.editor.HasCatalogs, Is.False);
-                Assert.That(() => this.editor.CreateArtifactCatalog(), Throws.TypeOf<NotSupportedException>());
-                Assert.That(() => this.editor.CreateCreatureCatalog(), Throws.TypeOf<NotSupportedException>());
-            });
+            Assert.That(this.editor.Catalogs, Is.Empty);
         }
 
         private List<string> Visible() => this.editor.NavigationNodes.Single().Children.Where(d => d.IsVisible).Select(d => d.Title).ToList();

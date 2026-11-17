@@ -147,6 +147,56 @@ namespace Siniskalc.Wpf.Tests.Integration.Views
             }
         }
 
+        [Test]
+        public void TheViewMenuListsTheCatalogsOfTheGameThatIsShownOnceAfterItsOwnEntries()
+        {
+            var folder = Path.Combine(Path.GetTempPath(), "siniskalc-shell-view-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(folder);
+
+            try
+            {
+                EnsureApplication();
+                var settings = new SettingsStore(Path.Combine(folder, "settings.json"));
+                var recent = new RecentFilesStore(settings);
+                var module = new FakeGameModule("First Game", 0x11, "*.F1");
+                var shell = new ShellViewModel([module], settings, "Editor");
+                var window = new ShellWindow(
+                    new RecentFilesMenuViewModel(recent, shell.Modules),
+                    new ShellUrlLauncher(_ => { }),
+                    new AboutInfo("Editor", "1.0", "A test.", "https://example.org", "https://example.org/releases", "MIT", []),
+                    new HelpLinks("https://example.org/guide", "https://example.org/issues"),
+                    SilentMessages(),
+                    new SavegameFileCommands(recent, new Mock<IFileDialogs>().Object, SilentMessages())) { DataContext = shell };
+                window.Show();
+
+                try
+                {
+                    var view = VisualTree.Descendants<Menu>(window).Single().Items.OfType<MenuItem>().Single(m => (m.Header as string) == "_View");
+                    module.Editor.Catalogs = [new EditorCatalog("Cars", () => throw new NotSupportedException()), new EditorCatalog("Tracks", () => throw new NotSupportedException())];
+
+                    // The menu lists them each time it opens; opening it twice must not list them twice.
+                    view.RaiseEvent(new RoutedEventArgs(MenuItem.SubmenuOpenedEvent, view));
+                    view.RaiseEvent(new RoutedEventArgs(MenuItem.SubmenuOpenedEvent, view));
+
+                    Assert.That(view.Items.OfType<MenuItem>().Select(m => m.Header), Is.EqualTo(new object[] { "_Pending changes", "View Cars...", "View Tracks..." }));
+                    Assert.That(view.Items.OfType<MenuItem>().Skip(1).Select(m => m.IsEnabled), Is.All.False, "no game is open");
+
+                    module.Editor.Catalogs = [];
+                    view.RaiseEvent(new RoutedEventArgs(MenuItem.SubmenuOpenedEvent, view));
+
+                    Assert.That(view.Items.OfType<MenuItem>().Select(m => m.Header), Is.EqualTo(new object[] { "_Pending changes" }));
+                }
+                finally
+                {
+                    window.Close();
+                }
+            }
+            finally
+            {
+                Directory.Delete(folder, recursive: true);
+            }
+        }
+
         private static void EnsureApplication()
         {
             if (Application.Current == null)

@@ -14,6 +14,28 @@ namespace Siniskalc.DeathRally.Data
         /// <inheritdoc/>
         public IReadOnlyList<PendingChange> Diff(int index, DriverModel original, DriverModel current)
         {
+            // Another character means another driver stands here now: the record moved. Its fields are not compared with those of the
+            // driver that stood here, and it is put back with the whole order, as a field or a record alone would leave a driver twice.
+            // If the characters are no longer those of the savegame (bytes edited by hand), only the character is put back.
+            if (original.Character != current.Character)
+            {
+                return
+                [
+                    new PendingChange(
+                        current.Name,
+                        new Change(DeathRallyChangeAreas.General, "Place in the list", original.Name, current.Name),
+                        DeathRallyChunkKinds.Driver,
+                        index,
+                        history =>
+                        {
+                            if (!history.RestoreDriverOrder())
+                            {
+                                history.CreateDriverSession(index).Update(m => m with { Character = original.Character });
+                            }
+                        }),
+                ];
+            }
+
             var sink = new ChangeSink<DriverModel>((change, revert) =>
                 ChunkPendingChange.For<DriverChunk, DriverModel>(DeathRallyChunkKinds.Driver, current.Name, index, change, revert));
 
@@ -21,7 +43,6 @@ namespace Siniskalc.DeathRally.Data
                 sink.AddIfChanged(area, what, original, current, get, set);
 
             Add(DeathRallyChangeAreas.General, "Name", m => m.Name, (m, v) => m with { Name = v });
-            Add(DeathRallyChangeAreas.General, "Character", m => m.Character, (m, v) => m with { Character = v });
             Add(DeathRallyChangeAreas.Car, "Car", m => m.Car, (m, v) => m with { Car = v });
             Add(DeathRallyChangeAreas.Car, "Colour", m => m.Colour, (m, v) => m with { Colour = v });
             Add(DeathRallyChangeAreas.Car, "Damage", m => m.Damage, (m, v) => m with { Damage = v });

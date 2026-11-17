@@ -107,7 +107,8 @@ namespace Siniskalc.DeathRally.Tests.Integration.Views
                 driver.SelectedTab = 1;
                 VisualTree.Settle(window);
                 Assert.That(hex.IsVisible, Is.True, "the hex tab does not show the bytes of the driver");
-                Assert.That(VisualTree.Descendants<TextBlock>(page).Any(t => t.IsVisible && t.Text == "Black market"), Is.False, "the cards show under the hex tab");
+                Assert.That(VisualTree.Descendants<TextBlock>(page).Any(t => t.IsVisible && t.Text == "Career"), Is.False, "the cards show under the hex tab");
+                Assert.That(VisualTree.Descendants<TextBlock>(hex).Select(t => t.Text), Does.Contain("Black market"), "the legend of the hex tab does not name the kind of region of the game");
                 Assert.That(VisualTree.Descendants<TextBlock>(hex).Select(t => t.Text), Does.Contain("Cash"), "the hex tab does not name the fields of the record");
                 driver.SelectedTab = 0;
                 VisualTree.Settle(window);

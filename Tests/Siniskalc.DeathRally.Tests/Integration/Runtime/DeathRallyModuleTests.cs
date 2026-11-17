@@ -2,6 +2,7 @@ namespace Siniskalc.DeathRally.Tests.Integration.Runtime
 {
     using Siniskalc.DeathRally.Data;
     using Siniskalc.DeathRally.Runtime;
+    using Siniskalc.DeathRally.ViewModels;
 
     /// <summary>
     /// Tests how the module tells the host which files are savegames of Death Rally, with the saves of <c>TestData/DeathRally/Careers</c>.
@@ -86,6 +87,6 @@ namespace Siniskalc.DeathRally.Tests.Integration.Runtime
             Assert.That(Module().About.Notices, Is.EqualTo(new[] { "Death Rally is a trademark of Remedy Entertainment. This project is not affiliated with or endorsed by Remedy Entertainment or Apogee." }));
         }
 
-        private static DeathRallyModule Module() => new(new SaveLayoutLocator(), () => throw new InvalidOperationException("No editor is made here."));
+        private static DeathRallyModule Module() => new(new SaveLayoutLocator(), () => throw new InvalidOperationException("No editor is made here."), new DriverTextProvider());
     }
 }

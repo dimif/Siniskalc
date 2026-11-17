@@ -25,10 +25,10 @@ namespace Siniskalc.DeathRally.ViewModels
         /// </summary>
         public const string RankBadge = "rank";
 
-        // A driver stands where a hero stands in the tree of another game: a record that is found by its number.
+        // A driver is a record of the tree, found by its number.
         private static readonly IReadOnlyDictionary<NavNodeKind, ChunkKind> Kinds = new Dictionary<NavNodeKind, ChunkKind>
         {
-            [NavNodeKind.Hero] = DeathRallyChunkKinds.Driver,
+            [NavNodeKind.Record] = DeathRallyChunkKinds.Driver,
         };
 
         private readonly DriverTextProvider text;
@@ -73,7 +73,7 @@ namespace Siniskalc.DeathRally.ViewModels
             {
                 var driver = drivers.GetModel(index);
                 var rank = index + 1;
-                var node = new NavNodeViewModel(driver.Name, this.text.NavSubtitle(driver, index == player), CarPaint.HexOf(driver.Colour, index == player), NavNodeKind.Hero, index, onSelected: tree.OnSelected)
+                var node = new NavNodeViewModel(driver.Name, this.text.NavSubtitle(driver, index == player), CarPaint.HexOf(driver.Colour, index == player), NavNodeKind.Record, index, onSelected: tree.OnSelected)
                 {
                     // The tree is also searched by the car, which the title does not hold.
                     Keywords = this.text.CarName(driver.Car),

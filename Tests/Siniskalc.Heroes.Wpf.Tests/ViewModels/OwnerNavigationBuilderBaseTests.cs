@@ -85,7 +85,7 @@ namespace Siniskalc.Heroes.Wpf.Tests.ViewModels
         [Test]
         public void TheChunkKindsAreThoseTheGameGave()
         {
-            var kinds = new Dictionary<NavNodeKind, ChunkKind> { [NavNodeKind.Hero] = new("Hero", 0) };
+            var kinds = new Dictionary<NavNodeKind, ChunkKind> { [HeroesNavNodeKinds.Hero] = new("Hero", 0) };
 
             Assert.That(new TestKindsBuilder(kinds).ChunkKinds, Is.SameAs(kinds));
         }

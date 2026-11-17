@@ -71,6 +71,48 @@ namespace Siniskalc.DeathRally.Tests.Integration.Data
         }
 
         [Test]
+        public void RevertingThePlaceOfOneDriverPutsEveryRecordBackWithOnlyThePointsOfTheLastTwoStillChanged()
+        {
+            var game = TestServices.Service().LoadGameFromFile(Saves.PathOf(Save));
+            var before = Enumerable.Range(0, 20).Select(i => game.History.Current.Drivers()[i].ToArray()).ToList();
+            game.History.ArrangeAdversaryRace();
+
+            game.History.Revert(game.History.GetPendingChanges().First(c => c.Change.Description == "Place in the list"));
+
+            var after = Enumerable.Range(0, 20).Select(i => game.History.Current.Drivers()[i].ToArray()).ToList();
+            var pointBytes = Enumerable.Range(DriverLayout.PointsOffset, 4).ToList();
+            Assert.Multiple(() =>
+            {
+                Assert.That(game.PlayerIndex, Is.EqualTo(3));
+                Assert.That(game.History.Current.Drivers().GetModels().Select(d => d.Character).Distinct().Count(), Is.EqualTo(20));
+                for (var index = 0; index < 20; index++)
+                {
+                    var differing = Enumerable.Range(0, before[index].Length).Where(b => before[index][b] != after[index][b]).ToList();
+                    Assert.That(differing.Except(pointBytes), Is.Empty, $"record {index} is the driver it was");
+                }
+
+                Assert.That(game.History.GetPendingChanges().Select(c => c.Change.Description), Is.All.EqualTo("Points"));
+            });
+        }
+
+        [Test]
+        public void RevertingThePlayersRecordPutsTheRecordsBackTooSoThePlayerIsTheSameDriver()
+        {
+            var game = TestServices.Service().LoadGameFromFile(Saves.PathOf(Save));
+            game.History.ArrangeAdversaryRace();
+
+            game.History.Revert(game.History.GetPendingChanges().Single(c => c.Change.Description == "Player's record"));
+
+            var drivers = game.History.Current.Drivers().GetModels();
+            Assert.Multiple(() =>
+            {
+                Assert.That(game.PlayerIndex, Is.EqualTo(3));
+                Assert.That(drivers[3].Name, Is.EqualTo("Mimidi"));
+                Assert.That(drivers.Select(d => d.Character).Distinct().Count(), Is.EqualTo(20));
+            });
+        }
+
+        [Test]
         public void ArrangingASecondTimeChangesNothing()
         {
             var game = TestServices.Service().LoadGameFromFile(Saves.PathOf(Save));

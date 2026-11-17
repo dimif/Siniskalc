@@ -84,6 +84,18 @@ namespace Siniskalc.DeathRally.ViewModels
         /// </summary>
         /// <param name="difficulty">The difficulty.</param>
         /// <returns>The name in the list of the difficulties.</returns>
+        /// <summary>
+        /// Gets what the user is told when a savegame gets a name the game does not list.
+        /// </summary>
+        /// <param name="fileName">The name that was picked, without a folder.</param>
+        /// <param name="firstSlot">The name of the first savegame of the full game.</param>
+        /// <param name="lastSlot">The name of the last savegame of the full game.</param>
+        /// <param name="firstSharewareSlot">The name of the first savegame of the shareware release.</param>
+        /// <param name="lastSharewareSlot">The name of the last savegame of the shareware release.</param>
+        /// <returns>The sentence.</returns>
+        public string SavegameNameProblem(string fileName, string firstSlot, string lastSlot, string firstSharewareSlot, string lastSharewareSlot) =>
+            $"Death Rally only reads the savegames {firstSlot} to {lastSlot} (the shareware release {firstSharewareSlot} to {lastSharewareSlot}). \"{fileName}\" would not show in the game.";
+
         public string DifficultyName(Difficulty difficulty) => $"{difficulty.Name} ({difficulty.Title})";
 
         /// <summary>

@@ -190,9 +190,9 @@
         public bool HasPendingChanges => this.editor.HasPendingChanges;
 
         /// <summary>
-        /// Gets a value indicating whether the game that is shown has artifacts and creatures to list in the View menu.
+        /// Gets the catalogs of the game that is shown, for the View menu; none when the game has nothing to list.
         /// </summary>
-        public bool HasCatalogs => this.editor.HasCatalogs;
+        public IReadOnlyList<EditorCatalog> Catalogs => this.editor.Catalogs;
 
         /// <summary>
         /// Gets the file dialog filter for opening a savegame: with several games, every game's types together and then each game's alone; with one, just its types.
@@ -272,18 +272,6 @@
         /// </summary>
         /// <returns>The dump of the savefile.</returns>
         public SaveHexDump CreateSaveHexDump() => this.editor.CreateSaveHexDump();
-
-        /// <summary>
-        /// Makes a read-only finder of the artifacts of the open game, with their byte codes.
-        /// </summary>
-        /// <returns>The finder.</returns>
-        public AbstractFinderViewModel CreateArtifactCatalog() => this.editor.CreateArtifactCatalog();
-
-        /// <summary>
-        /// Makes a read-only finder of the creatures of the open game, with their byte codes.
-        /// </summary>
-        /// <returns>The finder.</returns>
-        public AbstractFinderViewModel CreateCreatureCatalog() => this.editor.CreateCreatureCatalog();
 
         /// <summary>
         /// Goes back to the state before the last edit.

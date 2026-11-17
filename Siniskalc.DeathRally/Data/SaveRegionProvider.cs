@@ -10,8 +10,6 @@ namespace Siniskalc.DeathRally.Data
     /// </summary>
     public sealed class SaveRegionProvider : ISaveRegionProvider
     {
-        private const int NumberLength = 4;
-
         /// <inheritdoc/>
         public IReadOnlyList<ByteRegion> GetRegions(SaveDocument document, byte[] bytes)
         {

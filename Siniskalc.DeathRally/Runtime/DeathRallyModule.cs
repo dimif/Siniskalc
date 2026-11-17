@@ -20,14 +20,16 @@ namespace Siniskalc.DeathRally.Runtime
 
         private readonly ISaveLayoutLocator locator;
         private readonly Func<DeathRallyEditorViewModel> createEditor;
+        private readonly DriverTextProvider text;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DeathRallyModule"/> class.
         /// </summary>
         /// <param name="locator">Tells whether the bytes of a file, without the cipher, are a savegame of the game.</param>
         /// <param name="createEditor">Makes an editor with nothing loaded (the composition root builds its collaborators).</param>
-        public DeathRallyModule(ISaveLayoutLocator locator, Func<DeathRallyEditorViewModel> createEditor)
+        public DeathRallyModule(ISaveLayoutLocator locator, Func<DeathRallyEditorViewModel> createEditor, DriverTextProvider text)
         {
+            this.text = text;
             this.locator = locator;
             this.createEditor = createEditor;
         }
@@ -86,7 +88,12 @@ namespace Siniskalc.DeathRally.Runtime
                 && extension[^1] < '0' + SlotCount;
             return isSlot
                 ? null
-                : $"Death Rally only reads the savegames {SavegameStem}{ExtensionStart}0 to {SavegameStem}{ExtensionStart}{SlotCount - 1} (the shareware release {SavegameStem}{SharewareExtensionStart}0 to {SavegameStem}{SharewareExtensionStart}{SlotCount - 1}). \"{Path.GetFileName(fileName)}\" would not show in the game.";
+                : this.text.SavegameNameProblem(
+                    Path.GetFileName(fileName),
+                    $"{SavegameStem}{ExtensionStart}0",
+                    $"{SavegameStem}{ExtensionStart}{SlotCount - 1}",
+                    $"{SavegameStem}{SharewareExtensionStart}0",
+                    $"{SavegameStem}{SharewareExtensionStart}{SlotCount - 1}");
         }
     }
 }

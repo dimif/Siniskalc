@@ -99,6 +99,20 @@ namespace Siniskalc.DeathRally.Tests.Data
         }
 
         [Test]
+        public void ASlotNameThatFillsTheFieldToItsLastByteIsLeftAsItIsWhenTheDifficultyIsEdited()
+        {
+            var bytes = Header().ToArray();
+            "123456789012345"u8.CopyTo(bytes.AsSpan(HeaderLayout.SlotNameOffset));
+            var chunk = new SaveHeaderChunk(bytes);
+
+            var written = this.serializer.Serialize(chunk, this.deserializer.Deserialize(chunk) with { Difficulty = Difficulty.Hard });
+
+            var expected = chunk.ToArray();
+            expected[HeaderLayout.DifficultyOffset] = 2;
+            Assert.That(written.ToArray(), Is.EqualTo(expected));
+        }
+
+        [Test]
         public void ASlotNameLongerThanFourteenCharactersIsRejected()
         {
             var chunk = Header();

@@ -37,7 +37,7 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
 
             Assert.That(disabled.Children, Has.Count.EqualTo(21));
             Assert.That(names, Is.SupersetOf(new[] { "Adrienne", "Gelu", "Giselle", "Dracon", "Xeron", "Haart Lich", "Mutare", "Mutare Drake", "Kilgor", "Boragus", "Kinkeria", "Derek", "Bidley", "Tark", "Tavin", "Murdoch", "Frederick", "Biarma" }));
-            Assert.That(disabled.Children, Has.All.Matches<NavNodeViewModel>(h => h.Kind == NavNodeKind.Hero));
+            Assert.That(disabled.Children, Has.All.Matches<NavNodeViewModel>(h => h.Kind == HeroesNavNodeKinds.Hero));
         }
 
         [Test]

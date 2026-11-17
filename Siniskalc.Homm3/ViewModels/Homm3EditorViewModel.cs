@@ -60,6 +60,13 @@
         public OverviewViewModel? Overview => this.overview;
 
         /// <inheritdoc/>
+        public override IReadOnlyList<EditorCatalog> Catalogs =>
+        [
+            new EditorCatalog("Artifacts", this.CreateArtifactCatalog),
+            new EditorCatalog("Creatures", this.CreateCreatureCatalog),
+        ];
+
+        /// <inheritdoc/>
         public override string NavigationSearchPlaceholder => "Search players, heroes, towns...";
 
         /// <inheritdoc/>
@@ -223,12 +230,20 @@
             this.SetCurrentPage(castle);
         }
 
-        /// <inheritdoc/>
-        public override AbstractFinderViewModel CreateArtifactCatalog() =>
+        /// <summary>
+        /// Makes a read-only finder of every artifact of the open game, with the byte code of each.
+        /// </summary>
+        /// <returns>The finder; its rows have no action.</returns>
+        /// <exception cref="System.InvalidOperationException">No game is loaded.</exception>
+        public AbstractFinderViewModel CreateArtifactCatalog() =>
             ArtifactFinderViewModel.ForCatalog(this.Loaded().History.Current.Catalog(), this.effectLines);
 
-        /// <inheritdoc/>
-        public override AbstractFinderViewModel CreateCreatureCatalog() =>
+        /// <summary>
+        /// Makes a read-only finder of every creature of the open game, with the byte code of each.
+        /// </summary>
+        /// <returns>The finder; its rows have no action.</returns>
+        /// <exception cref="System.InvalidOperationException">No game is loaded.</exception>
+        public AbstractFinderViewModel CreateCreatureCatalog() =>
             new CreatureFinderViewModel(this.Loaded().History.Current.Catalog().Creatures.All.Select(c => ((Heroes.Entities.ICreature)c, c.Info)));
 
         /// <inheritdoc/>
@@ -278,61 +293,63 @@
         /// <inheritdoc/>
         protected override void OnNodeSelected(NavNodeViewModel node)
         {
-            switch (node.Kind)
+            var kind = node.Kind;
+            if (kind == HeroesNavNodeKinds.Hero)
             {
-                case NavNodeKind.Hero:
-                    this.ShowHero(node.Index);
-                    break;
-                case NavNodeKind.Player:
-                    this.ShowPlayer(node.Index);
-                    break;
-                case NavNodeKind.PlayerTab:
-                    this.ShowPlayer(node.Index, node.Tab);
-                    break;
-                case NavNodeKind.Castle:
-                    this.ShowCastle(node.Index);
-                    break;
-                case NavNodeKind.OwnerSubGroup when node.Index < 0:
-                    this.ShowNeutral(node.Tab, NeutralViewModel.OwnerOf(node.Index));
-                    break;
-                case NavNodeKind.OwnerSubGroup:
-                    this.ShowPlayer(node.Index, node.Tab);
-                    break;
-                case NavNodeKind.Neutral:
-                case NavNodeKind.NeutralTab:
-                    this.ShowNeutral(node.Tab, NeutralViewModel.OwnerOf(node.Index));
-                    break;
-                case NavNodeKind.Mine:
-                    this.ShowMine(node.Index);
-                    break;
-                case NavNodeKind.Dwelling:
-                    this.ShowDwelling(node.Index);
-                    break;
-                case NavNodeKind.Overview:
-                    this.ShowOverview();
-                    break;
-                case NavNodeKind.Map:
-                    this.ShowMap();
-                    break;
-                case NavNodeKind.MapSection:
-                    this.ShowMap(node.Tab);
-                    break;
-                case NavNodeKind.MapObject:
-                    this.ShowMap(node.Tab, node.Index);
-                    break;
+                this.ShowHero(node.Index);
+            }
+            else if (kind == HeroesNavNodeKinds.Player)
+            {
+                this.ShowPlayer(node.Index);
+            }
+            else if (kind == HeroesNavNodeKinds.PlayerTab || (kind == HeroesNavNodeKinds.OwnerSubGroup && node.Index >= 0))
+            {
+                this.ShowPlayer(node.Index, node.Tab);
+            }
+            else if (kind == HeroesNavNodeKinds.Castle)
+            {
+                this.ShowCastle(node.Index);
+            }
+            else if (kind == HeroesNavNodeKinds.OwnerSubGroup || kind == HeroesNavNodeKinds.Neutral || kind == HeroesNavNodeKinds.NeutralTab)
+            {
+                this.ShowNeutral(node.Tab, NeutralViewModel.OwnerOf(node.Index));
+            }
+            else if (kind == HeroesNavNodeKinds.Mine)
+            {
+                this.ShowMine(node.Index);
+            }
+            else if (kind == HeroesNavNodeKinds.Dwelling)
+            {
+                this.ShowDwelling(node.Index);
+            }
+            else if (kind == NavNodeKind.Overview)
+            {
+                this.ShowOverview();
+            }
+            else if (kind == HeroesNavNodeKinds.Map)
+            {
+                this.ShowMap();
+            }
+            else if (kind == HeroesNavNodeKinds.MapSection)
+            {
+                this.ShowMap(node.Tab);
+            }
+            else if (kind == HeroesNavNodeKinds.MapObject)
+            {
+                this.ShowMap(node.Tab, node.Index);
             }
         }
 
         private NavNodeViewModel? MapNodeOf(MapViewModel page)
         {
-            var mapNode = this.Navigation.MapNode;
+            var mapNode = this.Navigation.MapNode();
             if (page.SelectedTab is MapSections.Overview or MapSections.Hex || mapNode == null)
             {
                 return mapNode;
             }
 
             var section = mapNode.Children.Concat(mapNode.Children.SelectMany(n => n.Children))
-                .FirstOrDefault(n => n.Kind == NavNodeKind.MapSection && n.Tab == (page.SelectedTab == MapSections.BankDetails ? page.BankSection : page.SelectedTab));
+                .FirstOrDefault(n => n.Kind == HeroesNavNodeKinds.MapSection && n.Tab == (page.SelectedTab == MapSections.BankDetails ? page.BankSection : page.SelectedTab));
             return page.SelectedBank is { } selected
                 ? section?.Children.FirstOrDefault(n => n.Index == selected.Index) ?? section
                 : section;

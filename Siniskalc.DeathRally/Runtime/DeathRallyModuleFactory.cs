@@ -28,7 +28,7 @@ namespace Siniskalc.DeathRally.Runtime
                 bytesPatcher);
             this.GameService = new SavegameService<Game>(new SavegameParser(locator, documents), new DeathRallyCodec(new RawSavefileCodec()), backup);
             this.SaveRegionProvider = new SaveRegionProvider();
-            this.Module = new DeathRallyModule(locator, this.CreateEditor);
+            this.Module = new DeathRallyModule(locator, this.CreateEditor, this.text);
         }
 
         /// <summary>

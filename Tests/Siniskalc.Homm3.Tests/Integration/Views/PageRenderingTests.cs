@@ -172,7 +172,7 @@ namespace Siniskalc.Homm3.Tests.Integration.Views
             var path = Path.Combine("TestData", "Hota", "CreatureBanks", "creature_banks_00_baseline.GM2");
             var editor = TestServices.CreateHomm3Editor();
             editor.LoadGameFromBytes(TestServices.SavefileCodec.Read(path), path);
-            var node = editor.NavigationNodes.Descendants().Last(n => n.Kind == NavNodeKind.MapObject && n.Tab == section);
+            var node = editor.NavigationNodes.Descendants().Last(n => n.Kind == HeroesNavNodeKinds.MapObject && n.Tab == section);
             node.IsSelected = true;
             var model = editor.CurrentPageOf<MapViewModel>();
             using (model)
@@ -295,7 +295,7 @@ namespace Siniskalc.Homm3.Tests.Integration.Views
                     }
                 }
 
-                var castleNode = editor.NavigationNodes.Descendants().First(n => n.Kind == NavNodeKind.Castle);
+                var castleNode = editor.NavigationNodes.Descendants().First(n => n.Kind == HeroesNavNodeKinds.Castle);
                 castleNode.IsSelected = true;
                 VisualTree.Pump();
                 var castle = editor.CurrentPageOf<CastleViewModel>();
@@ -332,7 +332,7 @@ namespace Siniskalc.Homm3.Tests.Integration.Views
                 var frame = window.HeroFrame();
                 VisualTree.Pump();
 
-                var mine = editor.PlayerNodes().Where(n => n.Kind == NavNodeKind.Player).SelectMany(n => n.Descendants()).First(n => n.Kind == NavNodeKind.Mine);
+                var mine = editor.PlayerNodes().Where(n => n.Kind == HeroesNavNodeKinds.Player).SelectMany(n => n.Descendants()).First(n => n.Kind == HeroesNavNodeKinds.Mine);
                 mine.IsSelected = true;
                 VisualTree.Pump();
                 var player = editor.CurrentPageOf<PlayerViewModel>();
@@ -364,7 +364,7 @@ namespace Siniskalc.Homm3.Tests.Integration.Views
                 editor.Redo();
                 VisualTree.Settle(window);
                 Assert.That(badge.IsVisible, Is.True);
-                var other = editor.PlayerNodes().Single(n => n.Kind == NavNodeKind.Neutral).Descendants().First(n => n.Kind == NavNodeKind.Mine);
+                var other = editor.PlayerNodes().Single(n => n.Kind == HeroesNavNodeKinds.Neutral).Descendants().First(n => n.Kind == HeroesNavNodeKinds.Mine);
                 other.IsSelected = true;
                 VisualTree.Settle(window);
                 Assert.That(editor.CurrentPageOf<NeutralViewModel>().MapObjects.GuardEditor!.HasPendingChanges, Is.False);

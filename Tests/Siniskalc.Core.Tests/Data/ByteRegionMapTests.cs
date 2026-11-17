@@ -61,7 +61,7 @@ namespace Siniskalc.Core.Tests.Data
         [Test]
         public void ThePartsOfARegionAreMappedAndNotTheRegionThatHoldsThem()
         {
-            var group = new ByteRegion("Army", 0, 8, ByteRegionKind.Creatures, null, null, [Leaf("Slot 1", 0, 4), Leaf("Slot 2", 4, 4)]);
+            var group = new ByteRegion("Army", 0, 8, ByteRegionKind.Stats, null, null, [Leaf("Slot 1", 0, 4), Leaf("Slot 2", 4, 4)]);
             var map = new ByteRegionMap([group], 8);
 
             Assert.That(map.FindLeaf(3)?.Name, Is.EqualTo("Slot 1"));

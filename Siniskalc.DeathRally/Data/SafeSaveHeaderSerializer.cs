@@ -17,7 +17,6 @@ namespace Siniskalc.DeathRally.Data
         public SaveHeaderChunk Serialize(SaveHeaderChunk chunk, SaveHeaderModel model)
         {
             RangeGuard.ThrowIfOutOfRange(model.PlayerIndex, 0, Constants.DriverCount - 1, nameof(model));
-            RangeGuard.ThrowIfOutOfRange(model.SlotName.Length, 0, Constants.Header.MaxSlotNameLength, nameof(model));
             var bytes = chunk.ToArray();
             bytes[HeaderLayout.PlayerIndexOffset] = (byte)model.PlayerIndex;
             var difficultyIsKnown = bytes[HeaderLayout.DifficultyOffset] <= Difficulty.Hard.Code;
@@ -29,6 +28,8 @@ namespace Siniskalc.DeathRally.Data
             var slot = bytes.AsSpan(HeaderLayout.SlotNameOffset, HeaderLayout.SlotNameLength);
             if (ZeroTerminatedText.Read(slot) != model.SlotName)
             {
+                // A name the field already holds is left as it is, also one that fills it to the last byte; only a new one has to fit.
+                RangeGuard.ThrowIfOutOfRange(model.SlotName.Length, 0, Constants.Header.MaxSlotNameLength, nameof(model));
                 ZeroTerminatedText.Write(slot, model.SlotName);
             }
 

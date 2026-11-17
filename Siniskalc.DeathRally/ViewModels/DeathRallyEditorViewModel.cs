@@ -40,11 +40,6 @@ namespace Siniskalc.DeathRally.ViewModels
         /// </summary>
         public OverviewViewModel? Overview => this.overview;
 
-        /// <summary>
-        /// Gets a value indicating whether the game has catalogs: Death Rally has no artifacts and no creatures.
-        /// </summary>
-        public override bool HasCatalogs => false;
-
         /// <inheritdoc/>
         public override string NavigationSearchPlaceholder => "Search drivers, cars...";
 
@@ -69,12 +64,6 @@ namespace Siniskalc.DeathRally.ViewModels
 
             this.SetCurrentPage(driver);
         }
-
-        /// <inheritdoc/>
-        public override AbstractFinderViewModel CreateArtifactCatalog() => throw new NotSupportedException("Death Rally has no artifacts.");
-
-        /// <inheritdoc/>
-        public override AbstractFinderViewModel CreateCreatureCatalog() => throw new NotSupportedException("Death Rally has no creatures.");
 
         /// <inheritdoc/>
         protected override object? PrepareGame(Game game) => new OverviewViewModel(game, this.text, this.ShowDriver);
@@ -123,21 +112,20 @@ namespace Siniskalc.DeathRally.ViewModels
         protected override NavNodeViewModel? NodeOf(object page) => page switch
         {
             OverviewViewModel => this.Navigation.Overview,
-            DriverViewModel driver => this.Navigation.HeroNode(driver.DriverIndex),
+            DriverViewModel driver => this.Navigation.Node(NavNodeKind.Record, driver.DriverIndex),
             _ => null,
         };
 
         /// <inheritdoc/>
         protected override void OnNodeSelected(NavNodeViewModel node)
         {
-            switch (node.Kind)
+            if (node.Kind == NavNodeKind.Overview)
             {
-                case NavNodeKind.Overview:
-                    this.ShowOverview();
-                    break;
-                case NavNodeKind.Hero:
-                    this.ShowDriver(node.Index);
-                    break;
+                this.ShowOverview();
+            }
+            else if (node.Kind == NavNodeKind.Record)
+            {
+                this.ShowDriver(node.Index);
             }
         }
     }

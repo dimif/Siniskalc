@@ -75,7 +75,7 @@
                 ownerName,
                 string.Join(" · ", parts),
                 colorHex,
-                isPlayer ? NavNodeKind.Player : neutralPage ? NavNodeKind.Neutral : NavNodeKind.Group,
+                isPlayer ? HeroesNavNodeKinds.Player : neutralPage ? HeroesNavNodeKinds.Neutral : NavNodeKind.Group,
                 playerIndex,
                 onSelected: hasPage ? tree.OnSelected : null)
             {
@@ -85,27 +85,27 @@
 
             if (heroes.Count > 0)
             {
-                node.Children.Add(Group(tree, "Heroes", OwnerTabs.Heroes, colorHex, playerIndex, neutralPage, owned, heroes, NavNodeKind.Hero, null));
+                node.Children.Add(Group(tree, "Heroes", OwnerTabs.Heroes, colorHex, playerIndex, neutralPage, owned, heroes, HeroesNavNodeKinds.Hero, null));
             }
 
             if (disabledHeroes.Count > 0)
             {
-                node.Children.Add(Group(tree, "Disabled heroes", OwnerTabs.DisabledHeroes, colorHex, playerIndex, neutralPage, owned, disabledHeroes, NavNodeKind.Hero, null));
+                node.Children.Add(Group(tree, "Disabled heroes", OwnerTabs.DisabledHeroes, colorHex, playerIndex, neutralPage, owned, disabledHeroes, HeroesNavNodeKinds.Hero, null));
             }
 
             if (castles.Count > 0)
             {
-                node.Children.Add(Group(tree, "Towns", OwnerTabs.Towns, colorHex, playerIndex, neutralPage, owned, castles, NavNodeKind.Castle, markCastle));
+                node.Children.Add(Group(tree, "Towns", OwnerTabs.Towns, colorHex, playerIndex, neutralPage, owned, castles, HeroesNavNodeKinds.Castle, markCastle));
             }
 
             if (mines.Count > 0)
             {
-                node.Children.Add(GroupedSection(tree, "Mines", OwnerTabs.Mines, colorHex, playerIndex, neutralPage, owned, mines, NavNodeKind.Mine));
+                node.Children.Add(GroupedSection(tree, "Mines", OwnerTabs.Mines, colorHex, playerIndex, neutralPage, owned, mines, HeroesNavNodeKinds.Mine));
             }
 
             if (dwellings.Count > 0)
             {
-                node.Children.Add(GroupedSection(tree, "Dwellings", OwnerTabs.Dwellings, colorHex, playerIndex, neutralPage, owned, dwellings, NavNodeKind.Dwelling));
+                node.Children.Add(GroupedSection(tree, "Dwellings", OwnerTabs.Dwellings, colorHex, playerIndex, neutralPage, owned, dwellings, HeroesNavNodeKinds.Dwelling));
             }
 
             node.IsExpanded = node.DefaultExpanded;
@@ -114,7 +114,7 @@
 
         private static bool HasPage(int playerIndex, bool neutralPage) => playerIndex >= 0 || neutralPage;
 
-        private static NavNodeKind TabKind(int playerIndex, bool neutralPage) => playerIndex >= 0 ? NavNodeKind.PlayerTab : neutralPage ? NavNodeKind.NeutralTab : NavNodeKind.Group;
+        private static NavNodeKind TabKind(int playerIndex, bool neutralPage) => playerIndex >= 0 ? HeroesNavNodeKinds.PlayerTab : neutralPage ? HeroesNavNodeKinds.NeutralTab : NavNodeKind.Group;
 
         // The neutral page has no tab for the resources, so its tabs are numbered from the heroes.
         private static int TabOf(int ownerTab, bool neutralPage) => neutralPage ? NeutralTabs.Of(ownerTab) : ownerTab;
@@ -151,7 +151,7 @@
 
             foreach (var group in groups)
             {
-                var node = new NavNodeViewModel(group.Title, group.Entries.Count.ToString(), colorHex, HasPage(playerIndex, neutralPage) ? NavNodeKind.OwnerSubGroup : NavNodeKind.Group, playerIndex, TabOf(tab, neutralPage), HasPage(playerIndex, neutralPage) ? tree.OnSelected : null);
+                var node = new NavNodeViewModel(group.Title, group.Entries.Count.ToString(), colorHex, HasPage(playerIndex, neutralPage) ? HeroesNavNodeKinds.OwnerSubGroup : NavNodeKind.Group, playerIndex, TabOf(tab, neutralPage), HasPage(playerIndex, neutralPage) ? tree.OnSelected : null);
                 foreach (var entry in group.Entries)
                 {
                     var leaf = new NavNodeViewModel(entry.Title, entry.Subtitle, colorHex, leafKind, entry.Index, onSelected: tree.OnSelected);

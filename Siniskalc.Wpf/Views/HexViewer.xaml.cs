@@ -74,7 +74,7 @@
                 .SelectMany(r => r.Leaves())
                 .Select(l => l.Kind)
                 .Distinct()
-                .OrderBy(k => k)
+                .OrderBy(k => k.Order)
                 .Select(k => new RegionNode(HexPalette.GetLabel(k), string.Empty, HexPalette.GetBrush(k, 0), null, []))
                 .ToList();
 

@@ -57,6 +57,13 @@
         public OverviewViewModel? Overview => this.overview;
 
         /// <inheritdoc/>
+        public override IReadOnlyList<EditorCatalog> Catalogs =>
+        [
+            new EditorCatalog("Artifacts", this.CreateArtifactCatalog),
+            new EditorCatalog("Creatures", this.CreateCreatureCatalog),
+        ];
+
+        /// <inheritdoc/>
         public override string NavigationSearchPlaceholder => "Search players, heroes, castles...";
 
         /// <inheritdoc/>
@@ -154,15 +161,23 @@
             this.SetCurrentPage(castle);
         }
 
-        /// <inheritdoc/>
-        public override AbstractFinderViewModel CreateArtifactCatalog()
+        /// <summary>
+        /// Makes a read-only finder of every artifact of the open game, with the byte code of each.
+        /// </summary>
+        /// <returns>The finder; its rows have no action.</returns>
+        /// <exception cref="System.InvalidOperationException">No game is loaded.</exception>
+        public AbstractFinderViewModel CreateArtifactCatalog()
         {
             var game = this.Loaded();
             return ArtifactFinderViewModel.ForCatalog(game.Catalog, game.GameVersion);
         }
 
-        /// <inheritdoc/>
-        public override AbstractFinderViewModel CreateCreatureCatalog()
+        /// <summary>
+        /// Makes a read-only finder of every creature of the open game, with the byte code of each.
+        /// </summary>
+        /// <returns>The finder; its rows have no action.</returns>
+        /// <exception cref="System.InvalidOperationException">No game is loaded.</exception>
+        public AbstractFinderViewModel CreateCreatureCatalog()
         {
             var game = this.Loaded();
             return new CreatureFinderViewModel(game.Catalog.Creatures.Where(c => c.IsAvailableIn(game.GameVersion)).Select(c => ((Heroes.Entities.ICreature)c, c.Info)));
@@ -203,46 +218,45 @@
             HeroViewModel hero => this.Navigation.HeroNode(hero.HeroIndex),
             CastleViewModel castle => this.Navigation.CastleNode(castle.CastleIndex),
             NeutralViewModel neutralPage => this.Navigation.NeutralTabNode(neutralPage.SelectedTab),
-            MapViewModel => this.Navigation.MapNode,
+            MapViewModel => this.Navigation.MapNode(),
             _ => null,
         };
 
         /// <inheritdoc/>
         protected override void OnNodeSelected(NavNodeViewModel node)
         {
-            switch (node.Kind)
+            var kind = node.Kind;
+            if (kind == NavNodeKind.Overview)
             {
-                case NavNodeKind.Overview:
-                    this.ShowOverview();
-                    break;
-                case NavNodeKind.Player:
-                    this.ShowPlayer(PlayerColor.All[node.Index]);
-                    break;
-                case NavNodeKind.PlayerTab:
-                    this.ShowPlayer(PlayerColor.All[node.Index], node.Tab);
-                    break;
-                case NavNodeKind.OwnerSubGroup when node.Index < 0:
-                    this.ShowNeutral(node.Tab);
-                    break;
-                case NavNodeKind.OwnerSubGroup:
-                    this.ShowPlayer(PlayerColor.All[node.Index], node.Tab);
-                    break;
-                case NavNodeKind.Neutral:
-                case NavNodeKind.NeutralTab:
-                    this.ShowNeutral(node.Tab);
-                    break;
-                case NavNodeKind.Mine:
-                    this.ShowMine(node.Index);
-                    break;
-                case NavNodeKind.Hero:
-                    this.ShowHero(node.Index);
-                    break;
-                case NavNodeKind.Castle:
-                    this.ShowCastle(node.Index);
-                    break;
-                case NavNodeKind.Map:
-                    this.ShowMap();
-                    break;
+                this.ShowOverview();
+            }
+            else if (kind == HeroesNavNodeKinds.Player)
+            {
+                this.ShowPlayer(PlayerColor.All[node.Index]);
+            }
+            else if (kind == HeroesNavNodeKinds.PlayerTab || (kind == HeroesNavNodeKinds.OwnerSubGroup && node.Index >= 0))
+            {
+                this.ShowPlayer(PlayerColor.All[node.Index], node.Tab);
+            }
+            else if (kind == HeroesNavNodeKinds.OwnerSubGroup || kind == HeroesNavNodeKinds.Neutral || kind == HeroesNavNodeKinds.NeutralTab)
+            {
+                this.ShowNeutral(node.Tab);
+            }
+            else if (kind == HeroesNavNodeKinds.Mine)
+            {
+                this.ShowMine(node.Index);
+            }
+            else if (kind == HeroesNavNodeKinds.Hero)
+            {
+                this.ShowHero(node.Index);
+            }
+            else if (kind == HeroesNavNodeKinds.Castle)
+            {
+                this.ShowCastle(node.Index);
+            }
+            else if (kind == HeroesNavNodeKinds.Map)
+            {
+                this.ShowMap();
             }
         }
     }

@@ -75,6 +75,20 @@ namespace Siniskalc.DeathRally.Tests.Data
         }
 
         [Test]
+        public void ADamageAbove100ThatTheRecordAlreadyHoldsIsLeftAsItIsWhenTheMinesAreEdited()
+        {
+            var bytes = DriverSamples.Record().ToArray();
+            DriverSamples.Set(bytes, DriverLayout.DamageOffset, 120);
+            var chunk = new DriverChunk("Jane", bytes, DriverLayout.RecordStart(3));
+
+            var written = this.serializer.Serialize(chunk, this.deserializer.Deserialize(chunk) with { Mines = 32 });
+
+            var expected = chunk.ToArray();
+            DriverSamples.Set(expected, DriverLayout.MinesOffset, 32);
+            Assert.That(written.ToArray(), Is.EqualTo(expected));
+        }
+
+        [Test]
         public void ADamageAbove100IsRejected()
         {
             var chunk = DriverSamples.Record();

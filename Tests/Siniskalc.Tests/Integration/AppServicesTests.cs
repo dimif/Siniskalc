@@ -76,7 +76,7 @@ namespace Siniskalc.Tests.Integration
             Assert.That(this.shell.Title, Is.EqualTo($"Siniskalc - Death Rally - {Path.GetFullPath(save)}"));
             Assert.That(this.shell.CurrentModule, Is.SameAs(this.services.DeathRally));
             Assert.That(this.shell.Editor, Is.InstanceOf<DeathRallyEditorViewModel>());
-            Assert.That(this.shell.Editor.HasCatalogs, Is.False);
+            Assert.That(this.shell.Editor.Catalogs, Is.Empty);
         }
 
         [Test]

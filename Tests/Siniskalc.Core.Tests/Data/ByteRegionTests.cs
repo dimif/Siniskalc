@@ -54,9 +54,9 @@ namespace Siniskalc.Core.Tests.Data
         [Test]
         public void ShiftingMovesTheStartAndKeepsTheLengthAndTheKind()
         {
-            var shifted = new ByteRegion("a", 10, 4, ByteRegionKind.Creatures).Shifted(100);
+            var shifted = new ByteRegion("a", 10, 4, ByteRegionKind.Stats).Shifted(100);
 
-            Assert.That((shifted.Start, shifted.End, shifted.Kind), Is.EqualTo((110, 114, ByteRegionKind.Creatures)));
+            Assert.That((shifted.Start, shifted.End, shifted.Kind), Is.EqualTo((110, 114, ByteRegionKind.Stats)));
         }
 
         [Test]

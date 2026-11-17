@@ -241,7 +241,7 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
                     VisualTree.Pump();
                     Assert.That(frame.Content, Is.InstanceOf<OverviewPage>());
 
-                    foreach (var node in viewModel.NavigationNodes.Descendants().Where(c => c.Kind == NavNodeKind.Castle).ToList())
+                    foreach (var node in viewModel.NavigationNodes.Descendants().Where(c => c.Kind == HeroesNavNodeKinds.Castle).ToList())
                     {
                         node.IsSelected = true;
                         VisualTree.Pump();
@@ -333,7 +333,8 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
                 var viewModel = TestServices.CreateHomm3Editor();
                 viewModel.LoadGameFromBytes(TestServices.SavefileCodec.Read(SavePath), SavePath);
 
-                foreach (var finder in new[] { viewModel.CreateArtifactCatalog(), viewModel.CreateCreatureCatalog() })
+                Assert.That(viewModel.Catalogs.Select(c => c.Name), Is.EqualTo(new[] { "Artifacts", "Creatures" }));
+                foreach (var finder in viewModel.Catalogs.Select(c => c.Create()))
                 {
                     var window = new CatalogWindow("Catalog", finder);
                     window.Show();
@@ -398,7 +399,7 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
                     VisualTree.Pump();
 
                     // The heroes in the Inferno castle, on its title row.
-                    var inferno = viewModel.NavigationNodes.Descendants().Single(n => n.Kind == NavNodeKind.Castle && n.Title == "4_Inferno");
+                    var inferno = viewModel.NavigationNodes.Descendants().Single(n => n.Kind == HeroesNavNodeKinds.Castle && n.Title == "4_Inferno");
                     inferno.IsSelected = true;
                     VisualTree.Pump();
                     Assert.That(frame.Content, Is.InstanceOf<CastlePage>());
@@ -444,7 +445,7 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
             {
                 var frame = window.HeroFrame();
                 VisualTree.Pump();
-                var castle = viewModel.NavigationNodes.Descendants().First(c => c.Kind == NavNodeKind.Castle);
+                var castle = viewModel.NavigationNodes.Descendants().First(c => c.Kind == HeroesNavNodeKinds.Castle);
                 castle.IsSelected = true;
                 VisualTree.Pump();
                 var page = (CastlePage)frame.Content;

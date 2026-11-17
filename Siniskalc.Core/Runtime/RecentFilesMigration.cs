@@ -50,12 +50,8 @@ namespace Siniskalc.Core.Runtime
             // The oldest first, so the most recent ends at the top of its list.
             foreach (var path in Enumerable.Reverse(old))
             {
-                if (!File.Exists(path))
-                {
-                    Logger.LogDebug("Dropped the recent file {File}: it no longer exists", Path.GetFileName(path));
-                    continue;
-                }
-
+                // A file that cannot be read now (a drive that is not connected, say) is kept, with the first game: opening it later
+                // moves it to the list of its game, or tells the user it is gone.
                 var game = this.modules.Recognize(path) ?? this.modules[0];
                 this.recentFiles.Add(game.Id, path);
             }

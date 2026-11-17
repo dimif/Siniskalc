@@ -16,7 +16,11 @@ namespace Siniskalc.DeathRally.Views
         {
             this.InitializeComponent();
             this.DataContext = viewModel;
-            this.hexEditor.Bind(viewModel.CreateByteEditTarget());
+
+            // The bytes are listened to only while the page is shown: a page that is kept for later, or that the editor made anew
+            // (the player's record moved), then holds nothing of the history.
+            this.Loaded += (_, _) => this.hexEditor.Bind(viewModel.CreateByteEditTarget());
+            this.Unloaded += (_, _) => this.hexEditor.Unbind();
         }
     }
 }

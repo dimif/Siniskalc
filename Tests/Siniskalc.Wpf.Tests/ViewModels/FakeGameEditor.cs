@@ -76,11 +76,7 @@ namespace Siniskalc.Wpf.Tests.ViewModels
 
         public SaveHexDump CreateSaveHexDump() => throw new NotSupportedException();
 
-        public bool HasCatalogs { get; set; } = true;
-
-        public AbstractFinderViewModel CreateArtifactCatalog() => throw new NotSupportedException();
-
-        public AbstractFinderViewModel CreateCreatureCatalog() => throw new NotSupportedException();
+        public IReadOnlyList<EditorCatalog> Catalogs { get; set; } = [new EditorCatalog("Things", () => throw new NotSupportedException())];
 
         public void Undo() => this.Undone++;
 

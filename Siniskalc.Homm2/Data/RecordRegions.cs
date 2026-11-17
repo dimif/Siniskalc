@@ -3,6 +3,7 @@
     using System.Collections.Generic;
     using System.Linq;
     using Siniskalc.Core.Data;
+    using Siniskalc.Heroes.Data;
 
     /// <summary>
     /// Where each known field lives inside a record of Heroes of Might and Magic II: a hero, a player, a castle, and the records of the map
@@ -43,7 +44,7 @@
         /// </summary>
         public static IReadOnlyList<ByteRegion> Shrine { get; } =
         [
-            Field("Spell", 0, 2, ByteRegionKind.Spells, $"The number of the spell, shifted left by {MapObjectLayout.ShrineSpellShift} bits (the low bits belong to the tile)"),
+            Field("Spell", 0, 2, HeroesByteRegionKinds.Spells, $"The number of the spell, shifted left by {MapObjectLayout.ShrineSpellShift} bits (the low bits belong to the tile)"),
         ];
 
         /// <summary>
@@ -71,7 +72,7 @@
         [
             Field("Active", MapObjectLayout.SphinxActive, 1, ByteRegionKind.Game, "1 while the riddle can be answered, 0 once it was"),
             Named("Reward", MapObjectLayout.SphinxReward, ByteRegionKind.Resources, "What an answer gives, 32 bits each", ("Wood", 4), ("Mercury", 4), ("Ore", 4), ("Sulfur", 4), ("Crystal", 4), ("Gems", 4), ("Gold", 4)),
-            Field("Artifact", MapObjectLayout.SphinxArtifact, 2, ByteRegionKind.Artifacts, "The artifact an answer gives"),
+            Field("Artifact", MapObjectLayout.SphinxArtifact, 2, HeroesByteRegionKinds.Artifacts, "The artifact an answer gives"),
             Field("Answer count", MapObjectLayout.SphinxAnswerCount, 1, ByteRegionKind.Other),
             Slots("Answers", MapObjectLayout.SphinxAnswers, Constants.Sphinx.MaxAnswers, MapObjectLayout.SphinxAnswerSize, ByteRegionKind.Other, "Answer", "Text, zero terminated"),
             Field("Riddle", MapObjectLayout.SphinxRiddle, System.Math.Max(0, length - MapObjectLayout.SphinxRiddle), ByteRegionKind.Other, "Text, zero terminated"),
@@ -135,8 +136,8 @@
             Field("Pos Y", HeroLayout.Y, 4, ByteRegionKind.Position),
             Field("Facing", HeroLayout.Facing, 1, ByteRegionKind.Position, "0 north, 1 northeast, 2 east, 3 southeast, 4 south, 5 southwest, 6 west, 7 northwest"),
             Named("Destination", HeroLayout.Destination, ByteRegionKind.Position, "The tile the hero is going to (the game marks it on the map); all FF for none", ("X", 4), ("Y", 4)),
-            Field("Max movement", HeroLayout.MaxMovement, 4, ByteRegionKind.Movement, "Worked out by the game from the army, the skills and the artifacts"),
-            Field("Movement left", HeroLayout.MovementLeft, 4, ByteRegionKind.Movement),
+            Field("Max movement", HeroLayout.MaxMovement, 4, HeroesByteRegionKinds.Movement, "Worked out by the game from the army, the skills and the artifacts"),
+            Field("Movement left", HeroLayout.MovementLeft, 4, HeroesByteRegionKinds.Movement),
             Field("Experience", HeroLayout.Experience, 4, ByteRegionKind.Stats),
             Field("Level", HeroLayout.Level, 1, ByteRegionKind.Stats),
             Field("Morale, next battle", HeroLayout.BattleMorale, 1, ByteRegionKind.Stats, "A signed byte: what a temple (2) or a visited graveyard (FF, -1) gave for the next battle"),
@@ -145,13 +146,13 @@
             Named("Visited places", HeroLayout.VisitedPlaces, ByteRegionKind.Other, "A bit for each place of its kind the hero has visited", ("Gazebos", 4), ("Forts", 4), ("Witch doctor's huts", 4), ("Mercenary camps", 4), ("Standing stones", 4)),
             Field("Visited Xanadu", HeroLayout.VisitedXanadu, 4, ByteRegionKind.Other, "A bit for each Xanadu the hero has visited"),
             Named("Primary skills", HeroLayout.PrimarySkills, ByteRegionKind.Stats, "Attack, defense, spell power and knowledge", ("Attack", 1), ("Defense", 1), ("Spell power", 1), ("Knowledge", 1)),
-            Slots("Army creatures", HeroLayout.ArmyTypes, Constants.ArmySlotCount, 1, ByteRegionKind.Creatures, "Slot", "The creature of each stack; FF for an empty slot"),
-            Slots("Army counts", HeroLayout.ArmyCounts, Constants.ArmySlotCount, 2, ByteRegionKind.Creatures, "Slot", "The number of creatures in each stack"),
-            Slots("Skill levels", HeroLayout.SkillLevels, Constants.Hero.SecondarySkillCount, 1, ByteRegionKind.Skills, "Skill", "0 none, 1 basic, 2 advanced, 3 expert, by the number of the skill"),
-            Slots("Skill order", HeroLayout.SkillOrder, Constants.Hero.SecondarySkillCount, 1, ByteRegionKind.Skills, "Skill", "The place in which the skill was learned (1 for the first), 0 for none"),
-            Field("Skill count", HeroLayout.SkillCount, 1, ByteRegionKind.Skills),
-            Slots("Spell book", HeroLayout.Spells, HeroLayout.SpellsLength, 1, ByteRegionKind.Spells, "Spell", "1 when the hero knows the spell, by the number of the spell (the first byte is not used)"),
-            Slots("Artifacts", HeroLayout.Artifacts, Constants.Hero.ArtifactSlotCount, 1, ByteRegionKind.Artifacts, "Slot", "The catalog artifact code of each slot; FF for an empty slot"),
+            Slots("Army creatures", HeroLayout.ArmyTypes, Constants.ArmySlotCount, 1, HeroesByteRegionKinds.Creatures, "Slot", "The creature of each stack; FF for an empty slot"),
+            Slots("Army counts", HeroLayout.ArmyCounts, Constants.ArmySlotCount, 2, HeroesByteRegionKinds.Creatures, "Slot", "The number of creatures in each stack"),
+            Slots("Skill levels", HeroLayout.SkillLevels, Constants.Hero.SecondarySkillCount, 1, HeroesByteRegionKinds.Skills, "Skill", "0 none, 1 basic, 2 advanced, 3 expert, by the number of the skill"),
+            Slots("Skill order", HeroLayout.SkillOrder, Constants.Hero.SecondarySkillCount, 1, HeroesByteRegionKinds.Skills, "Skill", "The place in which the skill was learned (1 for the first), 0 for none"),
+            Field("Skill count", HeroLayout.SkillCount, 1, HeroesByteRegionKinds.Skills),
+            Slots("Spell book", HeroLayout.Spells, HeroLayout.SpellsLength, 1, HeroesByteRegionKinds.Spells, "Spell", "1 when the hero knows the spell, by the number of the spell (the first byte is not used)"),
+            Slots("Artifacts", HeroLayout.Artifacts, Constants.Hero.ArtifactSlotCount, 1, HeroesByteRegionKinds.Artifacts, "Slot", "The catalog artifact code of each slot; FF for an empty slot"),
         ];
 
         private static IReadOnlyList<ByteRegion> PlayerFields() =>
@@ -177,15 +178,15 @@
             Field("Pos X", CastleLayout.X, 1, ByteRegionKind.Position),
             Field("Pos Y", CastleLayout.Y, 1, ByteRegionKind.Position),
             Named("Shipyard", CastleLayout.Boat, ByteRegionKind.Position, "Where a ship appears; FF when the castle is not on the coast", ("X", 1), ("Y", 1)),
-            Slots("Garrison creatures", CastleLayout.GarrisonTypes, Constants.ArmySlotCount, 1, ByteRegionKind.Creatures),
-            Slots("Garrison counts", CastleLayout.GarrisonCounts, Constants.ArmySlotCount, 2, ByteRegionKind.Creatures),
+            Slots("Garrison creatures", CastleLayout.GarrisonTypes, Constants.ArmySlotCount, 1, HeroesByteRegionKinds.Creatures),
+            Slots("Garrison counts", CastleLayout.GarrisonCounts, Constants.ArmySlotCount, 2, HeroesByteRegionKinds.Creatures),
             Field("Visiting hero", CastleLayout.VisitingHero, 1, ByteRegionKind.Identity, "Hero number; FF for none"),
             Field("Town buildings", CastleLayout.TownBuildings, 2, ByteRegionKind.Other, "One bit each: 01 Mage Guild, 02 thieves guild, 04 tavern, 08 shipyard, 10 well, 20 town only, 40 castle, 80 statue, 100 left turret, 200 right turret, 400 marketplace, 800 second well (Skull Pile...), 1000 moat, 2000 special building (Library...), 8000 captain's quarters"),
             Field("Dwellings", CastleLayout.Dwellings, 4, ByteRegionKind.Other, "08 to 100 the six dwellings; 10000 and 20000 the Mage Guild level 1 and 2"),
-            Slots("Creatures available", CastleLayout.Creatures, Constants.Castle.DwellingCount, 2, ByteRegionKind.Creatures, "Dwelling"),
-            Slots("Creatures in upgraded dwellings", CastleLayout.UpgradedCreatures, Constants.Castle.DwellingCount, 2, ByteRegionKind.Creatures, "Place", "Dwellings 2 to 6 once upgraded, then the sixth upgraded twice; their own slot above is then 0"),
-            Slots("Mage Guild spells", CastleLayout.GuildSpells, Bytes.GuildSpellSlots, 1, ByteRegionKind.Spells, "Spell", "Four for each of the five levels, each the number of the spell minus one"),
-            Slots("Mage Guild spell counts", CastleLayout.GuildSpellCounts, Constants.Castle.MageGuildLevels, 1, ByteRegionKind.Spells, "Level", "How many of the four spells the guild shows"),
+            Slots("Creatures available", CastleLayout.Creatures, Constants.Castle.DwellingCount, 2, HeroesByteRegionKinds.Creatures, "Dwelling"),
+            Slots("Creatures in upgraded dwellings", CastleLayout.UpgradedCreatures, Constants.Castle.DwellingCount, 2, HeroesByteRegionKinds.Creatures, "Place", "Dwellings 2 to 6 once upgraded, then the sixth upgraded twice; their own slot above is then 0"),
+            Slots("Mage Guild spells", CastleLayout.GuildSpells, Bytes.GuildSpellSlots, 1, HeroesByteRegionKinds.Spells, "Spell", "Four for each of the five levels, each the number of the spell minus one"),
+            Slots("Mage Guild spell counts", CastleLayout.GuildSpellCounts, Constants.Castle.MageGuildLevels, 1, HeroesByteRegionKinds.Spells, "Level", "How many of the four spells the guild shows"),
             Field("Name", CastleLayout.Name, Constants.Castle.NameLength, ByteRegionKind.Identity, "Text, zero terminated"),
         ];
     }

@@ -1,6 +1,7 @@
 ﻿namespace Siniskalc.Wpf.ViewModels
 {
     using System;
+    using System.Collections.Generic;
     using System.Collections.ObjectModel;
     using Siniskalc.Core.Data;
     using Siniskalc.Core.Runtime;
@@ -93,7 +94,7 @@
         public bool HasPendingChanges => this.PendingChanges.Count > 0;
 
         /// <inheritdoc/>
-        public virtual bool HasCatalogs => true;
+        public virtual IReadOnlyList<EditorCatalog> Catalogs => [];
 
         /// <summary>
         /// Gets the page that shows the whole savegame, which is what opens first.
@@ -147,12 +148,6 @@
             var title = game.VersionName.Length > 0 ? $"{name} ({game.VersionName})" : name;
             return SaveHexDump.Create(title, game.History, this.saveRegions);
         }
-
-        /// <inheritdoc/>
-        public abstract AbstractFinderViewModel CreateArtifactCatalog();
-
-        /// <inheritdoc/>
-        public abstract AbstractFinderViewModel CreateCreatureCatalog();
 
         /// <inheritdoc/>
         public void Undo() => this.currentGame?.History.Undo();

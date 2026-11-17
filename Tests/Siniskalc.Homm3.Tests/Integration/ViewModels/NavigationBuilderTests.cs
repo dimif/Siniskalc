@@ -31,11 +31,11 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
         {
             var mines = this.main.PlayerNodes().Single(n => n.Title == "Red").Children.Single(c => c.Title == "Mines");
 
-            Assert.That(mines.Kind, Is.EqualTo(NavNodeKind.PlayerTab));
+            Assert.That(mines.Kind, Is.EqualTo(HeroesNavNodeKinds.PlayerTab));
             Assert.That(mines.Tab, Is.EqualTo(OwnerTabs.Mines));
-            Assert.That(mines.Children, Is.Not.Empty.And.All.Matches<NavNodeViewModel>(g => g.Kind == NavNodeKind.OwnerSubGroup));
+            Assert.That(mines.Children, Is.Not.Empty.And.All.Matches<NavNodeViewModel>(g => g.Kind == HeroesNavNodeKinds.OwnerSubGroup));
             Assert.That(mines.Children.Select(g => g.Title), Is.Ordered.Using<string>((a, b) => ResourceOrder(a).CompareTo(ResourceOrder(b))));
-            Assert.That(mines.Children.SelectMany(g => g.Children), Has.All.Matches<NavNodeViewModel>(m => m.Kind == NavNodeKind.Mine && m.Title.StartsWith("At ", StringComparison.Ordinal)));
+            Assert.That(mines.Children.SelectMany(g => g.Children), Has.All.Matches<NavNodeViewModel>(m => m.Kind == HeroesNavNodeKinds.Mine && m.Title.StartsWith("At ", StringComparison.Ordinal)));
             Assert.That(mines.Subtitle, Is.EqualTo(mines.Children.SelectMany(g => g.Children).Count().ToString()));
         }
 
@@ -43,11 +43,11 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
         public void EveryMineIsOnceInTheTreeUnderItsOwner()
         {
             var game = this.main.PlayerNodes();
-            var leaves = game.Descendants().Where(n => n.Kind == NavNodeKind.Mine).Select(n => n.Index).ToList();
+            var leaves = game.Descendants().Where(n => n.Kind == HeroesNavNodeKinds.Mine).Select(n => n.Index).ToList();
 
             Assert.That(leaves, Has.Count.EqualTo(19));
             Assert.That(leaves.Distinct().Count(), Is.EqualTo(19));
-            Assert.That(game.Single(n => n.Title == "Neutral").Descendants().Count(n => n.Kind == NavNodeKind.Mine), Is.EqualTo(11));
+            Assert.That(game.Single(n => n.Title == "Neutral").Descendants().Count(n => n.Kind == HeroesNavNodeKinds.Mine), Is.EqualTo(11));
         }
 
         [Test]
@@ -59,14 +59,14 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
 
             var titles = dwellings!.Children.Select(g => g.Title).ToList();
             Assert.That(titles, Is.Unique);
-            Assert.That(dwellings.Children.SelectMany(g => g.Children), Has.All.Matches<NavNodeViewModel>(d => d.Kind == NavNodeKind.Dwelling));
+            Assert.That(dwellings.Children.SelectMany(g => g.Children), Has.All.Matches<NavNodeViewModel>(d => d.Kind == HeroesNavNodeKinds.Dwelling));
             Assert.That(titles.IndexOf("Neutral"), Is.EqualTo(titles.Contains("Unknown") ? titles.Count - 2 : titles.Count - 1).Or.EqualTo(-1));
         }
 
         [Test]
         public void ADwellingNodeSaysWhereTheDwellingIsAndItsCreatureIsTheSubtitle()
         {
-            var dwelling = this.main.PlayerNodes().Single(n => n.Title == "Neutral").Descendants().First(n => n.Kind == NavNodeKind.Dwelling);
+            var dwelling = this.main.PlayerNodes().Single(n => n.Title == "Neutral").Descendants().First(n => n.Kind == HeroesNavNodeKinds.Dwelling);
 
             Assert.That(dwelling.Title, Does.Match(@"^At \d+, \d+, (Surface|Underground)$"));
             Assert.That(dwelling.Subtitle, Is.Not.Empty);
@@ -75,7 +75,7 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
         [Test]
         public void PickingANeutralDwellingShowsTheDwellingsTabWithThatDwellingPicked()
         {
-            var dwellings = this.main.PlayerNodes().Single(n => n.Title == "Neutral").Descendants().Where(n => n.Kind == NavNodeKind.Dwelling).ToList();
+            var dwellings = this.main.PlayerNodes().Single(n => n.Title == "Neutral").Descendants().Where(n => n.Kind == HeroesNavNodeKinds.Dwelling).ToList();
             var second = dwellings.Last();
 
             second.IsSelected = true;
@@ -89,7 +89,7 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
         public void PickingAMineSelectsOnlyThatMineAndNotTheMinesNodeOfItsOwner()
         {
             var red = this.main.PlayerNodes().Single(n => n.Title == "Red");
-            var mine = red.Descendants().First(n => n.Kind == NavNodeKind.Mine);
+            var mine = red.Descendants().First(n => n.Kind == HeroesNavNodeKinds.Mine);
 
             mine.IsSelected = true;
 
@@ -101,7 +101,7 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
         public void PickingAMineOfBlueInTheSaveWhoseBlueStructHasAZeroFlagShowsItOnBluesPlayerPage()
         {
             var main = LoadFlaggedByBlue();
-            var mine = main.PlayerNodes().Single(n => n.Title == "Blue").Descendants().First(n => n.Kind == NavNodeKind.Mine);
+            var mine = main.PlayerNodes().Single(n => n.Title == "Blue").Descendants().First(n => n.Kind == HeroesNavNodeKinds.Mine);
 
             mine.IsSelected = true;
 
@@ -139,7 +139,7 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
         public void TheNeutralNodeOpensThePageOfWhatNobodyOwns()
         {
             var neutral = this.main.PlayerNodes().Single(n => n.Title == "Neutral");
-            Assert.That(neutral.Kind, Is.EqualTo(NavNodeKind.Neutral));
+            Assert.That(neutral.Kind, Is.EqualTo(HeroesNavNodeKinds.Neutral));
 
             neutral.IsSelected = true;
 
@@ -152,7 +152,7 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
         [Test]
         public void PickingANeutralMineShowsTheMinesTabOfThePageWithThatMinePicked()
         {
-            var mine = this.main.PlayerNodes().Single(n => n.Title == "Neutral").Descendants().First(n => n.Kind == NavNodeKind.Mine);
+            var mine = this.main.PlayerNodes().Single(n => n.Title == "Neutral").Descendants().First(n => n.Kind == HeroesNavNodeKinds.Mine);
 
             mine.IsSelected = true;
 
@@ -190,7 +190,7 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
         public void TheMapGroupsMerchantsAndCreatureBankTypesWithTheirIndividualLocations()
         {
             var main = LoadUtopias("dragon_utopias_01_first_cleared.GM2");
-            var map = main.NavigationNodes.Descendants().Single(n => n.Kind == NavNodeKind.Map);
+            var map = main.NavigationNodes.Descendants().Single(n => n.Kind == HeroesNavNodeKinds.Map);
             Assert.That(map.Children.Select(n => n.Title), Is.EqualTo(new[] { "Merchants", "Creature banks" }));
             var banks = map.Children.Single(n => n.Title == "Creature banks");
             Assert.That(banks.Children.Select(n => n.Title), Is.EqualTo(new[] { "Dragon Utopias" }));
@@ -225,7 +225,7 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
             var path = Path.Combine("TestData", "Hota", "CreatureBanks", "creature_banks_00_baseline.GM2");
             var editor = TestServices.CreateHomm3Editor();
             editor.LoadGameFromBytes(TestServices.SavefileCodec.Read(path), path);
-            var map = editor.NavigationNodes.Descendants().Single(n => n.Kind == NavNodeKind.Map);
+            var map = editor.NavigationNodes.Descendants().Single(n => n.Kind == HeroesNavNodeKinds.Map);
             var banks = map.Children.Single(n => n.Tab == MapSections.CreatureBanks);
             Assert.That(banks.Children.Select(n => n.Title), Is.EqualTo(new[] { "Dragon Utopias", "Cyclops Stockpiles", "Dwarven Treasuries", "Imp Caches", "Medusa Stores", "Naga Banks" }));
             Assert.That(banks.Children.SelectMany(n => n.Children).Select(n => n.Index), Is.EquivalentTo(Enumerable.Range(0, 28)));
@@ -253,7 +253,7 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
         public void AMapWithoutMerchantsHasNoMerchantsNode()
         {
             var main = LoadUtopias("dragon_utopias_03_tier_3_before.GM2");
-            var map = main.NavigationNodes.Descendants().Single(n => n.Kind == NavNodeKind.Map);
+            var map = main.NavigationNodes.Descendants().Single(n => n.Kind == HeroesNavNodeKinds.Map);
             Assert.That(map.Children.Select(n => n.Title), Is.EqualTo(new[] { "Creature banks" }));
             Assert.That(map.Subtitle, Is.EqualTo("28 banks"));
         }
@@ -262,7 +262,7 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
         public void TheMapNodeSummarisesItsMerchantsAndCreatureBanks()
         {
             var main = LoadUtopias("dragon_utopias_01_first_cleared.GM2");
-            var map = main.NavigationNodes.Descendants().Single(n => n.Kind == NavNodeKind.Map);
+            var map = main.NavigationNodes.Descendants().Single(n => n.Kind == HeroesNavNodeKinds.Map);
             Assert.That(map.Subtitle, Does.Match(@"^\d+ merchants?, \d+ banks$"));
         }
 
@@ -270,7 +270,7 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
         public void AMapWithUtopiasButNoMerchantsStillHasTheMapAndCreatureBankNodes()
         {
             var main = LoadUtopias("dragon_utopias_03_tier_3_before.GM2");
-            var map = main.NavigationNodes.Descendants().Single(n => n.Kind == NavNodeKind.Map);
+            var map = main.NavigationNodes.Descendants().Single(n => n.Kind == HeroesNavNodeKinds.Map);
             map.IsSelected = true;
             var page = main.CurrentPageOf<MapViewModel>();
             Assert.That(page.Merchants, Is.Empty);
@@ -282,7 +282,7 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
         public void ResettingAUtopiaMarksItsLocationAndAncestorsAndUndoKeepsTheLocationSelected()
         {
             var main = LoadUtopias("dragon_utopias_01_first_cleared.GM2");
-            var map = main.NavigationNodes.Descendants().Single(n => n.Kind == NavNodeKind.Map);
+            var map = main.NavigationNodes.Descendants().Single(n => n.Kind == HeroesNavNodeKinds.Map);
             var group = map.Children.Single(n => n.Title == "Creature banks").Children.Single(n => n.Tab == MapSections.DragonUtopias);
             var location = group.Children[0];
             location.IsSelected = true;

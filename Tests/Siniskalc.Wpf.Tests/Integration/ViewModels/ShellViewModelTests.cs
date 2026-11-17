@@ -179,14 +179,14 @@ namespace Siniskalc.Wpf.Tests.Integration.ViewModels
         }
 
         [Test]
-        public void TheCatalogsAreOfferedOnlyWhenTheGameThatIsShownHasThem()
+        public void TheCatalogsAreThoseOfTheGameThatIsShown()
         {
-            this.second.Editor.HasCatalogs = false;
-            Assert.That(this.shell.HasCatalogs, Is.True);
+            this.second.Editor.Catalogs = [];
+            Assert.That(this.shell.Catalogs.Select(c => c.Name), Is.EqualTo(new[] { "Things" }));
 
             this.shell.LoadGame(this.WriteFile("save.S1", 0x22));
 
-            Assert.That(this.shell.HasCatalogs, Is.False);
+            Assert.That(this.shell.Catalogs, Is.Empty);
         }
 
         [Test]

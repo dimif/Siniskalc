@@ -2,9 +2,10 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Threading;
+using Siniskalc.Heroes.Wpf.ViewModels;
 using Siniskalc.Homm3.Tests.ViewModels;
-using Siniskalc.Wpf.ViewModels;
 using Siniskalc.Homm3.ViewModels;
+using Siniskalc.Wpf.ViewModels;
 
 namespace Siniskalc.Homm3.Tests.Integration.Views
 {
@@ -34,7 +35,7 @@ namespace Siniskalc.Homm3.Tests.Integration.Views
             try
             {
                 shell.IsAdvancedMode = true;
-                var location = editor.NavigationNodes.Descendants().First(n => n.Kind == NavNodeKind.MapObject && n.Tab == section);
+                var location = editor.NavigationNodes.Descendants().First(n => n.Kind == HeroesNavNodeKinds.MapObject && n.Tab == section);
                 location.IsSelected = true;
                 editor.CurrentPageOf<MapViewModel>().SelectedTab = MapSections.Hex;
                 VisualTree.Pump();
@@ -88,7 +89,7 @@ namespace Siniskalc.Homm3.Tests.Integration.Views
                 shell.IsAdvancedMode = true;
                 VisualTree.Pump();
                 var frame = window.HeroFrame();
-                foreach (var kind in new[] { NavNodeKind.Mine, NavNodeKind.Dwelling })
+                foreach (var kind in new[] { HeroesNavNodeKinds.Mine, HeroesNavNodeKinds.Dwelling })
                 {
                     // The dwellings of Neutral are many, so the list of dwellings must scroll inside its card.
                     var node = editor.PlayerNodes().Single(p => p.Title == "Neutral").Descendants().First(n => n.Kind == kind);
@@ -105,7 +106,7 @@ namespace Siniskalc.Homm3.Tests.Integration.Views
                     window.UpdateLayout();
                     var fields = VisualTree.Descendants<ScrollViewer>(editorControl).First(v => v.Content is ItemsControl);
                     Assert.That(fields.ViewportHeight, Is.GreaterThanOrEqualTo(fields.ExtentHeight), $"the known fields of the {kind} need scrolling");
-                    if (kind == NavNodeKind.Dwelling)
+                    if (kind == HeroesNavNodeKinds.Dwelling)
                     {
                         var rows = VisualTree.Descendants<ListBox>((Page)frame.Content).First(l => l.Name == "PART_List" && l.IsVisible);
                         Assert.That(rows.Items.Count, Is.GreaterThan(10));

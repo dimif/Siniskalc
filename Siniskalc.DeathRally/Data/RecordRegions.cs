@@ -10,6 +10,9 @@ namespace Siniskalc.DeathRally.Data
     {
         private const int NumberLength = 4;
 
+        // What the black market sells, a kind of region only this game has; it comes after the stats in the legend.
+        private static readonly ByteRegionKind BlackMarket = new("Black market", 80, 25, 0.35);
+
         /// <summary>
         /// Gets the fields of the record of a driver. The bytes between them are of unknown use.
         /// </summary>
@@ -29,10 +32,10 @@ namespace Siniskalc.DeathRally.Data
             Field("Races", DriverLayout.RacesOffset, NumberLength, ByteRegionKind.Stats, "Races run"),
             Field("Last prize", DriverLayout.LastPrizeOffset, NumberLength, ByteRegionKind.Resources, "Dollars"),
             Field("Total income", DriverLayout.TotalIncomeOffset, NumberLength, ByteRegionKind.Resources, "Dollars"),
-            Field("Mines", DriverLayout.MinesOffset, NumberLength, ByteRegionKind.WarMachines, "8 when bought"),
-            Field("Spikes", DriverLayout.SpikesOffset, NumberLength, ByteRegionKind.WarMachines, "1 when bought"),
-            Field("Rocket fuel", DriverLayout.RocketsOffset, NumberLength, ByteRegionKind.WarMachines, "1 when bought"),
-            Field("Sabotage", DriverLayout.SabotageOffset, NumberLength, ByteRegionKind.WarMachines, "1 when bought"),
+            Field("Mines", DriverLayout.MinesOffset, NumberLength, BlackMarket, "8 when bought"),
+            Field("Spikes", DriverLayout.SpikesOffset, NumberLength, BlackMarket, "1 when bought"),
+            Field("Rocket fuel", DriverLayout.RocketsOffset, NumberLength, BlackMarket, "1 when bought"),
+            Field("Sabotage", DriverLayout.SabotageOffset, NumberLength, BlackMarket, "1 when bought"),
         ];
 
         private static ByteRegion Field(string name, int start, int length, ByteRegionKind kind, string description) =>

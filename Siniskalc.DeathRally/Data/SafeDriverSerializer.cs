@@ -14,8 +14,14 @@ namespace Siniskalc.DeathRally.Data
         /// <inheritdoc/>
         public DriverChunk Serialize(DriverChunk chunk, DriverModel model)
         {
-            RangeGuard.ThrowIfOutOfRange(model.Damage, Constants.Driver.MinDamage, Constants.Driver.MaxDamage, nameof(model));
             var bytes = chunk.ToArray();
+
+            // A damage the record already holds is left as it is, whatever it is; only a new one has to be one the game shows.
+            if (BinaryPrimitives.ReadInt32LittleEndian(bytes.AsSpan(DriverLayout.DamageOffset)) != model.Damage)
+            {
+                RangeGuard.ThrowIfOutOfRange(model.Damage, Constants.Driver.MinDamage, Constants.Driver.MaxDamage, nameof(model));
+            }
+
             var name = bytes.AsSpan(DriverLayout.NameOffset, DriverLayout.NameLength);
             if (ZeroTerminatedText.Read(name) != model.Name)
             {

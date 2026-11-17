@@ -23,12 +23,12 @@ namespace Siniskalc.Wpf.Tests.MultiUnit.Views
             EnsureApplication();
             var parts = new[]
             {
-                new ByteRegion("Slot 1", 0, 4, ByteRegionKind.Creatures, "Army"),
-                new ByteRegion("Slot 2", 4, 4, ByteRegionKind.Creatures, "Army"),
+                new ByteRegion("Slot 1", 0, 4, ByteRegionKind.Stats, "Army"),
+                new ByteRegion("Slot 2", 4, 4, ByteRegionKind.Stats, "Army"),
             };
             var target = new FakeTarget(
                 new byte[40],
-                [new ByteRegion("Army", 0, 8, ByteRegionKind.Creatures, Parts: parts), new ByteRegion("Id", 20, 2, ByteRegionKind.Identity)]);
+                [new ByteRegion("Army", 0, 8, ByteRegionKind.Stats, Parts: parts), new ByteRegion("Id", 20, 2, ByteRegionKind.Identity)]);
             var editor = new HexEditor();
             var window = new Window { Content = editor, Width = 1200, Height = 700 };
             window.Show();
@@ -65,7 +65,19 @@ namespace Siniskalc.Wpf.Tests.MultiUnit.Views
         [Test]
         public void TheShadesOfAKindAreFarApartAndTheSelectionIsAColourNoKindUses()
         {
-            foreach (var kind in Enum.GetValues<ByteRegionKind>())
+            ByteRegionKind[] kinds =
+            [
+                ByteRegionKind.Identity,
+                ByteRegionKind.Position,
+                ByteRegionKind.Stats,
+                ByteRegionKind.Resources,
+                ByteRegionKind.Header,
+                ByteRegionKind.Game,
+                ByteRegionKind.Other,
+                ByteRegionKind.Custom,
+                new ByteRegionKind("A kind of a game", 5, 25, 0.35),
+            ];
+            foreach (var kind in kinds)
             {
                 var light = ((SolidColorBrush)HexPalette.GetBrush(kind, 0)).Color;
                 var dark = ((SolidColorBrush)HexPalette.GetBrush(kind, 1)).Color;

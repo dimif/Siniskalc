@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Threading;
+using Siniskalc.Heroes.Wpf.ViewModels;
 using Siniskalc.Homm3.Tests.ViewModels;
 using Siniskalc.Homm3.ViewModels;
 using Siniskalc.Wpf.ViewModels;
@@ -30,7 +31,7 @@ namespace Siniskalc.Homm3.Tests.Integration.Views
             try
             {
                 VisualTree.Pump();
-                var node = editor.NavigationNodes.Descendants().First(n => n.Kind == NavNodeKind.Hero);
+                var node = editor.NavigationNodes.Descendants().First(n => n.Kind == HeroesNavNodeKinds.Hero);
                 node.IsSelected = true;
                 VisualTree.Pump();
                 var hero = editor.CurrentPageOf<HeroViewModel>();
@@ -73,7 +74,7 @@ namespace Siniskalc.Homm3.Tests.Integration.Views
             try
             {
                 VisualTree.Pump();
-                editor.NavigationNodes.Descendants().First(n => n.Kind == NavNodeKind.Hero).IsSelected = true;
+                editor.NavigationNodes.Descendants().First(n => n.Kind == HeroesNavNodeKinds.Hero).IsSelected = true;
                 VisualTree.Pump();
                 window.UpdateLayout();
                 VisualTree.Pump();

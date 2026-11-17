@@ -36,6 +36,16 @@ namespace Siniskalc.DeathRally.Tests.Data
         }
 
         [Test]
+        public void ARecordThatHoldsAnotherCharacterIsOneChangeOfItsPlaceInTheListWhateverElseDiffers()
+        {
+            var original = this.deserializer.Deserialize(DriverSamples.Record());
+
+            var changes = this.differ.Diff(3, original, original with { Character = 7, Name = "Clint", Car = 5, Points = 1 });
+
+            Assert.That(changes.Select(c => (c.Change.Description, c.Change.Before, c.Change.After, c.OwnerName)), Is.EqualTo(new[] { ("Place in the list", "Jane", "Clint", "Clint") }));
+        }
+
+        [Test]
         public void ChangingTheCarAndTheEngineGivesOneChangeEachUnderTheirOwnArea()
         {
             var original = this.deserializer.Deserialize(DriverSamples.Record());

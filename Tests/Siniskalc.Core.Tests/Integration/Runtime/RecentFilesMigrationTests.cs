@@ -48,13 +48,14 @@ namespace Siniskalc.Core.Tests.Integration.Runtime
         }
 
         [Test]
-        public void AFileThatIsGoneIsDropped()
+        public void AFileThatCannotBeReadIsKeptInTheListOfTheFirstGame()
         {
             var kept = this.Save("kept.sav", 0x22);
+            var gone = Path.Combine(this.folder, "gone.sav");
 
-            var recent = this.Migrate(Path.Combine(this.folder, "gone.sav"), kept);
+            var recent = this.Migrate(gone, kept);
 
-            Assert.That(recent.GetEntries("first"), Is.Empty);
+            Assert.That(recent.GetEntries("first"), Is.EqualTo(new[] { gone }));
             Assert.That(recent.GetEntries("second"), Is.EqualTo(new[] { kept }));
         }
 

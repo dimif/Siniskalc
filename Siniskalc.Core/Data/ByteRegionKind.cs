@@ -1,50 +1,57 @@
-﻿namespace Siniskalc.Core.Data
+namespace Siniskalc.Core.Data
 {
     /// <summary>
-    /// What a <see cref="ByteRegion"/> holds. The hex editor colours regions by kind.
+    /// What a region of bytes holds, which is what the hex views colour it by and list in their legend. The kinds that any savegame
+    /// has are here; a game, or the library of a family of games, declares the kinds of its own records (creatures, spells, ...)
+    /// beside its region tables.
     /// </summary>
-    public enum ByteRegionKind
+    /// <param name="Label">What the legend calls the kind.</param>
+    /// <param name="Order">The place of the kind in the legend; the lower comes first.</param>
+    /// <param name="Hue">The hue the kind is painted in, in degrees from 0 to 360.</param>
+    /// <param name="Saturation">How strong that colour is, from 0 (grey) to 1.</param>
+    public sealed record ByteRegionKind(string Label, int Order, double Hue, double Saturation)
     {
-        /// <summary>Who or what the entity is: its id, name, class or owner.</summary>
-        Identity,
+        /// <summary>
+        /// Who or what the record is: a name, a code, an owner.
+        /// </summary>
+        public static readonly ByteRegionKind Identity = new("Identity", 0, 210, 0.75);
 
-        /// <summary>Where the entity is on the map.</summary>
-        Position,
+        /// <summary>
+        /// Where something is.
+        /// </summary>
+        public static readonly ByteRegionKind Position = new("Position", 10, 125, 0.65);
 
-        /// <summary>The movement points of the entity.</summary>
-        Movement,
+        /// <summary>
+        /// The numbers that say how good something is.
+        /// </summary>
+        public static readonly ByteRegionKind Stats = new("Stats", 30, 28, 0.90);
 
-        /// <summary>The primary statistics, experience and level.</summary>
-        Stats,
+        /// <summary>
+        /// Money and the other things that are counted and spent.
+        /// </summary>
+        public static readonly ByteRegionKind Resources = new("Resources", 90, 80, 0.75);
 
-        /// <summary>The creature types and counts of an army.</summary>
-        Creatures,
+        /// <summary>
+        /// The header of the savefile.
+        /// </summary>
+        public static readonly ByteRegionKind Header = new("Header", 100, 330, 0.55);
 
-        /// <summary>The secondary skills and their levels.</summary>
-        Skills,
+        /// <summary>
+        /// The state of the game as a whole.
+        /// </summary>
+        public static readonly ByteRegionKind Game = new("Game", 110, 150, 0.65);
 
-        /// <summary>The spells known and the spell book.</summary>
-        Spells,
+        /// <summary>
+        /// Bytes whose use is not known, or of no kind above.
+        /// </summary>
+        public static readonly ByteRegionKind Other = new("Other", 120, 215, 0.12);
 
-        /// <summary>The artifacts worn and carried.</summary>
-        Artifacts,
+        /// <summary>
+        /// A region the user marked.
+        /// </summary>
+        public static readonly ByteRegionKind Custom = new("Custom", 130, 295, 0.55);
 
-        /// <summary>The war machines of a hero.</summary>
-        WarMachines,
-
-        /// <summary>The amounts of the game's resources.</summary>
-        Resources,
-
-        /// <summary>The savefile's signature, version and the map's header.</summary>
-        Header,
-
-        /// <summary>How the game was set up and where it stands: who plays, the difficulty, the date.</summary>
-        Game,
-
-        /// <summary>Bytes whose purpose is known but that fit none of the other kinds.</summary>
-        Other,
-
-        /// <summary>A kind that only one game has, which that game colours and labels itself.</summary>
-        Custom,
+        /// <inheritdoc/>
+        public override string ToString() => this.Label;
     }
 }

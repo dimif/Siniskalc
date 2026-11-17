@@ -3,7 +3,9 @@
     using System;
     using System.ComponentModel;
     using System.IO;
+    using System.Linq;
     using System.Windows;
+    using System.Windows.Controls;
     using System.Windows.Input;
     using Siniskalc.Core.Runtime;
     using Siniskalc.Wpf.ViewModels;
@@ -83,11 +85,6 @@
             e.CanExecute = this.IsGameLoaded;
         }
 
-        private void CatalogsCanExecute(object sender, CanExecuteRoutedEventArgs e)
-        {
-            e.CanExecute = this.ViewModel is { IsGameLoaded: true, HasCatalogs: true };
-        }
-
         private void OpenCmdExecuted(object sender, ExecutedRoutedEventArgs e)
         {
             this.WithViewModel(this.files.Open);
@@ -164,20 +161,45 @@
             this.files.Run(() => new SaveHexWindow(dump) { Owner = this }.Show(), "View save hex", "show the savefile bytes");
         }
 
-        private void ViewArtifactsCmdExecuted(object sender, ExecutedRoutedEventArgs e) =>
-            this.ShowCatalog("Artifacts", viewModel => viewModel.CreateArtifactCatalog());
-
-        private void ViewCreaturesCmdExecuted(object sender, ExecutedRoutedEventArgs e) =>
-            this.ShowCatalog("Creatures", viewModel => viewModel.CreateCreatureCatalog());
-
-        private void ShowCatalog(string what, Func<ShellViewModel, AbstractFinderViewModel> create)
+        // The catalogs are those of the game that is shown, which changes with the file that is opened: they are listed anew each time
+        // the menu opens, after the entries the menu always has.
+        private void ViewMenuOpened(object sender, RoutedEventArgs e)
         {
-            if (this.ViewModel is not { IsGameLoaded: true, HasCatalogs: true } viewModel)
+            if (!ReferenceEquals(e.OriginalSource, this.viewMenu))
             {
                 return;
             }
 
-            this.files.Run(() => new CatalogWindow($"View {what}", create(viewModel)) { Owner = this }.Show(), $"View {what}", $"show the {what.ToLowerInvariant()}");
+            foreach (var old in this.viewMenu.Items.OfType<MenuItem>().Where(item => item.Tag is EditorCatalog).ToList())
+            {
+                this.viewMenu.Items.Remove(old);
+            }
+
+            foreach (var catalog in this.ViewModel?.Catalogs ?? [])
+            {
+                // The alignments are set here because the default ones are bound to the menu the entry is in, and that binding fails,
+                // with an error in the trace, once the entry is taken out of the menu again.
+                var item = new MenuItem
+                {
+                    Header = $"View {catalog.Name}...",
+                    Tag = catalog,
+                    IsEnabled = this.IsGameLoaded,
+                    HorizontalContentAlignment = HorizontalAlignment.Left,
+                    VerticalContentAlignment = VerticalAlignment.Center,
+                };
+                item.Click += (_, _) => this.ShowCatalog(catalog);
+                this.viewMenu.Items.Add(item);
+            }
+        }
+
+        private void ShowCatalog(EditorCatalog catalog)
+        {
+            if (!this.IsGameLoaded)
+            {
+                return;
+            }
+
+            this.files.Run(() => new CatalogWindow($"View {catalog.Name}", catalog.Create()) { Owner = this }.Show(), $"View {catalog.Name}", $"show the {catalog.Name.ToLowerInvariant()}");
         }
 
         private void LoadFromDumpCmdExecuted(object sender, ExecutedRoutedEventArgs e)

@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Threading;
+using Siniskalc.Heroes.Wpf.ViewModels;
 using Siniskalc.Homm3.Data;
 using Siniskalc.Homm3.Tests.ViewModels;
 using Siniskalc.Homm3.ViewModels;
@@ -31,7 +32,7 @@ namespace Siniskalc.Homm3.Tests.Integration.Views
             try
             {
                 VisualTree.Pump();
-                editor.NavigationNodes.Descendants().First(n => n.Kind == NavNodeKind.Player).IsSelected = true;
+                editor.NavigationNodes.Descendants().First(n => n.Kind == HeroesNavNodeKinds.Player).IsSelected = true;
                 VisualTree.Pump();
                 var color = editor.CurrentPageOf<PlayerViewModel>().Color;
                 var index = editor.LoadedGame().History.Current.Players().FindByColor(color);

@@ -4,6 +4,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
 using Siniskalc.Core.Data;
+using Siniskalc.Tests.Common;
 using Siniskalc.Wpf.Views;
 
 namespace Siniskalc.Wpf.Tests.MultiUnit.Views
@@ -22,23 +23,23 @@ namespace Siniskalc.Wpf.Tests.MultiUnit.Views
             EnsureApplication();
             var parts = new[]
             {
-                new ByteRegion("Slot 1", 0, 4, ByteRegionKind.Creatures, "Army"),
-                new ByteRegion("Slot 2", 4, 4, ByteRegionKind.Creatures, "Army"),
+                new ByteRegion("Slot 1", 0, 4, ByteRegionKind.Stats, "Army"),
+                new ByteRegion("Slot 2", 4, 4, ByteRegionKind.Stats, "Army"),
             };
             var target = new FakeTarget(
                 new byte[40],
-                [new ByteRegion("Army", 0, 8, ByteRegionKind.Creatures, Parts: parts), new ByteRegion("Id", 20, 2, ByteRegionKind.Identity)]);
+                [new ByteRegion("Army", 0, 8, ByteRegionKind.Stats, Parts: parts), new ByteRegion("Id", 20, 2, ByteRegionKind.Identity)]);
             var editor = new HexEditor();
             var window = new Window { Content = editor, Width = 1200, Height = 700 };
             window.Show();
             try
             {
                 editor.Bind(target);
-                Pump();
+                VisualTree.Pump();
                 window.UpdateLayout();
-                Pump();
-                var grid = Descendants<DataGrid>(editor).First(g => g.Name == "bytesGrid");
-                var items = Descendants<TreeViewItem>(editor).ToList();
+                VisualTree.Pump();
+                var grid = VisualTree.Descendants<DataGrid>(editor).First(g => g.Name == "bytesGrid");
+                var items = VisualTree.Descendants<TreeViewItem>(editor).ToList();
                 var army = items.First(i => ((dynamic)i.DataContext).Label == "Army");
                 var id = items.First(i => ((dynamic)i.DataContext).Label == "Id");
 
@@ -64,7 +65,19 @@ namespace Siniskalc.Wpf.Tests.MultiUnit.Views
         [Test]
         public void TheShadesOfAKindAreFarApartAndTheSelectionIsAColourNoKindUses()
         {
-            foreach (var kind in Enum.GetValues<ByteRegionKind>())
+            ByteRegionKind[] kinds =
+            [
+                ByteRegionKind.Identity,
+                ByteRegionKind.Position,
+                ByteRegionKind.Stats,
+                ByteRegionKind.Resources,
+                ByteRegionKind.Header,
+                ByteRegionKind.Game,
+                ByteRegionKind.Other,
+                ByteRegionKind.Custom,
+                new ByteRegionKind("A kind of a game", 5, 25, 0.35),
+            ];
+            foreach (var kind in kinds)
             {
                 var light = ((SolidColorBrush)HexPalette.GetBrush(kind, 0)).Color;
                 var dark = ((SolidColorBrush)HexPalette.GetBrush(kind, 1)).Color;
@@ -101,7 +114,7 @@ namespace Siniskalc.Wpf.Tests.MultiUnit.Views
                 RoutedEvent = UIElement.MouseLeftButtonUpEvent,
                 Source = item,
             });
-            Pump();
+            VisualTree.Pump();
         }
 
         private static void EnsureApplication()
@@ -110,26 +123,6 @@ namespace Siniskalc.Wpf.Tests.MultiUnit.Views
             {
                 var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
                 app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("pack://application:,,,/Siniskalc.Wpf;component/Styles/SiniskalcStyles.xaml") });
-            }
-        }
-
-        private static void Pump() => Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
-
-        private static IEnumerable<T> Descendants<T>(DependencyObject root)
-            where T : DependencyObject
-        {
-            for (var i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
-            {
-                var child = VisualTreeHelper.GetChild(root, i);
-                if (child is T match)
-                {
-                    yield return match;
-                }
-
-                foreach (var nested in Descendants<T>(child))
-                {
-                    yield return nested;
-                }
             }
         }
 

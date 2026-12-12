@@ -4,6 +4,7 @@
     using System.Collections.Generic;
     using System.Linq;
     using Siniskalc.Core.Data;
+    using Siniskalc.Heroes.Data;
     using Siniskalc.Homm3.Entities;
 
     /// <summary>
@@ -63,11 +64,11 @@
                     HeroOffsetName.PositionY => Make("Map Y", start, 2, ByteRegionKind.Position),
                     HeroOffsetName.PositionZ => Make("Map level", start, 2, ByteRegionKind.Position),
                     HeroOffsetName.Owner => Make("Owner", start, 1, ByteRegionKind.Identity, "PlayerColor colour; FF means none"),
-                    HeroOffsetName.MovedToday => Make("Moved today", start, 1, ByteRegionKind.Movement, "1 once the hero has moved today, back to 0 on a new day. Probably what the game checks before the hero may dig for the grail"),
-                    HeroOffsetName.ActiveSpells => new ByteRegion("Active adventure spells", start, 5, ByteRegionKind.Spells, null, "One byte per spell; 0 when the spell was cast today, 255 when not. A new day clears them. The fourth byte has been 0 in every savefile", ActiveSpellParts(start)),
+                    HeroOffsetName.MovedToday => Make("Moved today", start, 1, HeroesByteRegionKinds.Movement, "1 once the hero has moved today, back to 0 on a new day. Probably what the game checks before the hero may dig for the grail"),
+                    HeroOffsetName.ActiveSpells => new ByteRegion("Active adventure spells", start, 5, HeroesByteRegionKinds.Spells, null, "One byte per spell; 0 when the spell was cast today, 255 when not. A new day clears them. The fourth byte has been 0 in every savefile", ActiveSpellParts(start)),
                     HeroOffsetName.MoraleBonus => Make("Morale bonus", start, 1, ByteRegionKind.Stats, "Signed: what visited buildings gave (watering hole +1, crypt -1) until the next battle"),
                     HeroOffsetName.LuckBonus => Make("Luck bonus", start, 1, ByteRegionKind.Stats, "Signed: what visited buildings gave (swan pond +2, fountain of fortune +1) until the next battle"),
-                    HeroOffsetName.VisitEffects => new ByteRegion("Visited building effects", start, 4, ByteRegionKind.Movement, null, "Bits of the buildings the hero visited; a battle clears some of them. The third byte has not been seen to change", VisitEffectParts(start)),
+                    HeroOffsetName.VisitEffects => new ByteRegion("Visited building effects", start, 4, HeroesByteRegionKinds.Movement, null, "Bits of the buildings the hero visited; a battle clears some of them. The third byte has not been seen to change", VisitEffectParts(start)),
                     HeroOffsetName.Class => Make("Class", start, 1, ByteRegionKind.Identity),
                     HeroOffsetName.Facing => Make("Facing", start, 1, ByteRegionKind.Position),
                     HeroOffsetName.Gender => Make("Gender", start, 1, ByteRegionKind.Identity, "0 is male, 1 is female. Part of the header in front of the biography, so not in the chunk of a hero with a biography"),
@@ -76,30 +77,30 @@
                     HeroOffsetName.DestinationX => Make("Destination X", start, 4, ByteRegionKind.Position),
                     HeroOffsetName.DestinationY => Make("Destination Y", start, 4, ByteRegionKind.Position),
                     HeroOffsetName.DestinationZ => Make("Destination level", start, 2, ByteRegionKind.Position),
-                    HeroOffsetName.MaxMovementPoints => Make("Movement points, maximum", start, 4, ByteRegionKind.Movement),
-                    HeroOffsetName.CurrentMovementPoints => Make("Movement points, left", start, 4, ByteRegionKind.Movement),
+                    HeroOffsetName.MaxMovementPoints => Make("Movement points, maximum", start, 4, HeroesByteRegionKinds.Movement),
+                    HeroOffsetName.CurrentMovementPoints => Make("Movement points, left", start, 4, HeroesByteRegionKinds.Movement),
                     HeroOffsetName.ExperiencePoints => Make("Experience", start, 4, ByteRegionKind.Stats),
-                    HeroOffsetName.NumOfSkills => Make("Number of skills", start, 1, ByteRegionKind.Skills),
-                    HeroOffsetName.CurrentSpellPoints => Make("Spell points", start, 2, ByteRegionKind.Spells),
+                    HeroOffsetName.NumOfSkills => Make("Number of skills", start, 1, HeroesByteRegionKinds.Skills),
+                    HeroOffsetName.CurrentSpellPoints => Make("Spell points", start, 2, HeroesByteRegionKinds.Spells),
                     HeroOffsetName.Level => Make("Level", start, 1, ByteRegionKind.Stats),
-                    HeroOffsetName.Creatures => Slots("Creature types", start, Constants.CreatureSlotCount, 4, "Slot", ByteRegionKind.Creatures),
-                    HeroOffsetName.CreaturesAmounts => Slots("Creature counts", start, Constants.CreatureSlotCount, 4, "Slot", ByteRegionKind.Creatures),
+                    HeroOffsetName.Creatures => Slots("Creature types", start, Constants.CreatureSlotCount, 4, "Slot", HeroesByteRegionKinds.Creatures),
+                    HeroOffsetName.CreaturesAmounts => Slots("Creature counts", start, Constants.CreatureSlotCount, 4, "Slot", HeroesByteRegionKinds.Creatures),
                     HeroOffsetName.Name => Make("Name", start, NameLength, ByteRegionKind.Identity, "Text, padded with zeros"),
-                    HeroOffsetName.Skills => Table("Skill levels", start, entities.SecondarySkills.Select(s => (s.Name, (int)s.Code)), skillBytes, ByteRegionKind.Skills),
-                    HeroOffsetName.SkillSlots => Table("Skill slots", start, entities.SecondarySkills.Select(s => (s.Name, (int)s.Code)), skillBytes, ByteRegionKind.Skills),
+                    HeroOffsetName.Skills => Table("Skill levels", start, entities.SecondarySkills.Select(s => (s.Name, (int)s.Code)), skillBytes, HeroesByteRegionKinds.Skills),
+                    HeroOffsetName.SkillSlots => Table("Skill slots", start, entities.SecondarySkills.Select(s => (s.Name, (int)s.Code)), skillBytes, HeroesByteRegionKinds.Skills),
                     HeroOffsetName.AttributeAtk => Make("Attack", start, 1, ByteRegionKind.Stats),
                     HeroOffsetName.AttributeDef => Make("Defence", start, 1, ByteRegionKind.Stats),
                     HeroOffsetName.AttributePow => Make("Spell power", start, 1, ByteRegionKind.Stats),
                     HeroOffsetName.AttributeKno => Make("Knowledge", start, 1, ByteRegionKind.Stats),
-                    HeroOffsetName.SpellBookSpells => Make("Spells in book", start, spellBytes, ByteRegionKind.Spells, "One byte per spell; 1 means learned"),
-                    HeroOffsetName.AvailableSpells => Make("Spells from artifacts", start, spellBytes, ByteRegionKind.Spells, "One byte per spell; 1 means available"),
-                    HeroOffsetName.Ballista => Make("Ballista", start, ArtifactSlotSize, ByteRegionKind.WarMachines),
-                    HeroOffsetName.Cannon => Make("Cannon", start, ArtifactSlotSize, ByteRegionKind.WarMachines, "Shares its place with the ballista"),
-                    HeroOffsetName.AmmoCart => Make("Ammo cart", start, ArtifactSlotSize, ByteRegionKind.WarMachines),
-                    HeroOffsetName.FirstAidTent => Make("First aid tent", start, ArtifactSlotSize, ByteRegionKind.WarMachines),
-                    HeroOffsetName.SpellBook => Make("Spell book", start, ArtifactSlotSize, ByteRegionKind.Artifacts),
-                    HeroOffsetName.Backpack => Slots("Backpack", start, Constants.BackpackSlotCount, Constants.BackpackSlotSize, "Slot", ByteRegionKind.Artifacts),
-                    _ => Make(SlotName(name), start, ArtifactSlotSize, ByteRegionKind.Artifacts),
+                    HeroOffsetName.SpellBookSpells => Make("Spells in book", start, spellBytes, HeroesByteRegionKinds.Spells, "One byte per spell; 1 means learned"),
+                    HeroOffsetName.AvailableSpells => Make("Spells from artifacts", start, spellBytes, HeroesByteRegionKinds.Spells, "One byte per spell; 1 means available"),
+                    HeroOffsetName.Ballista => Make("Ballista", start, ArtifactSlotSize, HeroesByteRegionKinds.WarMachines),
+                    HeroOffsetName.Cannon => Make("Cannon", start, ArtifactSlotSize, HeroesByteRegionKinds.WarMachines, "Shares its place with the ballista"),
+                    HeroOffsetName.AmmoCart => Make("Ammo cart", start, ArtifactSlotSize, HeroesByteRegionKinds.WarMachines),
+                    HeroOffsetName.FirstAidTent => Make("First aid tent", start, ArtifactSlotSize, HeroesByteRegionKinds.WarMachines),
+                    HeroOffsetName.SpellBook => Make("Spell book", start, ArtifactSlotSize, HeroesByteRegionKinds.Artifacts),
+                    HeroOffsetName.Backpack => Slots("Backpack", start, Constants.BackpackSlotCount, Constants.BackpackSlotSize, "Slot", HeroesByteRegionKinds.Artifacts),
+                    _ => Make(SlotName(name), start, ArtifactSlotSize, HeroesByteRegionKinds.Artifacts),
                 };
 
                 if (region.End <= chunkLength)
@@ -110,7 +111,7 @@
 
             if (offsets.AsleepOffset is { } asleep && asleep + 1 <= chunkLength)
             {
-                regions.Add(Make("Asleep", asleep, 1, ByteRegionKind.Movement, "1 for a hero that was put to sleep, 0 when it is awake. A hero that moves wakes up. After the hero struct in Shadow of Death, inside the chunk in Horn of the Abyss; the other versions were not seen"));
+                regions.Add(Make("Asleep", asleep, 1, HeroesByteRegionKinds.Movement, "1 for a hero that was put to sleep, 0 when it is awake. A hero that moves wakes up. After the hero struct in Shadow of Death, inside the chunk in Horn of the Abyss; the other versions were not seen"));
             }
 
             if (offsets.ReservedSlotCounters.Count > 0)
@@ -148,11 +149,11 @@
         {
             const string name = "Reserved slots";
             var parts = counters
-                .Select(c => new ByteRegion(SlotGroupName(c.Group), c.Offset, 1, ByteRegionKind.Artifacts, name))
+                .Select(c => new ByteRegion(SlotGroupName(c.Group), c.Offset, 1, HeroesByteRegionKinds.Artifacts, name))
                 .ToList();
             var start = parts.Min(p => p.Start);
 
-            return new ByteRegion(name, start, parts.Max(p => p.End) - start, ByteRegionKind.Artifacts, null, "How many slots of the group a combination artifact takes besides the one it is worn in", parts);
+            return new ByteRegion(name, start, parts.Max(p => p.End) - start, HeroesByteRegionKinds.Artifacts, null, "How many slots of the group a combination artifact takes besides the one it is worn in", parts);
         }
 
         private static string SlotGroupName(ArtifactSlots group) => group switch
@@ -167,10 +168,10 @@
             const string group = "Visited building effects";
             return
             [
-                new ByteRegion("Stables 0x02, swan pond 0x08, watering hole 0x40", start, 1, ByteRegionKind.Movement, group),
-                new ByteRegion("Crypt 0x04, faerie ring 0x20", start + 1, 1, ByteRegionKind.Movement, group),
-                new ByteRegion("Unknown", start + 2, 1, ByteRegionKind.Movement, group),
-                new ByteRegion("Idol of fortune 0x02, fountain of fortune 0x08", start + 3, 1, ByteRegionKind.Movement, group),
+                new ByteRegion("Stables 0x02, swan pond 0x08, watering hole 0x40", start, 1, HeroesByteRegionKinds.Movement, group),
+                new ByteRegion("Crypt 0x04, faerie ring 0x20", start + 1, 1, HeroesByteRegionKinds.Movement, group),
+                new ByteRegion("Unknown", start + 2, 1, HeroesByteRegionKinds.Movement, group),
+                new ByteRegion("Idol of fortune 0x02, fountain of fortune 0x08", start + 3, 1, HeroesByteRegionKinds.Movement, group),
             ];
         }
 
@@ -179,11 +180,11 @@
             const string group = "Active adventure spells";
             return
             [
-                new ByteRegion("Disguise", start, 1, ByteRegionKind.Spells, group),
-                new ByteRegion("Fly", start + 1, 1, ByteRegionKind.Spells, group),
-                new ByteRegion("Water Walk", start + 2, 1, ByteRegionKind.Spells, group),
-                new ByteRegion("Unknown, always 0", start + 3, 1, ByteRegionKind.Spells, group),
-                new ByteRegion("Visions", start + 4, 1, ByteRegionKind.Spells, group),
+                new ByteRegion("Disguise", start, 1, HeroesByteRegionKinds.Spells, group),
+                new ByteRegion("Fly", start + 1, 1, HeroesByteRegionKinds.Spells, group),
+                new ByteRegion("Water Walk", start + 2, 1, HeroesByteRegionKinds.Spells, group),
+                new ByteRegion("Unknown, always 0", start + 3, 1, HeroesByteRegionKinds.Spells, group),
+                new ByteRegion("Visions", start + 4, 1, HeroesByteRegionKinds.Spells, group),
             ];
         }
 

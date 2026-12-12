@@ -411,7 +411,7 @@
                     var leaf = this.map.FindLeaf(index);
 
                     row[GetByteColumnKey(i)] = value.ToString("X2");
-                    row[GetRegionColumnKey(i)] = leaf == null ? string.Empty : $"{leaf.Kind}{this.map.GetShade(index)}";
+                    row[GetRegionColumnKey(i)] = leaf == null ? string.Empty : HexPalette.GetKey(leaf.Kind, this.map.GetShade(index));
                     row[GetChangedColumnKey(i)] = isChanged ? "1" : string.Empty;
                     row[GetTipColumnKey(i)] = this.DescribeByte(index);
                     chars.Append(HexFormat.ToAsciiPreview(value));

@@ -15,7 +15,7 @@ The Conflux saves are named `conflux_NN_<what changed>` (`conflux_00_baseline` t
 The same map as `TestData/Roe`, played with seven colours (all but Teal; the computer plays Blue, Tan, Green, Orange, Purple and Pink).
 Red builds its Conflux castle (at 50, 4), one building per save, from the fort to the Grail structure; Tazar, Red's hero with the Grails in his backpack, moves in save 1 and visits the castle in save 34.
 Tests: `SodSeriesTests` (and `GameDateLocatorTests`, `ObeliskVisitsTests`, `PlayerHeadTests`, which run on every savefile).
-See `docs/KNOWLEDGE_BASE.md` ("Castles", dwelling growth and companion bits).
+See `docs/homm2_3/KNOWLEDGE_BASE.md` ("Castles", dwelling growth and companion bits).
 
 | Save | What changed | What it checks |
 |---|---|---|

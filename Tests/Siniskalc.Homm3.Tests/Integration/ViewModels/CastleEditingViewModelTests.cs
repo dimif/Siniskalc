@@ -1,14 +1,15 @@
-﻿using Siniskalc.Homm3.Entities;
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Windows.Controls;
 using System.Windows.Threading;
 using Siniskalc.Heroes.Models;
+using Siniskalc.Heroes.Wpf.ViewModels;
 using Siniskalc.Homm3.Data;
-using Siniskalc.Homm3.ViewModels;
-using Siniskalc.Wpf.ViewModels;
-using Siniskalc.Homm3.Views;
-using Siniskalc.Wpf.Views;
+using Siniskalc.Homm3.Entities;
 using Siniskalc.Homm3.Tests.ViewModels;
+using Siniskalc.Homm3.ViewModels;
+using Siniskalc.Homm3.Views;
+using Siniskalc.Wpf.ViewModels;
+using Siniskalc.Wpf.Views;
 
 namespace Siniskalc.Homm3.Tests.Integration.ViewModels
 {
@@ -142,9 +143,9 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
 
             Assert.That(castle.OwnerText, Is.EqualTo("Blue"));
             Assert.That(this.main.PendingChanges.Single().Change.After, Is.EqualTo("Blue"));
-            var blue = this.main.NavigationNodes.Descendants().Single(n => n.Title == "Blue" && n.Kind != NavNodeKind.Castle);
-            Assert.That(blue.Descendants().Where(n => n.Kind == NavNodeKind.Castle).Select(n => n.Title), Is.EqualTo(new[] { "Still Water" }));
-            Assert.That(this.main.NavigationNodes.Descendants().Single(n => n.Kind == NavNodeKind.Castle && n.Title == "Still Water").HasChanges, Is.True);
+            var blue = this.main.NavigationNodes.Descendants().Single(n => n.Title == "Blue" && n.Kind != HeroesNavNodeKinds.Castle);
+            Assert.That(blue.Descendants().Where(n => n.Kind == HeroesNavNodeKinds.Castle).Select(n => n.Title), Is.EqualTo(new[] { "Still Water" }));
+            Assert.That(this.main.NavigationNodes.Descendants().Single(n => n.Kind == HeroesNavNodeKinds.Castle && n.Title == "Still Water").HasChanges, Is.True);
 
             castle.SelectedOwner = "Neutral";
             Assert.That(castle.OwnerText, Is.EqualTo("Neutral"));
@@ -227,18 +228,18 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
                 try
                 {
                     var frame = window.HeroFrame();
-                    Pump();
+                    VisualTree.Pump();
 
-                    foreach (var node in this.main.NavigationNodes.Descendants().Where(c => c.Kind == NavNodeKind.Castle && (c.Title == "Still Water" || c.Title == "Jotunngard")).ToList())
+                    foreach (var node in this.main.NavigationNodes.Descendants().Where(c => c.Kind == HeroesNavNodeKinds.Castle && (c.Title == "Still Water" || c.Title == "Jotunngard")).ToList())
                     {
                         node.IsSelected = true;
-                        Pump();
+                        VisualTree.Pump();
                         var page = (CastlePage)frame.Content;
                         var tabs = (ListBox)page.FindName("tabs");
                         foreach (var tab in tabs.Items.OfType<NavButton>())
                         {
                             tabs.SelectedItem = tab;
-                            Pump();
+                            VisualTree.Pump();
                         }
 
                         tabs.SelectedIndex = 0;
@@ -249,22 +250,22 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
                         castle.GarrisonEditor.CreatureSlots[0].SelectedCreature = "Angel";
                         castle.BuiltThisTurn = true;
                         castle.SelectedOwner = "Teal";
-                        Pump();
+                        VisualTree.Pump();
                         foreach (var tab in tabs.Items.OfType<NavButton>())
                         {
                             tabs.SelectedItem = tab;
-                            Pump();
+                            VisualTree.Pump();
                         }
                     }
 
                     shell.IsPendingChangesOpen = true;
-                    Pump();
+                    VisualTree.Pump();
                     Assert.That(this.main.PendingChanges, Is.Not.Empty);
                     this.main.RevertAll();
-                    Pump();
+                    VisualTree.Pump();
                     Assert.That(this.main.PendingChanges, Is.Empty);
                     this.main.ShowOverview();
-                    Pump();
+                    VisualTree.Pump();
                 }
                 finally
                 {
@@ -282,11 +283,6 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
         private static void EnsureApplication()
         {
             TestApplication.Ensure();
-        }
-
-        private static void Pump()
-        {
-            Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
         }
 
         private sealed class BindingErrorListener : TraceListener

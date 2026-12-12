@@ -1,6 +1,7 @@
 ﻿namespace Siniskalc.Homm2.Tests.Integration.ViewModels
 {
     using Siniskalc.Heroes.Models;
+    using Siniskalc.Heroes.Wpf.ViewModels;
     using Siniskalc.Homm2.Data;
     using Siniskalc.Homm2.Entities;
     using Siniskalc.Homm2.ViewModels;
@@ -103,7 +104,7 @@
         public void APlayerThatWasPutOutReadsAsBanishedOnItsPageAndInTheTree()
         {
             var green = new PlayerViewModel(this.editor.CurrentGame!, PlayerColor.Green, TestServices.BanishingText, TestServices.MineGuardianText, _ => { }, _ => { }, TestServices.ByteEditTargets);
-            var node = this.editor.NavigationNodes[0].Children.Single(n => n.Kind == NavNodeKind.Player && n.Title == "Green");
+            var node = this.editor.NavigationNodes[0].Children.Single(n => n.Kind == HeroesNavNodeKinds.Player && n.Title == "Green");
 
             Assert.That(green.BanishingText, Is.EqualTo("Banished"));
             Assert.That(node.Notes, Is.EqualTo(new[] { "banished" }));

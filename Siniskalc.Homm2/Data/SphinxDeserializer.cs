@@ -1,7 +1,7 @@
 ﻿namespace Siniskalc.Homm2.Data
 {
+    using System;
     using System.Linq;
-    using System.Text;
     using Siniskalc.Core.Data;
     using Siniskalc.Homm2.Entities;
     using Siniskalc.Homm2.Models;
@@ -41,8 +41,7 @@
 
         private static string Text(byte[] bytes, int start, int length)
         {
-            var end = System.Array.IndexOf(bytes, (byte)0, start, length);
-            return Encoding.Latin1.GetString(bytes, start, (end < 0 ? start + length : end) - start);
+            return ZeroTerminatedText.Read(bytes.AsSpan(start, length));
         }
     }
 }

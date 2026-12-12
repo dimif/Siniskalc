@@ -123,7 +123,7 @@
                 TestApplication.Ensure();
 
                 var window = new ShellWindow(
-                    new RecentFilesMenuViewModel(this.services.RecentFiles),
+                    new RecentFilesMenuViewModel(this.services.RecentFiles, this.shell.Modules),
                     new ShellUrlLauncher(_ => { }),
                     this.services.About,
                     this.services.Help,
@@ -133,20 +133,20 @@
 
                 try
                 {
-                    Pump();
+                    VisualTree.Pump();
 
                     this.shell.LoadGame(Saves.BrokenAllianceSave(24));
-                    Pump();
+                    VisualTree.Pump();
                     window.UpdateLayout();
 
                     Assert.That(window.Title, Is.EqualTo($"Siniskalc - Heroes of Might and Magic II (The Succession Wars) - {Path.GetFullPath(Saves.BrokenAllianceSave(24))}"));
-                    Assert.That(Find<Homm2EditorView>(window), Is.Not.Null);
-                    Assert.That(Find<Homm2EditorView>(window)!.DataContext, Is.SameAs(this.shell.Editor));
+                    Assert.That(VisualTree.Find<Homm2EditorView>(window), Is.Not.Null);
+                    Assert.That(VisualTree.Find<Homm2EditorView>(window)!.DataContext, Is.SameAs(this.shell.Editor));
 
                     var editor = (Homm2EditorViewModel)this.shell.Editor;
                     editor.CurrentGame!.History.CreatePlayerSession(0).Update(p => p with { Resources = p.Resources.With(Resource.Gold, 1) });
                     this.shell.IsPendingChangesOpen = true;
-                    Pump();
+                    VisualTree.Pump();
                     Assert.That(this.shell.PendingChanges, Has.Count.EqualTo(1));
                     Assert.That(editor.Overview!.Players.First(p => p.Name == "Blue").Gold, Is.EqualTo("1"));
 
@@ -167,13 +167,13 @@
                         for (var tab = 0; tab < tabs; tab++)
                         {
                             page().SelectedTab = tab;
-                            Pump();
+                            VisualTree.Pump();
                             window.UpdateLayout();
                         }
                     }
 
                     editor.ShowOverview();
-                    Pump();
+                    VisualTree.Pump();
                     window.UpdateLayout();
                 }
                 finally
@@ -187,28 +187,6 @@
             }
 
             Assert.That(errors.Messages, Is.Empty, string.Join(Environment.NewLine, errors.Messages));
-        }
-
-        private static void Pump() => Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
-
-        private static T? Find<T>(DependencyObject root)
-            where T : DependencyObject
-        {
-            for (var i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
-            {
-                var child = VisualTreeHelper.GetChild(root, i);
-                if (child is T match)
-                {
-                    return match;
-                }
-
-                if (Find<T>(child) is { } nested)
-                {
-                    return nested;
-                }
-            }
-
-            return null;
         }
 
         private sealed class BindingErrorListener : TraceListener

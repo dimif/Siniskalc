@@ -41,7 +41,7 @@
             var document = this.editor.CurrentGame!.History.Current;
             var game = this.editor.NavigationNodes[0];
 
-            var players = game.Children.Where(n => n.Kind == NavNodeKind.Player).ToList();
+            var players = game.Children.Where(n => n.Kind == HeroesNavNodeKinds.Player).ToList();
 
             Assert.That(players.Select(p => p.Title), Is.EqualTo(this.editor.Overview!.Players.Select(p => p.Name)));
             foreach (var player in players)
@@ -58,7 +58,7 @@
         public void ThePlayerCountdownNoteFollowsEditsUndoAndRedoInBrokenAllianceWithoutACastle()
         {
             this.editor.LoadGame(Saves.Path(Saves.BrokenAlliance, "broken_alliance_21_blue_has_no_castle"));
-            var blue = this.editor.NavigationNodes[0].Children.Single(n => n.Kind == NavNodeKind.Player && n.Index == PlayerColor.Blue.Code);
+            var blue = this.editor.NavigationNodes[0].Children.Single(n => n.Kind == HeroesNavNodeKinds.Player && n.Index == PlayerColor.Blue.Code);
             Assert.That(blue.Subtitle, Is.EqualTo("2 heroes · 8 mines"));
             Assert.That(blue.Notes, Is.EqualTo(new[] { "7 days left" }));
             blue.IsSelected = true;
@@ -75,7 +75,7 @@
             this.editor.CurrentGame.History.Redo();
 
             Assert.That(blue.Notes, Is.EqualTo(new[] { "3 days left" }));
-            Assert.That(this.editor.NavigationNodes[0].Children.Single(n => n.Kind == NavNodeKind.Player && n.Index == PlayerColor.Blue.Code), Is.SameAs(blue));
+            Assert.That(this.editor.NavigationNodes[0].Children.Single(n => n.Kind == HeroesNavNodeKinds.Player && n.Index == PlayerColor.Blue.Code), Is.SameAs(blue));
         }
 
         [Test]
@@ -85,7 +85,7 @@
             var document = this.editor.CurrentGame!.History.Current;
             Assert.That(document.Shrines().Count, Is.Zero);
             Assert.That(document.Sphinxes().Count, Is.Zero);
-            var map = this.editor.NavigationNodes[0].Children.Single(n => n.Kind == NavNodeKind.Map);
+            var map = this.editor.NavigationNodes[0].Children.Single(n => n.Kind == HeroesNavNodeKinds.Map);
 
             map.IsSelected = true;
 
@@ -110,7 +110,7 @@
         [Test]
         public void PickingAHeroNodeShowsThePageOfThatHero()
         {
-            var hero = Descendants(this.editor.NavigationNodes[0]).First(n => n.Kind == NavNodeKind.Hero);
+            var hero = Descendants(this.editor.NavigationNodes[0]).First(n => n.Kind == HeroesNavNodeKinds.Hero);
 
             hero.IsSelected = true;
 
@@ -122,7 +122,7 @@
         [Test]
         public void PickingATownNodeShowsThePageOfThatTown()
         {
-            var town = Descendants(this.editor.NavigationNodes[0]).First(n => n.Kind == NavNodeKind.Castle);
+            var town = Descendants(this.editor.NavigationNodes[0]).First(n => n.Kind == HeroesNavNodeKinds.Castle);
 
             town.IsSelected = true;
 
@@ -135,7 +135,7 @@
         public void ATownNodeHasTheCastleBadgeExactlyWhenItsCastleIsBuilt()
         {
             var castles = this.editor.CurrentGame!.History.Current.Castles().GetModels();
-            var towns = Descendants(this.editor.NavigationNodes[0]).Where(n => n.Kind == NavNodeKind.Castle).ToList();
+            var towns = Descendants(this.editor.NavigationNodes[0]).Where(n => n.Kind == HeroesNavNodeKinds.Castle).ToList();
 
             Assert.That(towns.Select(n => castles[n.Index].HasCastle).Distinct().Count(), Is.EqualTo(2), "the save has castles and towns");
             foreach (var town in towns)
@@ -148,7 +148,7 @@
         public void BuildingTheCastleOfATownGivesItsNodeTheCastleBadge()
         {
             var history = this.editor.CurrentGame!.History;
-            var town = Descendants(this.editor.NavigationNodes[0]).First(n => n.Kind == NavNodeKind.Castle && !history.Current.Castles().GetModel(n.Index).HasCastle);
+            var town = Descendants(this.editor.NavigationNodes[0]).First(n => n.Kind == HeroesNavNodeKinds.Castle && !history.Current.Castles().GetModel(n.Index).HasCastle);
 
             history.CreateCastleSession(town.Index).Update(c => c with { Town = (c.Town & ~TownBuildings.TownOnly) | TownBuildings.Castle });
 
@@ -161,7 +161,7 @@
             var game = this.editor.CurrentGame!;
             var heroes = game.History.Current.Heroes().GetModels();
             var castles = game.History.Current.Castles().GetModels();
-            var town = Descendants(this.editor.NavigationNodes[0]).First(n => n.Kind == NavNodeKind.Castle);
+            var town = Descendants(this.editor.NavigationNodes[0]).First(n => n.Kind == HeroesNavNodeKinds.Castle);
             var visitor = castles[town.Index].VisitingHeroId;
             var hero = visitor ?? 0;
 
@@ -174,11 +174,11 @@
         [Test]
         public void PickingAMineOfAPlayerShowsTheMinesTabOfThePlayerWithThatMinePicked()
         {
-            var player = this.editor.NavigationNodes[0].Children.FirstOrDefault(n => n.Kind == NavNodeKind.Player && Descendants(n).Any(m => m.Kind == NavNodeKind.Mine));
+            var player = this.editor.NavigationNodes[0].Children.FirstOrDefault(n => n.Kind == HeroesNavNodeKinds.Player && Descendants(n).Any(m => m.Kind == HeroesNavNodeKinds.Mine));
             Assert.That(player, Is.Not.Null, "a player of the savegame owns a mine");
 
-            var mine = Descendants(player!).First(n => n.Kind == NavNodeKind.Mine);
-            Assert.That(Descendants(player!).Where(n => n.Kind == NavNodeKind.OwnerSubGroup).Select(n => n.Tab), Has.All.EqualTo(OwnerTabs.Mines));
+            var mine = Descendants(player!).First(n => n.Kind == HeroesNavNodeKinds.Mine);
+            Assert.That(Descendants(player!).Where(n => n.Kind == HeroesNavNodeKinds.OwnerSubGroup).Select(n => n.Tab), Has.All.EqualTo(OwnerTabs.Mines));
 
             mine.IsSelected = true;
 
@@ -192,14 +192,14 @@
         public void TheNeutralNodeOpensThePageOfWhatNobodyOwnsAndItsMinesOpenTheMinesTab()
         {
             var neutral = this.editor.NavigationNodes[0].Children.Single(n => n.Title == "Neutral");
-            Assert.That(neutral.Kind, Is.EqualTo(NavNodeKind.Neutral));
+            Assert.That(neutral.Kind, Is.EqualTo(HeroesNavNodeKinds.Neutral));
 
             neutral.IsSelected = true;
 
             var page = (NeutralViewModel)this.editor.CurrentPage!;
             Assert.That(page.SelectedTab, Is.EqualTo(NeutralTabs.Heroes));
 
-            var mine = Descendants(neutral).FirstOrDefault(n => n.Kind == NavNodeKind.Mine);
+            var mine = Descendants(neutral).FirstOrDefault(n => n.Kind == HeroesNavNodeKinds.Mine);
             Assert.That(mine, Is.Not.Null, "the savegame has a mine nobody owns");
 
             mine!.IsSelected = true;
@@ -211,7 +211,7 @@
         [Test]
         public void PickingTheHeroesOfAPlayerShowsThePlayerOnTheTabOfHeroes()
         {
-            var tab = Descendants(this.editor.NavigationNodes[0]).First(n => n.Kind == NavNodeKind.PlayerTab && n.Tab == 1);
+            var tab = Descendants(this.editor.NavigationNodes[0]).First(n => n.Kind == HeroesNavNodeKinds.PlayerTab && n.Tab == 1);
 
             tab.IsSelected = true;
 
@@ -229,19 +229,19 @@
             player.Heroes[0].OpenCommand.Execute(null);
 
             var hero = (HeroViewModel)this.editor.CurrentPage!;
-            Assert.That(Descendants(this.editor.NavigationNodes[0]).Single(n => n.Kind == NavNodeKind.Hero && n.Index == hero.HeroIndex).IsSelected, Is.True);
+            Assert.That(Descendants(this.editor.NavigationNodes[0]).Single(n => n.Kind == HeroesNavNodeKinds.Hero && n.Index == hero.HeroIndex).IsSelected, Is.True);
         }
 
         [Test]
         public void TheFilterNarrowsTheTreeToWhatMatches()
         {
-            var hero = Descendants(this.editor.NavigationNodes[0]).First(n => n.Kind == NavNodeKind.Hero);
+            var hero = Descendants(this.editor.NavigationNodes[0]).First(n => n.Kind == HeroesNavNodeKinds.Hero);
 
             this.editor.NavigationFilter = hero.Title;
 
-            var visible = Descendants(this.editor.NavigationNodes[0]).Where(n => n.IsVisible && n.Kind == NavNodeKind.Hero).ToList();
+            var visible = Descendants(this.editor.NavigationNodes[0]).Where(n => n.IsVisible && n.Kind == HeroesNavNodeKinds.Hero).ToList();
             Assert.That(visible.Select(n => n.Title), Does.Contain(hero.Title));
-            Assert.That(visible.Count, Is.LessThan(Descendants(this.editor.NavigationNodes[0]).Count(n => n.Kind == NavNodeKind.Hero)));
+            Assert.That(visible.Count, Is.LessThan(Descendants(this.editor.NavigationNodes[0]).Count(n => n.Kind == HeroesNavNodeKinds.Hero)));
 
             this.editor.NavigationFilter = string.Empty;
             Assert.That(Descendants(this.editor.NavigationNodes[0]).All(n => n.IsVisible), Is.True);
@@ -250,7 +250,7 @@
         [Test]
         public void AnEditedHeroIsMarkedInTheTreeAndOnItsPageAndResetPutsItBack()
         {
-            var node = Descendants(this.editor.NavigationNodes[0]).First(n => n.Kind == NavNodeKind.Hero && n.Subtitle.Length > 0);
+            var node = Descendants(this.editor.NavigationNodes[0]).First(n => n.Kind == HeroesNavNodeKinds.Hero && n.Subtitle.Length > 0);
             this.editor.ShowHero(node.Index);
             var page = (HeroViewModel)this.editor.CurrentPage!;
             var experience = this.editor.CurrentGame!.History.Current.Heroes().GetModel(node.Index).HeroLevel.Experience;
@@ -277,7 +277,7 @@
 
             this.editor.CurrentGame.History.CreateHeroSession(hero.PortraitId).Update(h => h with { Owner = PlayerColor.Green });
 
-            var owner = Descendants(this.editor.NavigationNodes[0]).Single(n => n.Kind == NavNodeKind.Player && n.Index == PlayerColor.Green.Code);
+            var owner = Descendants(this.editor.NavigationNodes[0]).Single(n => n.Kind == HeroesNavNodeKinds.Player && n.Index == PlayerColor.Green.Code);
             Assert.That(Titles(owner, "Heroes"), Does.Contain(hero.Name));
         }
 

@@ -11,7 +11,7 @@ namespace Siniskalc.Homm3.Tests.Integration.Data
 {
     /// <summary>
     /// What the Restoration of Erathia saves 56 to 77 show about the state of the map and of the heroes, read from the bytes of the savefile
-    /// (offsets are explained in docs/KNOWLEDGE_BASE.md, "Heroes", "Obelisks" and "Date and map objects"). The editor does not model most of this yet, so these tests
+    /// (offsets are explained in docs/homm2_3/KNOWLEDGE_BASE.md, "Heroes", "Obelisks" and "Date and map objects"). The editor does not model most of this yet, so these tests
     /// pin the findings, not editor behaviour: when one of them starts to fail the finding was wrong or the layout was misunderstood.
     /// </summary>
     [TestFixture]

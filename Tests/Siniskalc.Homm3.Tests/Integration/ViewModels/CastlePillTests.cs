@@ -1,10 +1,11 @@
-﻿using Siniskalc.Homm3.Data;
+﻿using Siniskalc.Heroes.Wpf.ViewModels;
+using Siniskalc.Homm3.Data;
 using Siniskalc.Homm3.Entities;
 using Siniskalc.Homm3.Models;
 using Siniskalc.Homm3.Runtime;
+using Siniskalc.Homm3.Tests.ViewModels;
 using Siniskalc.Homm3.ViewModels;
 using Siniskalc.Wpf.ViewModels;
-using Siniskalc.Homm3.Tests.ViewModels;
 
 using Siniskalc.Homm3.Tests.Data;
 
@@ -46,7 +47,7 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
             var main = TestServices.CreateHomm3Editor();
             var path = Path.Combine("TestData", "Sod", "conflux_34_grail.GM1");
             main.LoadGameFromBytes(TestServices.SavefileCodec.Read(path), path);
-            var nodes = main.NavigationNodes.Descendants().Where(n => n.Kind == NavNodeKind.Castle).ToList();
+            var nodes = main.NavigationNodes.Descendants().Where(n => n.Kind == HeroesNavNodeKinds.Castle).ToList();
 
             var conflux = nodes.Single(n => n.Title == "Conflux");
             var necropolis = nodes.Single(n => n.Title == "5_necropolis");

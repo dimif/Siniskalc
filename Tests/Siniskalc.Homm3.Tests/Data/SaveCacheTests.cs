@@ -5,7 +5,7 @@ using Siniskalc.Core.Runtime;
 namespace Siniskalc.Homm3.Tests.Data
 {
     /// <summary>
-    /// Tests the cache of parsed savegames that both game test projects share (<c>SaveCache</c> of <c>Siniskalc.Tests.Homm.Common</c>), with a
+    /// Tests the cache of parsed savegames that both game test projects share (<c>SaveCache</c> of <c>Siniskalc.Tests.Common</c>), with a
     /// game that is only bytes. The library has no test project of its own, so its tests are here.
     /// </summary>
     [TestFixture]

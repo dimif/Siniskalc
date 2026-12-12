@@ -35,12 +35,12 @@
 
         private static readonly IReadOnlyDictionary<NavNodeKind, ChunkKind> Kinds = new Dictionary<NavNodeKind, ChunkKind>
         {
-            [NavNodeKind.Player] = Homm3ChunkKinds.Player,
-            [NavNodeKind.Hero] = Homm3ChunkKinds.Hero,
-            [NavNodeKind.Castle] = Homm3ChunkKinds.Castle,
-            [NavNodeKind.Mine] = Homm3ChunkKinds.Mines,
-            [NavNodeKind.Dwelling] = Homm3ChunkKinds.Dwellings,
-            [NavNodeKind.MapObject] = Homm3ChunkKinds.CreatureBanks,
+            [HeroesNavNodeKinds.Player] = Homm3ChunkKinds.Player,
+            [HeroesNavNodeKinds.Hero] = Homm3ChunkKinds.Hero,
+            [HeroesNavNodeKinds.Castle] = Homm3ChunkKinds.Castle,
+            [HeroesNavNodeKinds.Mine] = Homm3ChunkKinds.Mines,
+            [HeroesNavNodeKinds.Dwelling] = Homm3ChunkKinds.Dwellings,
+            [HeroesNavNodeKinds.MapObject] = Homm3ChunkKinds.CreatureBanks,
         };
 
         private readonly BanishingTextProvider banishingText;
@@ -63,7 +63,7 @@
         public override void RefreshMarks(NavigationTree tree, Game game)
         {
             var castles = game.History.Current.Castles().GetModels();
-            foreach (var (index, node) in tree.CastleNodes)
+            foreach (var (index, node) in tree.CastleNodes())
             {
                 if (index < castles.Count)
                 {
@@ -71,12 +71,12 @@
                 }
             }
 
-            foreach (var (index, node) in tree.PlayerNodes)
+            foreach (var (index, node) in tree.PlayerNodes())
             {
                 node.Notes = NotesOf(this.banishingText.Nav(game.History.Current.Players().GetModel(index)));
             }
 
-            if (tree.MapNode is { } map)
+            if (tree.MapNode() is { } map)
             {
                 if (map.Children.SingleOrDefault(n => n.Tab == MapSections.Merchants) is { } merchants)
                 {
@@ -101,25 +101,25 @@
                 return;
             }
 
-            var node = new NavNodeViewModel("Map", this.bankText.MapNavSummary(merchants, banks.Count), PlayerPalette.NoPlayer, NavNodeKind.Map, onSelected: tree.OnSelected);
+            var node = new NavNodeViewModel("Map", this.bankText.MapNavSummary(merchants, banks.Count), PlayerPalette.NoPlayer, HeroesNavNodeKinds.Map, onSelected: tree.OnSelected);
             tree.Register(node);
             overview.Children.Add(node);
             if (merchants > 0)
             {
-                node.Children.Add(new NavNodeViewModel("Merchants", merchants.ToString(), PlayerPalette.NoPlayer, NavNodeKind.MapSection, index: 0, tab: MapSections.Merchants, onSelected: tree.OnSelected));
+                node.Children.Add(new NavNodeViewModel("Merchants", merchants.ToString(), PlayerPalette.NoPlayer, HeroesNavNodeKinds.MapSection, index: 0, tab: MapSections.Merchants, onSelected: tree.OnSelected));
             }
 
-            var creatureBanks = new NavNodeViewModel("Creature banks", banks.Count.ToString(), PlayerPalette.NoPlayer, NavNodeKind.MapSection, tab: MapSections.CreatureBanks, onSelected: tree.OnSelected);
+            var creatureBanks = new NavNodeViewModel("Creature banks", banks.Count.ToString(), PlayerPalette.NoPlayer, HeroesNavNodeKinds.MapSection, tab: MapSections.CreatureBanks, onSelected: tree.OnSelected);
             node.Children.Add(creatureBanks);
             foreach (var group in banks.Select((model, index) => (Model: model, Index: index)).GroupBy(b => b.Model.Kind).OrderBy(g => g.Key))
             {
                 var section = MapSections.ForBank(group.Key);
-                var bankGroup = new NavNodeViewModel(this.bankText.GroupName(group.Key), group.Count().ToString(), PlayerPalette.NoPlayer, NavNodeKind.MapSection, tab: section, onSelected: tree.OnSelected);
+                var bankGroup = new NavNodeViewModel(this.bankText.GroupName(group.Key), group.Count().ToString(), PlayerPalette.NoPlayer, HeroesNavNodeKinds.MapSection, tab: section, onSelected: tree.OnSelected);
                 creatureBanks.Children.Add(bankGroup);
                 foreach (var (bank, index) in group)
                 {
                     var entrance = bank.Position with { X = bank.Position.X - 1 };
-                    bankGroup.Children.Add(new NavNodeViewModel(MapLevelText.At(entrance, hasLevels: true), bank.Name, PlayerPalette.NoPlayer, NavNodeKind.MapObject, index, section, tree.OnSelected));
+                    bankGroup.Children.Add(new NavNodeViewModel(MapLevelText.At(entrance, hasLevels: true), bank.Name, PlayerPalette.NoPlayer, HeroesNavNodeKinds.MapObject, index, section, tree.OnSelected));
                 }
             }
         }

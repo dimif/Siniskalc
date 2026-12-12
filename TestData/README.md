@@ -35,7 +35,7 @@ TestData/<Version>/<Series folder>/<series>_<NN>_<what changed>.GM1
     A series with no baseline starts at `01`.
   - Two saves made at the same step share the number and the second gets a letter: `roe_15_dwelling_2`, `roe_15b_dwelling_3`.
     Numbers are unique in a series, with or without the letter (a test checks this).
-  - **Never renumber a save to close a gap or to start at `00`.** Tests, READMEs and `docs/KNOWLEDGE_BASE.md` refer to saves by number (`Roe` has no 28 and 69, `Factory` starts at 07).
+  - **Never renumber a save to close a gap or to start at `00`.** Tests, READMEs and `docs/homm2_3/KNOWLEDGE_BASE.md` refer to saves by number (`Roe` has no 28 and 69, `Factory` starts at 07).
     A new series starts at `00` or `01`.
 - **`<what changed>` names the one thing that differs from the previous save**, the way the game or the code names it, in full: `mage_guild_2`, `town_hall`, `tazar_gets_spell_book`, not `mageguild2`, `townh`, `tazar_gets_spellbook`.
   A hero or castle comes first when it is the subject (`tazar_obelisk`, `akka_asleep`).

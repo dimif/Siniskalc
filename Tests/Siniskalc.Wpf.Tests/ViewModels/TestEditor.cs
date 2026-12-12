@@ -18,7 +18,7 @@
 
         public int Refreshes { get; private set; }
 
-        public IReadOnlyDictionary<NavNodeKind, ChunkKind> ChunkKinds { get; } = new Dictionary<NavNodeKind, ChunkKind> { [NavNodeKind.Hero] = TestGame.RecordKind };
+        public IReadOnlyDictionary<NavNodeKind, ChunkKind> ChunkKinds { get; } = new Dictionary<NavNodeKind, ChunkKind> { [NavNodeKind.Record] = TestGame.RecordKind };
 
         public string StructureKey(TestGame game) => this.Key;
 
@@ -29,7 +29,7 @@
             tree.SetOverview(overview);
             for (var i = 0; i < 2; i++)
             {
-                var node = new NavNodeViewModel($"Record {i}", string.Empty, "#000000", NavNodeKind.Hero, i, onSelected: tree.OnSelected);
+                var node = new NavNodeViewModel($"Record {i}", string.Empty, "#000000", NavNodeKind.Record, i, onSelected: tree.OnSelected);
                 overview.Children.Add(node);
                 tree.Register(node);
             }
@@ -69,9 +69,9 @@
         /// <summary>Gives the page a node shows, when it is not the page of the same number (the Mines tab of a player, say).</summary>
         public Func<NavNodeViewModel, string>? PageOf { get; set; }
 
-        public override AbstractFinderViewModel CreateArtifactCatalog() => throw new NotSupportedException();
+        public override string NavigationSearchPlaceholder => "Search records...";
 
-        public override AbstractFinderViewModel CreateCreatureCatalog() => throw new NotSupportedException();
+        public override string NavigationSearchHint => "Type part of the name of a record";
 
         protected override object? OverviewPage => this.Overview;
 
@@ -88,7 +88,7 @@
         protected override void OpenGame(TestGame game, object? prepared) => this.Hooks.Add("open " + prepared);
 
         protected override NavNodeViewModel? NodeOf(object page) => page is string text && text.StartsWith("record ", StringComparison.Ordinal)
-            ? this.Navigation.HeroNode(int.Parse(text[7..]))
+            ? this.Navigation.Node(NavNodeKind.Record, int.Parse(text[7..]))
             : this.Navigation.Overview;
 
         protected override void OnNodeSelected(NavNodeViewModel node)

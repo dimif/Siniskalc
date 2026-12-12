@@ -14,14 +14,9 @@
     public sealed class NavigationTree
     {
         private readonly IReadOnlyDictionary<NavNodeKind, ChunkKind> chunkKinds;
-        private readonly Dictionary<int, NavNodeViewModel> heroNodes = [];
-        private readonly Dictionary<int, NavNodeViewModel> playerNodes = [];
-        private readonly Dictionary<(int Player, int Tab), NavNodeViewModel> playerTabNodes = [];
-        private readonly Dictionary<int, NavNodeViewModel> castleNodes = [];
-        private readonly Dictionary<(int Owner, int Tab), NavNodeViewModel> neutralTabNodes = [];
-        private readonly Dictionary<int, NavNodeViewModel> neutralNodes = [];
-        private readonly Dictionary<int, NavNodeViewModel> mineNodes = [];
-        private readonly Dictionary<int, NavNodeViewModel> dwellingNodes = [];
+        private readonly Dictionary<NavNodeKind, NavNodeViewModel> byKind = [];
+        private readonly Dictionary<(NavNodeKind Kind, int Index), NavNodeViewModel> byIndex = [];
+        private readonly Dictionary<(NavNodeKind Kind, int Index, int Tab), NavNodeViewModel> byTab = [];
         private string filter = string.Empty;
 
         /// <summary>
@@ -51,76 +46,37 @@
         public NavNodeViewModel? Overview { get; private set; }
 
         /// <summary>
-        /// Gets the node of the page of the map's objects, or <c>null</c> when the game has none.
+        /// Returns the node of a kind, for a kind the tree has one node of (the last one registered, when it has several).
         /// </summary>
-        public NavNodeViewModel? MapNode { get; private set; }
+        /// <param name="kind">The kind of node.</param>
+        /// <returns>The node, or <see langword="null"/> if the tree has none of that kind.</returns>
+        public NavNodeViewModel? Node(NavNodeKind kind) => this.byKind.GetValueOrDefault(kind);
 
         /// <summary>
-        /// Gets the nodes of the players, by the player's number.
+        /// Returns the node of a kind with a number: the node of a record, whatever its tab (the last one registered, when several
+        /// nodes of the kind have the number).
         /// </summary>
-        public IEnumerable<KeyValuePair<int, NavNodeViewModel>> PlayerNodes => this.playerNodes;
-
-        /// <summary>
-        /// Gets the nodes of the castles, by the castle's number.
-        /// </summary>
-        public IEnumerable<KeyValuePair<int, NavNodeViewModel>> CastleNodes => this.castleNodes;
-
-        /// <summary>
-        /// Gets the node of what nobody owns, or <c>null</c> when the game has none.
-        /// </summary>
-        public NavNodeViewModel? NeutralNode => this.neutralNodes.GetValueOrDefault(-1);
-
-        /// <summary>
-        /// Returns the node of a hero.
-        /// </summary>
-        /// <param name="heroIndex">The number of the hero.</param>
+        /// <param name="kind">The kind of node.</param>
+        /// <param name="index">The number of the node (<see cref="NavNodeViewModel.Index"/>).</param>
         /// <returns>The node, or <see langword="null"/> if there is none.</returns>
-        public NavNodeViewModel? HeroNode(int heroIndex) => this.heroNodes.GetValueOrDefault(heroIndex);
+        public NavNodeViewModel? Node(NavNodeKind kind, int index) => this.byIndex.GetValueOrDefault((kind, index));
 
         /// <summary>
-        /// Returns the node of a player.
+        /// Returns the node of a kind with a number and a tab.
         /// </summary>
-        /// <param name="playerIndex">The number of the player.</param>
+        /// <param name="kind">The kind of node.</param>
+        /// <param name="index">The number of the node (<see cref="NavNodeViewModel.Index"/>).</param>
+        /// <param name="tab">The tab of the page the node opens (<see cref="NavNodeViewModel.Tab"/>).</param>
         /// <returns>The node, or <see langword="null"/> if there is none.</returns>
-        public NavNodeViewModel? PlayerNode(int playerIndex) => this.playerNodes.GetValueOrDefault(playerIndex);
+        public NavNodeViewModel? Node(NavNodeKind kind, int index, int tab) => this.byTab.GetValueOrDefault((kind, index, tab));
 
         /// <summary>
-        /// Gets the node of the player's resources (tab 0), heroes (1) or towns (2), or the player's node when it has no such group.
+        /// Returns the nodes of a kind, each with its number.
         /// </summary>
-        /// <param name="playerIndex">The number of the player.</param>
-        /// <param name="tab">The tab of the player's page.</param>
-        /// <returns>The node, or <see langword="null"/> if the player has none.</returns>
-        public NavNodeViewModel? PlayerTabNode(int playerIndex, int tab) => this.playerTabNodes.GetValueOrDefault((playerIndex, tab)) ?? this.PlayerNode(playerIndex);
-
-        /// <summary>
-        /// Returns the node of a castle.
-        /// </summary>
-        /// <param name="castleIndex">The number of the castle.</param>
-        /// <returns>The node, or <see langword="null"/> if there is none.</returns>
-        public NavNodeViewModel? CastleNode(int castleIndex) => this.castleNodes.GetValueOrDefault(castleIndex);
-
-        /// <summary>
-        /// Gets the node of the tab <paramref name="tab"/> of the neutral page, or the neutral node when it has no such group. A colour
-        /// that has no page of its own has a neutral-style page too, told apart by <paramref name="owner"/> (-1 for what nobody owns).
-        /// </summary>
-        /// <param name="tab">The tab of the neutral page (see <c>NeutralTabs</c>).</param>
-        /// <param name="owner">The number of the colour with a neutral-style page; -1 for what nobody owns.</param>
-        /// <returns>The node, or <see langword="null"/> if there is none.</returns>
-        public NavNodeViewModel? NeutralTabNode(int tab, int owner = -1) => this.neutralTabNodes.GetValueOrDefault((owner, tab)) ?? this.neutralNodes.GetValueOrDefault(owner);
-
-        /// <summary>
-        /// Returns the node of a mine.
-        /// </summary>
-        /// <param name="mineIndex">The number of the mine.</param>
-        /// <returns>The node, or <see langword="null"/> if there is none.</returns>
-        public NavNodeViewModel? MineNode(int mineIndex) => this.mineNodes.GetValueOrDefault(mineIndex);
-
-        /// <summary>
-        /// Returns the node of a dwelling.
-        /// </summary>
-        /// <param name="dwellingIndex">The number of the dwelling.</param>
-        /// <returns>The node, or <see langword="null"/> if there is none.</returns>
-        public NavNodeViewModel? DwellingNode(int dwellingIndex) => this.dwellingNodes.GetValueOrDefault(dwellingIndex);
+        /// <param name="kind">The kind of node.</param>
+        /// <returns>The nodes by their number.</returns>
+        public IEnumerable<KeyValuePair<int, NavNodeViewModel>> NodesOf(NavNodeKind kind) =>
+            this.byIndex.Where(pair => pair.Key.Kind == kind).Select(pair => KeyValuePair.Create(pair.Key.Index, pair.Value));
 
         /// <summary>
         /// Empties the tree, for the builder to fill it again.
@@ -129,15 +85,9 @@
         {
             this.Nodes.Clear();
             this.Overview = null;
-            this.MapNode = null;
-            this.heroNodes.Clear();
-            this.playerNodes.Clear();
-            this.playerTabNodes.Clear();
-            this.castleNodes.Clear();
-            this.mineNodes.Clear();
-            this.dwellingNodes.Clear();
-            this.neutralTabNodes.Clear();
-            this.neutralNodes.Clear();
+            this.byKind.Clear();
+            this.byIndex.Clear();
+            this.byTab.Clear();
         }
 
         /// <summary>
@@ -157,37 +107,9 @@
         /// <param name="node">The node to remember.</param>
         public void Register(NavNodeViewModel node)
         {
-            switch (node.Kind)
-            {
-                case NavNodeKind.Map:
-                    this.MapNode = node;
-                    break;
-                case NavNodeKind.Hero:
-                    this.heroNodes[node.Index] = node;
-                    break;
-                case NavNodeKind.Castle:
-                    this.castleNodes[node.Index] = node;
-                    break;
-                case NavNodeKind.Neutral:
-                    this.neutralNodes[node.Index] = node;
-                    break;
-                case NavNodeKind.NeutralTab:
-                    this.neutralTabNodes[(node.Index, node.Tab)] = node;
-                    break;
-                case NavNodeKind.Mine:
-                    this.mineNodes[node.Index] = node;
-                    break;
-                case NavNodeKind.Dwelling:
-                    this.dwellingNodes[node.Index] = node;
-                    break;
-                case NavNodeKind.Player:
-                    this.playerNodes[node.Index] = node;
-                    this.playerTabNodes[(node.Index, 0)] = node;
-                    break;
-                case NavNodeKind.PlayerTab:
-                    this.playerTabNodes[(node.Index, node.Tab)] = node;
-                    break;
-            }
+            this.byKind[node.Kind] = node;
+            this.byIndex[(node.Kind, node.Index)] = node;
+            this.byTab[(node.Kind, node.Index, node.Tab)] = node;
         }
 
         /// <summary>

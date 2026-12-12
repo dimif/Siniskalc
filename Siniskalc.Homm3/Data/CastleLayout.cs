@@ -16,7 +16,7 @@
     /// a garrison was set and a castle changed owner. The layout was then checked against Shadow of Death savefiles
     /// (<c>TestData/Roe</c>, 51 saves of eight factions built up step by step): every field here, including the three
     /// building masks, is at the same offset in both versions. Restoration of Erathia, Armageddon's Blade and Chronicles
-    /// savefiles have not been seen. See the "Castles" section of docs/KNOWLEDGE_BASE.md for what differs between factions.
+    /// savefiles have not been seen. See the "Castles" section of docs/homm2_3/KNOWLEDGE_BASE.md for what differs between factions.
     /// </remarks>
     public static class CastleLayout
     {
@@ -190,7 +190,7 @@
         /// that comes and goes with their fourth dwelling; what it is for is not known, so it is left as it is.
         /// Conflux (Shadow of Death; Horn of the Abyss agrees) sets 22 with the fort and 27, 28 and 29 with the town hall, the city hall and the capitol.
         /// Not listed: bit 23, which Castle gets with the shipyard and Fortress with the fort (and Rampart, Necropolis and Conflux have from the start).
-        /// Building those in the editor leaves the bit out; whether the game minds is untested (see docs/KNOWLEDGE_BASE.md).
+        /// Building those in the editor leaves the bit out; whether the game minds is untested (see docs/homm2_3/KNOWLEDGE_BASE.md).
         /// </summary>
         public static IEnumerable<(Building Trigger, int Bit)> CompanionBits(Entities.Faction faction)
         {

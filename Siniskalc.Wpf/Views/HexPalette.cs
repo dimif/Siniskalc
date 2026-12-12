@@ -44,27 +44,31 @@
         /// </summary>
         public static readonly Brush SelectedForeground = Freeze(Color.FromRgb(0xFF, 0xFF, 0xFF));
 
-        private static readonly Dictionary<ByteRegionKind, (string Label, Color Light, Color Dark)> Kinds = new()
-        {
-            [ByteRegionKind.Identity] = Kind("Identity", 210, 0.75),
-            [ByteRegionKind.Position] = Kind("Position", 125, 0.65),
-            [ByteRegionKind.Movement] = Kind("Movement", 175, 0.70),
-            [ByteRegionKind.Stats] = Kind("Stats", 28, 0.90),
-            [ByteRegionKind.Creatures] = Kind("Creatures", 0, 0.85),
-            [ByteRegionKind.Skills] = Kind("Skills", 275, 0.70),
-            [ByteRegionKind.Spells] = Kind("Spells", 240, 0.70),
-            [ByteRegionKind.Artifacts] = Kind("Artifacts", 50, 0.90),
-            [ByteRegionKind.WarMachines] = Kind("War machines", 25, 0.35),
-            [ByteRegionKind.Resources] = Kind("Resources", 80, 0.75),
-            [ByteRegionKind.Header] = Kind("Header", 330, 0.55),
-            [ByteRegionKind.Game] = Kind("Game", 150, 0.65),
-            [ByteRegionKind.Other] = Kind("Other", 215, 0.12),
-            [ByteRegionKind.Custom] = Kind("Custom", 295, 0.55),
-        };
+        // The brushes of the kinds met so far, by the key the hex table holds for a byte (see GetKey).
+        private static readonly Dictionary<string, Brush> BrushesByKey = [];
 
-        private static readonly Dictionary<string, Brush> BrushesByKey = Kinds
-            .SelectMany(k => new[] { (Key: $"{k.Key}0", Color: k.Value.Light), (Key: $"{k.Key}1", Color: k.Value.Dark) })
-            .ToDictionary(k => k.Key, k => Freeze(k.Color));
+        /// <summary>
+        /// Returns the text that stands for a kind and a shade in the table of the hex view, which <see cref="KindToBrush"/> turns into
+        /// the brush.
+        /// </summary>
+        /// <param name="kind">The kind of region.</param>
+        /// <param name="shade">0 or 1; neighbouring regions alternate.</param>
+        /// <returns>The key.</returns>
+        public static string GetKey(ByteRegionKind kind, int shade)
+        {
+            var key = FormattableString.Invariant($"{kind.Label}|{kind.Hue}|{kind.Saturation}|{shade}");
+            lock (BrushesByKey)
+            {
+                if (!BrushesByKey.ContainsKey(key))
+                {
+                    BrushesByKey[key] = Freeze(shade == 0
+                        ? WithLuminance(kind.Hue, kind.Saturation, 0.55)
+                        : WithLuminance(kind.Hue, Math.Min(1, kind.Saturation + 0.1), 0.30));
+                }
+            }
+
+            return key;
+        }
 
         /// <summary>
         /// Gets the brush for a region kind. <paramref name="shade"/> is 0 or 1; neighbouring regions alternate.
@@ -72,20 +76,24 @@
         /// <param name="kind">The kind of region.</param>
         /// <returns>The brush.</returns>
         /// <param name="shade">0 or 1; neighbouring regions alternate.</param>
-        public static Brush GetBrush(ByteRegionKind kind, int shade) => BrushesByKey[$"{kind}{shade}"];
+        public static Brush GetBrush(ByteRegionKind kind, int shade)
+        {
+            var key = GetKey(kind, shade);
+            lock (BrushesByKey)
+            {
+                return BrushesByKey[key];
+            }
+        }
 
         /// <summary>
         /// Returns the label the legend shows for a kind of region.
         /// </summary>
         /// <param name="kind">The kind of region.</param>
         /// <returns>The label.</returns>
-        public static string GetLabel(ByteRegionKind kind) => Kinds[kind].Label;
+        public static string GetLabel(ByteRegionKind kind) => kind.Label;
 
         // The two shades of a hue are chosen by how bright they look, not by their lightness: a blue of the same lightness as a yellow is much
         // darker. The light shade has a luminance of 0.55 and the deeper one 0.30, which keeps black text above a contrast of 7 on both.
-        private static (string Label, Color Light, Color Dark) Kind(string label, double hue, double saturation) =>
-            (label, WithLuminance(hue, saturation, 0.55), WithLuminance(hue, Math.Min(1, saturation + 0.1), 0.30));
-
         private static Color WithLuminance(double hue, double saturation, double luminance)
         {
             double low = 0, high = 1;
@@ -145,7 +153,15 @@
             /// <inheritdoc/>
             public object? Convert(object value, Type targetType, object parameter, CultureInfo culture)
             {
-                return value is string key && BrushesByKey.TryGetValue(key, out var brush) ? brush : null;
+                if (value is not string key)
+                {
+                    return null;
+                }
+
+                lock (BrushesByKey)
+                {
+                    return BrushesByKey.GetValueOrDefault(key);
+                }
             }
 
             /// <inheritdoc/>

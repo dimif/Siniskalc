@@ -44,7 +44,7 @@
             shell.LoadGame(Saves.BrokenAllianceSave(24));
             var editor = (Homm2EditorViewModel)shell.Editor;
             var window = new ShellWindow(
-                new RecentFilesMenuViewModel(services.RecentFiles),
+                new RecentFilesMenuViewModel(services.RecentFiles, shell.Modules),
                 new ShellUrlLauncher(_ => { }),
                 services.About,
                 services.Help,
@@ -54,7 +54,7 @@
 
             try
             {
-                Show(window);
+                VisualTree.Settle(window);
                 var hero = editor.CurrentGame!.History.Current.Heroes().GetModels().First(h => h.Owner == PlayerColor.Blue);
                 var castle = editor.CurrentGame.History.Current.Castles().GetModels().First(c => c.IsUsed && c.Owner == PlayerColor.Blue);
 
@@ -62,34 +62,34 @@
                 foreach (var tab in Enumerable.Range(0, 3))
                 {
                     ((PlayerViewModel)editor.CurrentPage!).SelectedTab = tab;
-                    Show(window);
-                    AssertRendered(Find<Page>(window)!, "Blue");
+                    VisualTree.Settle(window);
+                    AssertRendered(VisualTree.Find<Page>(window)!, "Blue");
                 }
 
                 ((PlayerViewModel)editor.CurrentPage!).SelectedTab = OwnerTabs.Mines;
-                Show(window);
-                var mineTexts = Descendants<TextBlock>(Find<Page>(window)!).Where(t => t.IsVisible).Select(t => t.Text).ToList();
+                VisualTree.Settle(window);
+                var mineTexts = VisualTree.Descendants<TextBlock>(VisualTree.Find<Page>(window)!).Where(t => t.IsVisible).Select(t => t.Text).ToList();
                 Assert.That(mineTexts, Is.SupersetOf(new[] { "Mines", "Who owns each mine this player owns.", "Guard (read-only)" }), "the owned-mines card did not render");
 
                 ((PlayerViewModel)editor.CurrentPage!).SelectedTab = 0;
-                Show(window);
-                var texts = Descendants<TextBlock>(Find<Page>(window)!).Where(t => t.IsVisible).Select(t => t.Text).ToList();
+                VisualTree.Settle(window);
+                var texts = VisualTree.Descendants<TextBlock>(VisualTree.Find<Page>(window)!).Where(t => t.IsVisible).Select(t => t.Text).ToList();
                 Assert.That(texts, Is.SupersetOf(new[] { "Wood", "Mercury", "Ore", "Sulfur", "Crystal", "Gems", "Gold", "Quick" }));
 
                 editor.ShowHero(hero.PortraitId);
                 foreach (var tab in Enumerable.Range(0, 5))
                 {
                     ((HeroViewModel)editor.CurrentPage!).SelectedTab = tab;
-                    Show(window);
-                    AssertRendered(Find<Page>(window)!, hero.Name);
+                    VisualTree.Settle(window);
+                    AssertRendered(VisualTree.Find<Page>(window)!, hero.Name);
                 }
 
                 editor.ShowCastle(castle.Index);
                 foreach (var tab in Enumerable.Range(0, 5))
                 {
                     ((CastleViewModel)editor.CurrentPage!).SelectedTab = tab;
-                    Show(window);
-                    AssertRendered(Find<Page>(window)!, castle.Name);
+                    VisualTree.Settle(window);
+                    AssertRendered(VisualTree.Find<Page>(window)!, castle.Name);
                 }
             }
             finally
@@ -100,40 +100,13 @@
 
         private static void AssertRendered(Page page, string title)
         {
-            var header = Descendants<PageHeader>(page).Single();
+            var header = VisualTree.Descendants<PageHeader>(page).Single();
             Assert.That(VisualTreeHelper.GetChildrenCount(header), Is.GreaterThan(0), "the header has no template");
-            Assert.That(Descendants<TextBlock>(header).Select(t => t.Text), Does.Contain(title), "the header does not show the name");
+            Assert.That(VisualTree.Descendants<TextBlock>(header).Select(t => t.Text), Does.Contain(title), "the header does not show the name");
 
-            foreach (var block in Descendants<Control>(page).Where(c => c is ResourcesPanel or ItemsCard && c.IsVisible))
+            foreach (var block in VisualTree.Descendants<Control>(page).Where(c => c is ResourcesPanel or ItemsCard && c.IsVisible))
             {
                 Assert.That(VisualTreeHelper.GetChildrenCount(block), Is.GreaterThan(0), $"the {block.GetType().Name} has no template");
-            }
-        }
-
-        private static void Show(Window window)
-        {
-            Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
-            window.UpdateLayout();
-        }
-
-        private static T? Find<T>(DependencyObject root)
-            where T : DependencyObject => Descendants<T>(root).FirstOrDefault();
-
-        private static IEnumerable<T> Descendants<T>(DependencyObject root)
-            where T : DependencyObject
-        {
-            for (var i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
-            {
-                var child = VisualTreeHelper.GetChild(root, i);
-                if (child is T match)
-                {
-                    yield return match;
-                }
-
-                foreach (var nested in Descendants<T>(child))
-                {
-                    yield return nested;
-                }
             }
         }
     }

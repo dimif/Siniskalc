@@ -1,4 +1,5 @@
 ﻿using Siniskalc.Core.Data;
+using Siniskalc.Heroes.Data;
 using Siniskalc.Heroes.Models;
 using Siniskalc.Homm3.Data;
 using Siniskalc.Homm3.Entities;
@@ -133,7 +134,7 @@ namespace Siniskalc.Homm3.Tests.Integration.Data
             Assert.That(map.FindLeaf(start + 4)?.FullName, Is.EqualTo("Creature types: Slot 2"));
             Assert.That(map.GetShade(start), Is.Not.EqualTo(map.GetShade(start + 4)));
             Assert.That(map.GetShade(start), Is.EqualTo(map.GetShade(start + 3)));
-            Assert.That(map.FindLeaf(HotaOffsets[HeroOffsetName.Ballista] + 1)?.Kind, Is.EqualTo(ByteRegionKind.WarMachines));
+            Assert.That(map.FindLeaf(HotaOffsets[HeroOffsetName.Ballista] + 1)?.Kind, Is.EqualTo(HeroesByteRegionKinds.WarMachines));
             Assert.That(map.FindAll(HotaOffsets[HeroOffsetName.Ballista]), Has.Count.EqualTo(2));
             Assert.That(map.FindLeaf(HotaOffsets[HeroOffsetName.PositionX] + 2)?.Name, Is.EqualTo("Map Y"));
             Assert.That(map.FindLeaf(-1), Is.Null);

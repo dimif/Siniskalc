@@ -9,6 +9,8 @@
     using Siniskalc.Heroes.Models;
     using Siniskalc.Heroes.Wpf.ViewModels;
     using Siniskalc.Heroes.Wpf.Views;
+    using Siniskalc.Tests.Common;
+    using Siniskalc.Wpf.Views;
 
     /// <summary>
     /// The blocks of the pages bind to what <see cref="IPlayerPage"/> and <see cref="ICastlePage"/> say a page has: a game whose page
@@ -38,11 +40,11 @@
                 },
             });
 
-            using var hosted = WpfTestApplication.Show(grid);
+            using var hosted = VisualTree.Show(grid);
 
-            var texts = WpfTestApplication.Descendants<TextBlock>(grid).Select(t => t.Text).ToList();
+            var texts = VisualTree.Descendants<TextBlock>(grid).Select(t => t.Text).ToList();
             Assert.That(texts, Is.SupersetOf(new[] { "Blue", "Gold", "Resources", "Quick", "Ariel", "Knight, level 3", "Limits.", "No towns" }));
-            Assert.That(WpfTestApplication.Descendants<Button>(grid).Select(b => b.Content), Is.SupersetOf(new object[] { "Res +100", "Gold +100k", "+10k", "Reset", "Ariel" }));
+            Assert.That(VisualTree.Descendants<Button>(grid).Select(b => b.Content), Is.SupersetOf(new object[] { "Res +100", "Gold +100k", "+10k", "Reset", "Ariel" }));
         }
 
         [Test]
@@ -59,10 +61,10 @@
                 },
             });
 
-            using var hosted = WpfTestApplication.Show(grid);
+            using var hosted = VisualTree.Show(grid);
 
-            Assert.That(WpfTestApplication.Descendants<ComboBox>(grid).Single().SelectedItem, Is.EqualTo("Red"));
-            Assert.That(WpfTestApplication.Descendants<TextBlock>(grid).Select(t => t.Text), Does.Contain("Castle Haret"));
+            Assert.That(VisualTree.Descendants<ComboBox>(grid).Single().SelectedItem, Is.EqualTo("Red"));
+            Assert.That(VisualTree.Descendants<TextBlock>(grid).Select(t => t.Text), Does.Contain("Castle Haret"));
         }
 
         [Test]
@@ -85,10 +87,10 @@
                 },
             });
 
-            using var hosted = WpfTestApplication.Show(grid);
+            using var hosted = VisualTree.Show(grid);
 
-            Assert.That(WpfTestApplication.Descendants<ComboBox>(grid).Single().SelectedItem, Is.EqualTo("Red"));
-            Assert.That(WpfTestApplication.Descendants<TextBlock>(grid).Select(t => t.Text), Does.Contain("Ariel"));
+            Assert.That(VisualTree.Descendants<ComboBox>(grid).Single().SelectedItem, Is.EqualTo("Red"));
+            Assert.That(VisualTree.Descendants<TextBlock>(grid).Select(t => t.Text), Does.Contain("Ariel"));
         }
 
         private sealed class NoCommand : ICommand

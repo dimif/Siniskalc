@@ -134,11 +134,11 @@ namespace Siniskalc.Core.Tests.Integration.Runtime
             var recent = new RecentFilesStore(store);
 
             store.AdvancedMode = true;
-            recent.Add(@"C:\saves\a.GM1");
+            recent.Add("game", @"C:\saves\a.GM1");
 
             var again = new SettingsStore(path);
             Assert.That(again.AdvancedMode, Is.True);
-            Assert.That(new RecentFilesStore(again).Entries, Is.EqualTo(new[] { @"C:\saves\a.GM1" }));
+            Assert.That(new RecentFilesStore(again).GetEntries("game"), Is.EqualTo(new[] { @"C:\saves\a.GM1" }));
         }
     }
 }

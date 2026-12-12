@@ -21,7 +21,13 @@ namespace Siniskalc.Wpf.Tests.ViewModels
 
         public int Created { get; private set; }
 
+        public string Id => this.Name.ToLowerInvariant().Replace(' ', '-');
+
         public string Name { get; }
+
+        public string ShortName => this.Name;
+
+        public GameAbout About { get; init; } = new([]);
 
         public string OpenPattern { get; }
 

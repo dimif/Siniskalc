@@ -3,7 +3,7 @@
 Horn of the Abyss hotseat saves (`.GM2`) of the test map of `Mines` ("Island of HOTA tests 6p"), Red's Tazar and Blue's Orrin, after the mines were taken.
 Tazar visits one place a turn, a place of each kind twice (two copies of each on the map), and **Orrin follows a turn behind, visiting the same places**. Each save is the autosave at the start of a turn, so it shows Tazar's new visit and Orrin's visit of the place before. The game names them month, week and day (`137` is month 1, week 3, day 7); the second column gives that name.
 
-Result (`docs/KNOWLEDGE_BASE.md`, "Places a hero visited"): the hero's record keeps, for each kind of place, a 32 bit number with **a bit for each place of the kind, the bit being the number of the place among the places of its kind** (the byte at +16 of the hero holds that number while it stands on the place). The two heroes have their own bits: the places are remembered by hero, not by player.
+Result (`docs/homm2_3/KNOWLEDGE_BASE.md`, "Places a hero visited"): the hero's record keeps, for each kind of place, a 32 bit number with **a bit for each place of the kind, the bit being the number of the place among the places of its kind** (the byte at +16 of the hero holds that number while it stands on the place). The two heroes have their own bits: the places are remembered by hero, not by player.
 Used by `VisitedPlacesTests` (not written yet).
 
 | Save | The game's name | What it is |

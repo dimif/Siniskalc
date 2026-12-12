@@ -3,6 +3,7 @@
     using Microsoft.Extensions.Logging;
     using Siniskalc.Core.Data;
     using Siniskalc.Core.Runtime;
+    using Siniskalc.DeathRally.ViewModels;
     using Siniskalc.Heroes.Wpf.ViewModels;
     using Siniskalc.Homm2.ViewModels;
     using Siniskalc.Homm3.Data;
@@ -11,6 +12,7 @@
     using Siniskalc.Homm3.ViewModels;
     using Siniskalc.Wpf.ViewModels;
     using Siniskalc.Wpf.Views;
+    using DRRuntime = Siniskalc.DeathRally.Runtime;
     using H2Data = Siniskalc.Homm2.Data;
     using H2Runtime = Siniskalc.Homm2.Runtime;
 
@@ -22,6 +24,7 @@
     {
         private readonly Homm3ModuleFactory homm3;
         private readonly H2Runtime.Homm2ModuleFactory homm2;
+        private readonly DRRuntime.DeathRallyModuleFactory deathRally;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="AppServices"/> class.
@@ -41,6 +44,7 @@
         /// <param name="help">The links and folders of the Help menu.</param>
         /// <param name="homm3">The factory of the components of Heroes of Might and Magic III.</param>
         /// <param name="homm2">The factory of the components of Heroes of Might and Magic II.</param>
+        /// <param name="deathRally">The factory of the components of Death Rally.</param>
         public AppServices(
             ILoggerFactory loggerFactory,
             SettingsStore settings,
@@ -56,7 +60,8 @@
             AboutInfo about,
             HelpLinks help,
             Homm3ModuleFactory homm3,
-            H2Runtime.Homm2ModuleFactory homm2)
+            H2Runtime.Homm2ModuleFactory homm2,
+            DRRuntime.DeathRallyModuleFactory deathRally)
         {
             this.LoggerFactory = loggerFactory;
             this.Settings = settings;
@@ -73,6 +78,7 @@
             this.Help = help;
             this.homm3 = homm3;
             this.homm2 = homm2;
+            this.deathRally = deathRally;
         }
 
         /// <summary>
@@ -149,6 +155,11 @@
         /// Gets the game module of Heroes of Might and Magic II.
         /// </summary>
         public IGameModule<Homm2EditorViewModel> Homm2 => this.homm2.Module;
+
+        /// <summary>
+        /// Gets the game module of Death Rally.
+        /// </summary>
+        public IGameModule<DeathRallyEditorViewModel> DeathRally => this.deathRally.Module;
 
         /// <summary>
         /// Gets the service that loads, reloads and saves Heroes of Might and Magic III games.
@@ -241,6 +252,11 @@
         public H2Data.IByteEditTargetFactory Homm2ByteEditTargets => this.homm2.ByteEditTargets;
 
         /// <summary>
+        /// Gets the service that loads, reloads and saves Death Rally games.
+        /// </summary>
+        public ISavegameService<DRRuntime.Game> DeathRallyGameService => this.deathRally.GameService;
+
+        /// <summary>
         /// Makes the editor of Heroes of Might and Magic III, with nothing loaded.
         /// </summary>
         /// <returns>The editor.</returns>
@@ -253,6 +269,12 @@
         public Homm2EditorViewModel CreateHomm2Editor() => this.homm2.CreateEditor();
 
         /// <summary>
+        /// Makes the editor of Death Rally, with nothing loaded.
+        /// </summary>
+        /// <returns>The editor.</returns>
+        public DeathRallyEditorViewModel CreateDeathRallyEditor() => this.deathRally.CreateEditor();
+
+        /// <summary>
         /// Makes the page of the settings where the user chooses the log level and the folder of the logs.
         /// </summary>
         /// <returns>The page.</returns>
@@ -262,6 +284,6 @@
         /// Makes the shell of the application, with every game it can edit.
         /// </summary>
         /// <returns>The shell.</returns>
-        public ShellViewModel CreateShellViewModel() => new([this.Homm3, this.Homm2], this.Settings, AppInfo.Name);
+        public ShellViewModel CreateShellViewModel() => new([this.Homm3, this.Homm2, this.DeathRally], this.Settings, AppInfo.Name);
     }
 }

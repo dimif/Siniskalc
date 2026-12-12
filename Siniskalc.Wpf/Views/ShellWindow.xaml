@@ -59,12 +59,6 @@
         <CommandBinding Command="{x:Static cmd:EditorCommands.ViewSaveHex}"
                 Executed="ViewSaveHexCmdExecuted"
                 CanExecute="GameLoadedCanExecute"/>
-        <CommandBinding Command="{x:Static cmd:EditorCommands.ViewArtifacts}"
-                Executed="ViewArtifactsCmdExecuted"
-                CanExecute="GameLoadedCanExecute"/>
-        <CommandBinding Command="{x:Static cmd:EditorCommands.ViewCreatures}"
-                Executed="ViewCreaturesCmdExecuted"
-                CanExecute="GameLoadedCanExecute"/>
         <CommandBinding Command="{x:Static ApplicationCommands.Help}"
                 Executed="HelpCmdExecuted"
                 CanExecute="AlwaysCanExecute"/>
@@ -125,6 +119,9 @@
                             <Setter Property="Command" Value="{Binding Command}"/>
                             <Setter Property="IsEnabled" Value="{Binding IsEnabled}"/>
                             <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsHeader}" Value="True">
+                                    <Setter Property="FontWeight" Value="Bold"/>
+                                </DataTrigger>
                                 <DataTrigger Binding="{Binding IsSeparator}" Value="True">
                                     <Setter Property="Template">
                                         <Setter.Value>
@@ -159,10 +156,9 @@
                 <Separator />
                 <MenuItem Header="Re_vert all changes" Command="{Binding RevertAllCommand}"/>
             </MenuItem>
-            <MenuItem Header="_View">
+            <!-- After the fixed entries come the catalogs of the game that is shown, added when the menu opens. -->
+            <MenuItem x:Name="viewMenu" Header="_View" SubmenuOpened="ViewMenuOpened">
                 <MenuItem Header="_Pending changes" IsCheckable="True" IsChecked="{Binding IsPendingChangesOpen, Mode=TwoWay}" IsEnabled="{Binding IsGameLoaded}"/>
-                <MenuItem Command="{x:Static cmd:EditorCommands.ViewArtifacts}"/>
-                <MenuItem Command="{x:Static cmd:EditorCommands.ViewCreatures}"/>
             </MenuItem>
             <MenuItem Header="_Settings..." Command="{x:Static cmd:EditorCommands.EditSettings}"
                       ToolTip="Saving, the advanced tools and the logging"/>

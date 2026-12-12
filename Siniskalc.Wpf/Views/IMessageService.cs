@@ -43,5 +43,13 @@ namespace Siniskalc.Wpf.Views
         /// <param name="message">The question.</param>
         /// <returns>The button the user pressed; closing the dialog without choosing counts as <see cref="MessageAnswer.Cancel"/>.</returns>
         MessageAnswer AskYesNoCancel(string title, string message);
+
+        /// <summary>
+        /// Asks whether to go on with something the user was warned about, with a Yes and a No answer.
+        /// </summary>
+        /// <param name="title">The title of the dialog.</param>
+        /// <param name="message">The warning and the question.</param>
+        /// <returns>Whether the user answered Yes; closing the dialog without choosing counts as No.</returns>
+        bool Confirm(string title, string message);
     }
 }

@@ -31,11 +31,11 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <heroes:PageHeader Grid.Row="0" Margin="16,14,16,4" ColorHex="#9AA3AE" Title="Map"
+        <wpf:PageHeader Grid.Row="0" Margin="16,14,16,4" ColorHex="#9AA3AE" Title="Map"
                            EditedToolTip="The map records have changes that are not saved yet"
                            ResetToolTip="Undo unsaved changes to Black Markets and creature banks">
             <TextBlock Margin="12,0,0,3" Foreground="{StaticResource MutedBrush}" FontSize="14" Text="{Binding MapSummary}"/>
-        </heroes:PageHeader>
+        </wpf:PageHeader>
 
         <ListBox Grid.Row="1" Style="{StaticResource TabStripStyle}" SelectedIndex="{Binding SelectedTab, Mode=TwoWay}">
             <wpf:NavButton Text="Merchants" Visibility="{Binding HasMerchants, Converter={StaticResource BoolToVisibilityMap}}"/>

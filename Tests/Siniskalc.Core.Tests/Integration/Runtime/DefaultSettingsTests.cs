@@ -14,6 +14,7 @@ namespace Siniskalc.Core.Tests.Integration.Runtime
             var defaults = new UserSettings();
 
             Assert.That(shipped.RecentFiles, Is.Empty);
+            Assert.That(shipped.RecentFilesByGame, Is.Empty);
             Assert.That(shipped.BackupOnSave, Is.EqualTo(defaults.BackupOnSave));
             Assert.That(shipped.AdvancedMode, Is.EqualTo(defaults.AdvancedMode));
             Assert.That(shipped.LogFolder, Is.EqualTo(defaults.LogFolder));

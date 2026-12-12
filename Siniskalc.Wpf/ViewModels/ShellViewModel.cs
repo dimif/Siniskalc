@@ -19,6 +19,7 @@
     public sealed class ShellViewModel : AbstractViewModelBase
     {
         private const string NoGameSubtitle = "Save game editor";
+        private const string AllFilesFilter = "All files |*.*";
 
         // What the shell mirrors from the editor it shows, so its bindings read the same names.
         private static readonly string[] Mirrored =
@@ -189,11 +190,18 @@
         public bool HasPendingChanges => this.editor.HasPendingChanges;
 
         /// <summary>
-        /// Gets the file dialog filter for opening a savegame: with several games, every game's types together and then each game's alone; with one, just its types.
+        /// Gets the catalogs of the game that is shown, for the View menu; none when the game has nothing to list.
         /// </summary>
-        public string OpenFilter => this.modules.Count == 1
+        public IReadOnlyList<EditorCatalog> Catalogs => this.editor.Catalogs;
+
+        /// <summary>
+        /// Gets the file dialog filter for opening a savegame: with several games, every game's types together and then each game's alone; with one, just its types.
+        /// "All files" comes last, for a savegame whose name does not follow the game's pattern: the game is found from the bytes of the file, not from its name.
+        /// </summary>
+        public string OpenFilter => (this.modules.Count == 1
             ? $"{this.modules[0].Name} savegames |{this.modules[0].OpenPattern}"
-            : "Savegames |" + string.Join(";", this.modules.Select(m => m.OpenPattern)) + "|" + string.Join("|", this.modules.Select(m => $"{m.Name} savegames |{m.OpenPattern}"));
+            : "Savegames |" + string.Join(";", this.modules.Select(m => m.OpenPattern)) + "|" + string.Join("|", this.modules.Select(m => $"{m.Name} savegames |{m.OpenPattern}")))
+            + "|" + AllFilesFilter;
 
         /// <summary>
         /// Gets the file filter of the Save As dialog for the game being edited.
@@ -214,19 +222,7 @@
         /// <returns>The module of the game, or <see langword="null"/>.</returns>
         public IGameModule<IObservableGameEditor>? Recognize(string filePath)
         {
-            try
-            {
-                var head = new byte[this.modules.Max(m => m.HeadLength)];
-                using var stream = System.IO.File.OpenRead(filePath);
-                var read = stream.Read(head, 0, head.Length);
-                return this.modules.FirstOrDefault(m => m.IsOwnSavefile(filePath, head.AsSpan(0, Math.Min(read, m.HeadLength))));
-            }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-            {
-                // The editor that is shown tells the user why the file cannot be opened.
-                Logger.LogDebug(ex, "Could not read {File} to find its game", System.IO.Path.GetFileName(filePath));
-                return null;
-            }
+            return this.modules.Recognize(filePath);
         }
 
         /// <summary>
@@ -276,18 +272,6 @@
         /// </summary>
         /// <returns>The dump of the savefile.</returns>
         public SaveHexDump CreateSaveHexDump() => this.editor.CreateSaveHexDump();
-
-        /// <summary>
-        /// Makes a read-only finder of the artifacts of the open game, with their byte codes.
-        /// </summary>
-        /// <returns>The finder.</returns>
-        public AbstractFinderViewModel CreateArtifactCatalog() => this.editor.CreateArtifactCatalog();
-
-        /// <summary>
-        /// Makes a read-only finder of the creatures of the open game, with their byte codes.
-        /// </summary>
-        /// <returns>The finder.</returns>
-        public AbstractFinderViewModel CreateCreatureCatalog() => this.editor.CreateCreatureCatalog();
 
         /// <summary>
         /// Goes back to the state before the last edit.

@@ -2,9 +2,10 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Threading;
+using Siniskalc.Heroes.Wpf.ViewModels;
 using Siniskalc.Homm3.Tests.ViewModels;
-using Siniskalc.Wpf.ViewModels;
 using Siniskalc.Homm3.ViewModels;
+using Siniskalc.Wpf.ViewModels;
 
 namespace Siniskalc.Homm3.Tests.Integration.Views
 {
@@ -34,36 +35,36 @@ namespace Siniskalc.Homm3.Tests.Integration.Views
             try
             {
                 shell.IsAdvancedMode = true;
-                var location = editor.NavigationNodes.Descendants().First(n => n.Kind == NavNodeKind.MapObject && n.Tab == section);
+                var location = editor.NavigationNodes.Descendants().First(n => n.Kind == HeroesNavNodeKinds.MapObject && n.Tab == section);
                 location.IsSelected = true;
                 editor.CurrentPageOf<MapViewModel>().SelectedTab = MapSections.Hex;
-                Pump();
+                VisualTree.Pump();
                 window.UpdateLayout();
                 var page = (Page)window.HeroFrame().Content;
-                var hex = Find<Siniskalc.Wpf.Views.HexEditor>(page).Single(h => h.Name == "recordHexEditor");
-                var grid = Find<DataGrid>(hex).Single();
+                var hex = VisualTree.Descendants<Siniskalc.Wpf.Views.HexEditor>(page).Single(h => h.Name == "recordHexEditor");
+                var grid = VisualTree.Descendants<DataGrid>(hex).Single();
                 Assert.That(hex.IsVisible, Is.True);
                 Assert.That(grid.Items.Count, Is.GreaterThan(0));
                 var rows = grid.ItemsSource;
                 var model = editor.CurrentPageOf<MapViewModel>();
                 model.SelectedBank!.SelectedStrength = 0;
-                Pump();
+                VisualTree.Pump();
                 Assert.That(grid.ItemsSource, Is.SameAs(rows), "an edit refreshes the same target rather than rebinding");
                 model.SelectedBank = model.VisibleBanks[1];
-                Pump();
+                VisualTree.Pump();
                 Assert.That(grid.ItemsSource, Is.Not.Null.And.Not.SameAs(rows));
                 shell.IsAdvancedMode = false;
-                Pump();
+                VisualTree.Pump();
                 Assert.That(grid.ItemsSource, Is.Null);
                 shell.IsAdvancedMode = true;
                 model.SelectedTab = MapSections.Hex;
-                Pump();
+                VisualTree.Pump();
                 Assert.That(grid.Items.Count, Is.GreaterThan(0));
                 model.SelectedBank = model.VisibleBanks[0];
-                Pump();
+                VisualTree.Pump();
                 Assert.That(grid.Items.Count, Is.GreaterThan(0));
                 model.ShowSection(MapSections.Merchants);
-                Pump();
+                VisualTree.Pump();
                 Assert.That(grid.ItemsSource, Is.Null);
             }
             finally
@@ -86,28 +87,28 @@ namespace Siniskalc.Homm3.Tests.Integration.Views
             try
             {
                 shell.IsAdvancedMode = true;
-                Pump();
+                VisualTree.Pump();
                 var frame = window.HeroFrame();
-                foreach (var kind in new[] { NavNodeKind.Mine, NavNodeKind.Dwelling })
+                foreach (var kind in new[] { HeroesNavNodeKinds.Mine, HeroesNavNodeKinds.Dwelling })
                 {
                     // The dwellings of Neutral are many, so the list of dwellings must scroll inside its card.
                     var node = editor.PlayerNodes().Single(p => p.Title == "Neutral").Descendants().First(n => n.Kind == kind);
                     node.IsSelected = true;
-                    Pump();
+                    VisualTree.Pump();
                     window.UpdateLayout();
-                    Pump();
-                    var grid = Find<DataGrid>((Page)frame.Content).First(g => g.IsVisible);
-                    var scroll = Find<ScrollViewer>(grid).First();
-                    var editorControl = Find<Siniskalc.Wpf.Views.HexEditor>((Page)frame.Content).First(h => h.IsVisible);
+                    VisualTree.Pump();
+                    var grid = VisualTree.Descendants<DataGrid>((Page)frame.Content).First(g => g.IsVisible);
+                    var scroll = VisualTree.Descendants<ScrollViewer>(grid).First();
+                    var editorControl = VisualTree.Descendants<Siniskalc.Wpf.Views.HexEditor>((Page)frame.Content).First(h => h.IsVisible);
                     // Windows keeps a window inside the screen, so on a small display (the 1024 pixels of a CI runner) the shell is narrower than its 1330 and the fields
                     // flow into fewer columns. The card is checked at the width it has in the default shell.
                     editorControl.Width = DefaultHexEditorWidth;
                     window.UpdateLayout();
-                    var fields = Find<ScrollViewer>(editorControl).First(v => v.Content is ItemsControl);
+                    var fields = VisualTree.Descendants<ScrollViewer>(editorControl).First(v => v.Content is ItemsControl);
                     Assert.That(fields.ViewportHeight, Is.GreaterThanOrEqualTo(fields.ExtentHeight), $"the known fields of the {kind} need scrolling");
-                    if (kind == NavNodeKind.Dwelling)
+                    if (kind == HeroesNavNodeKinds.Dwelling)
                     {
-                        var rows = Find<ListBox>((Page)frame.Content).First(l => l.Name == "PART_List" && l.IsVisible);
+                        var rows = VisualTree.Descendants<ListBox>((Page)frame.Content).First(l => l.Name == "PART_List" && l.IsVisible);
                         Assert.That(rows.Items.Count, Is.GreaterThan(10));
                         Assert.That(rows.ActualHeight, Is.LessThanOrEqualTo(340), "the list of dwellings must scroll inside its card, so the bytes below stay in reach");
                     }
@@ -116,10 +117,10 @@ namespace Siniskalc.Homm3.Tests.Integration.Views
                     Assert.That(scroll.ViewportHeight, Is.GreaterThanOrEqualTo(scroll.ExtentHeight), $"the grid of the {kind} cuts off rows");
 
                     shell.IsAdvancedMode = false;
-                    Pump();
+                    VisualTree.Pump();
                     Assert.That(grid.ItemsSource, Is.Null, $"the hidden {kind} releases its target");
                     shell.IsAdvancedMode = true;
-                    Pump();
+                    VisualTree.Pump();
                     Assert.That(grid.Items.Count, Is.GreaterThan(0), $"the {kind} rebinds when advanced mode returns");
                 }
             }
@@ -132,25 +133,5 @@ namespace Siniskalc.Homm3.Tests.Integration.Views
         // Mirrors the width the hex editor card gets in the default shell (ShellWindow.xaml, Width="1330"). If the shell's default width or layout changes, re-measure it
         // there: this test checks the card at this width, not at whatever the shell gives it.
         private const double DefaultHexEditorWidth = 900;
-
-        private static IEnumerable<T> Find<T>(DependencyObject root)
-            where T : DependencyObject
-        {
-            for (var i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
-            {
-                var child = VisualTreeHelper.GetChild(root, i);
-                if (child is T m)
-                {
-                    yield return m;
-                }
-
-                foreach (var n in Find<T>(child))
-                {
-                    yield return n;
-                }
-            }
-        }
-
-        private static void Pump() => Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
     }
 }

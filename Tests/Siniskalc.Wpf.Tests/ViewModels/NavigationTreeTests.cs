@@ -27,9 +27,10 @@
             this.selected.Clear();
             this.tree = new NavigationTree(this.selected.Add, new Dictionary<NavNodeKind, ChunkKind>
             {
-                [NavNodeKind.Hero] = HeroKind,
-                [NavNodeKind.Castle] = CastleKind,
-                [NavNodeKind.Player] = PlayerKind,
+                [TestNavNodeKinds.Hero] = HeroKind,
+                [NavNodeKind.Record] = HeroKind,
+                [TestNavNodeKinds.Castle] = CastleKind,
+                [TestNavNodeKinds.Player] = PlayerKind,
             });
         }
 
@@ -51,111 +52,82 @@
         }
 
         [Test]
-        public void HeroesAndCastlesAreFoundByTheIndexOfTheirRecord()
+        public void ANodeIsFoundByItsKindAndTheNumberOfItsRecord()
         {
-            var hero = this.Node("Orrin", NavNodeKind.Hero, 3);
-            var castle = this.Node("Haret", NavNodeKind.Castle, 5);
+            var hero = this.Node("Orrin", TestNavNodeKinds.Hero, 3);
+            var castle = this.Node("Haret", TestNavNodeKinds.Castle, 5);
             this.tree.Register(hero);
             this.tree.Register(castle);
 
-            Assert.That(this.tree.HeroNode(3), Is.SameAs(hero));
-            Assert.That(this.tree.CastleNode(5), Is.SameAs(castle));
-            Assert.That(this.tree.HeroNode(4), Is.Null);
-            Assert.That(this.tree.CastleNode(3), Is.Null);
-            Assert.That(this.tree.CastleNodes.Select(c => c.Key), Is.EqualTo(new[] { 5 }));
+            Assert.That(this.tree.Node(TestNavNodeKinds.Hero, 3), Is.SameAs(hero));
+            Assert.That(this.tree.Node(TestNavNodeKinds.Castle, 5), Is.SameAs(castle));
+            Assert.That(this.tree.Node(TestNavNodeKinds.Hero, 4), Is.Null);
+            Assert.That(this.tree.Node(TestNavNodeKinds.Castle, 3), Is.Null, "the number of a hero is no castle");
+            Assert.That(this.tree.NodesOf(TestNavNodeKinds.Castle).Select(c => (c.Key, c.Value)), Is.EqualTo(new[] { (5, castle) }));
         }
 
         [Test]
-        public void TheMapMinesAndDwellingsAreFoundToo()
+        public void ANodeThatIsTheOnlyOneOfItsKindIsFoundByTheKindAlone()
         {
-            var map = this.Node("Map", NavNodeKind.Map);
-            var mine = this.Node("Mine", NavNodeKind.Mine, 2);
-            var dwelling = this.Node("Dwelling", NavNodeKind.Dwelling, 7);
+            var map = this.Node("Map", TestNavNodeKinds.Map);
             this.tree.Register(map);
-            this.tree.Register(mine);
-            this.tree.Register(dwelling);
 
-            Assert.That((this.tree.MapNode, this.tree.MineNode(2), this.tree.DwellingNode(7)), Is.EqualTo((map, mine, dwelling)));
-            Assert.That((this.tree.MineNode(7), this.tree.DwellingNode(2)), Is.EqualTo(((NavNodeViewModel?)null, (NavNodeViewModel?)null)));
+            Assert.That(this.tree.Node(TestNavNodeKinds.Map), Is.SameAs(map));
+            Assert.That(this.tree.Node(TestNavNodeKinds.Hero), Is.Null);
         }
 
         [Test]
-        public void APlayerIsItsOwnFirstTabAndOtherTabsAreFoundByNumber()
+        public void NodesOfOneRecordAreToldApartByTheirTab()
         {
-            var player = this.Node("Red", NavNodeKind.Player, 1);
-            var heroes = this.Node("Heroes", NavNodeKind.PlayerTab, 1, 2);
-            this.tree.Register(player);
+            var heroes = this.Node("Heroes", TestNavNodeKinds.PlayerTab, 1, 1);
+            var towns = this.Node("Towns", TestNavNodeKinds.PlayerTab, 1, 2);
             this.tree.Register(heroes);
+            this.tree.Register(towns);
 
-            Assert.That(this.tree.PlayerNode(1), Is.SameAs(player));
-            Assert.That(this.tree.PlayerTabNode(1, 0), Is.SameAs(player));
-            Assert.That(this.tree.PlayerTabNode(1, 2), Is.SameAs(heroes));
-            Assert.That(this.tree.PlayerNodes.Select(p => p.Key), Is.EqualTo(new[] { 1 }));
+            Assert.That(this.tree.Node(TestNavNodeKinds.PlayerTab, 1, 1), Is.SameAs(heroes));
+            Assert.That(this.tree.Node(TestNavNodeKinds.PlayerTab, 1, 2), Is.SameAs(towns));
+            Assert.That(this.tree.Node(TestNavNodeKinds.PlayerTab, 1, 3), Is.Null);
+            Assert.That(this.tree.Node(TestNavNodeKinds.PlayerTab, 1), Is.SameAs(towns), "without a tab, the last one registered");
         }
 
         [Test]
-        public void ATabThatHasNoNodeFallsBackToThePlayerAndAPlayerNotInTheTreeHasNone()
-        {
-            var player = this.Node("Red", NavNodeKind.Player, 1);
-            this.tree.Register(player);
-
-            Assert.That(this.tree.PlayerTabNode(1, 9), Is.SameAs(player));
-            Assert.That(this.tree.PlayerTabNode(4, 0), Is.Null);
-            Assert.That(this.tree.PlayerNode(4), Is.Null);
-        }
-
-        [Test]
-        public void TheNeutralNodeIsTheOneWithIndexMinusOneAndItsTabsFallBackToIt()
-        {
-            var neutral = this.Node("Neutral", NavNodeKind.Neutral);
-            var mines = this.Node("Mines", NavNodeKind.NeutralTab, -1, 1);
-            var ownedMines = this.Node("Red mines", NavNodeKind.NeutralTab, 0, 1);
-            this.tree.Register(neutral);
-            this.tree.Register(mines);
-            this.tree.Register(ownedMines);
-
-            Assert.That(this.tree.NeutralNode, Is.SameAs(neutral));
-            Assert.That(this.tree.NeutralTabNode(1), Is.SameAs(mines));
-            Assert.That(this.tree.NeutralTabNode(1, 0), Is.SameAs(ownedMines));
-            Assert.That(this.tree.NeutralTabNode(5), Is.SameAs(neutral));
-        }
-
-        [Test]
-        public void ANodeOfAKindTheTreeDoesNotIndexIsNotRegistered()
+        public void RegisteringANodeDoesNotPutItInTheTree()
         {
             this.tree.Register(this.Node("Group", NavNodeKind.Group));
 
             Assert.That(this.tree.Nodes, Is.Empty);
-            Assert.That((this.tree.MapNode, this.tree.NeutralNode), Is.EqualTo(((NavNodeViewModel?)null, (NavNodeViewModel?)null)));
         }
 
         [Test]
         public void ClearingForgetsEveryNode()
         {
             this.tree.SetOverview(this.Node("Overview", NavNodeKind.Overview));
-            this.tree.Register(this.Node("Orrin", NavNodeKind.Hero, 3));
-            this.tree.Register(this.Node("Haret", NavNodeKind.Castle, 5));
-            this.tree.Register(this.Node("Red", NavNodeKind.Player, 1));
-            this.tree.Register(this.Node("Map", NavNodeKind.Map));
-            this.tree.Register(this.Node("Mine", NavNodeKind.Mine, 2));
-            this.tree.Register(this.Node("Dwelling", NavNodeKind.Dwelling, 7));
-            this.tree.Register(this.Node("Neutral", NavNodeKind.Neutral));
-            this.tree.Register(this.Node("Mines", NavNodeKind.NeutralTab, -1, 1));
+            this.tree.Register(this.Node("Jane", NavNodeKind.Record, 3));
+            this.tree.Register(this.Node("Orrin", TestNavNodeKinds.Hero, 3));
+            this.tree.Register(this.Node("Map", TestNavNodeKinds.Map));
+            this.tree.Register(this.Node("Heroes", TestNavNodeKinds.PlayerTab, 1, 2));
 
             this.tree.Clear();
 
             Assert.That(this.tree.Nodes, Is.Empty);
-            NavNodeViewModel?[] all = [this.tree.Overview, this.tree.MapNode, this.tree.HeroNode(3), this.tree.CastleNode(5), this.tree.PlayerNode(1), this.tree.MineNode(2), this.tree.DwellingNode(7), this.tree.NeutralNode];
+            NavNodeViewModel?[] all =
+            [
+                this.tree.Overview,
+                this.tree.Node(NavNodeKind.Record, 3),
+                this.tree.Node(TestNavNodeKinds.Hero, 3),
+                this.tree.Node(TestNavNodeKinds.Map),
+                this.tree.Node(TestNavNodeKinds.PlayerTab, 1, 2),
+            ];
             Assert.That(all, Is.All.Null);
-            Assert.That(this.tree.NeutralTabNode(1), Is.Null);
+            Assert.That(this.tree.NodesOf(TestNavNodeKinds.Hero), Is.Empty);
         }
 
         [Test]
         public void TheFilterIsAppliedToEveryNodeOfTheTree()
         {
             var group = this.Node("Heroes", NavNodeKind.Group);
-            group.Children.Add(this.Node("Orrin", NavNodeKind.Hero, 0));
-            group.Children.Add(this.Node("Ufretin", NavNodeKind.Hero, 1));
+            group.Children.Add(this.Node("Orrin", TestNavNodeKinds.Hero, 0));
+            group.Children.Add(this.Node("Ufretin", TestNavNodeKinds.Hero, 1));
             this.tree.Nodes.Add(group);
 
             this.tree.ApplyFilter("ufre");
@@ -169,7 +141,7 @@
             var group = this.Node("Heroes", NavNodeKind.Group);
             this.tree.Nodes.Add(group);
             this.tree.ApplyFilter("ufre");
-            var late = this.Node("Orrin", NavNodeKind.Hero, 0);
+            var late = this.Node("Orrin", TestNavNodeKinds.Hero, 0);
             group.Children.Add(late);
 
             this.tree.ReapplyFilter();
@@ -186,7 +158,7 @@
         [Test]
         public void ANullFilterIsTheSameAsNone()
         {
-            var node = this.Node("Orrin", NavNodeKind.Hero, 0);
+            var node = this.Node("Orrin", TestNavNodeKinds.Hero, 0);
             this.tree.Nodes.Add(node);
 
             this.tree.ApplyFilter(null!);
@@ -199,8 +171,8 @@
         public void RevealingANodeExpandsItsAncestorsAndSelectsItAndTellsTheTree()
         {
             var group = this.Node("Players", NavNodeKind.Group);
-            var player = this.Node("Red", NavNodeKind.Player, 0);
-            var hero = this.Node("Orrin", NavNodeKind.Hero, 0);
+            var player = this.Node("Red", TestNavNodeKinds.Player, 0);
+            var hero = this.Node("Orrin", TestNavNodeKinds.Hero, 0);
             group.Children.Add(player);
             player.Children.Add(hero);
             this.tree.Nodes.Add(group);
@@ -216,7 +188,7 @@
         {
             var top = this.Node("Overview", NavNodeKind.Overview);
             var other = this.Node("Other", NavNodeKind.Group);
-            other.Children.Add(this.Node("Child", NavNodeKind.Hero, 0));
+            other.Children.Add(this.Node("Child", TestNavNodeKinds.Hero, 0));
             this.tree.Nodes.Add(top);
             this.tree.Nodes.Add(other);
 
@@ -236,8 +208,8 @@
         public void ANodeWhoseRecordHasAChangeIsMarkedAndSoAreTheNodesAboveIt()
         {
             var group = this.Node("Heroes", NavNodeKind.Group);
-            var changed = this.Node("Orrin", NavNodeKind.Hero, 3);
-            var untouched = this.Node("Ufretin", NavNodeKind.Hero, 4);
+            var changed = this.Node("Orrin", TestNavNodeKinds.Hero, 3);
+            var untouched = this.Node("Ufretin", TestNavNodeKinds.Hero, 4);
             group.Children.Add(changed);
             group.Children.Add(untouched);
             this.tree.Nodes.Add(group);
@@ -250,7 +222,7 @@
         [Test]
         public void AChangeOfAnotherKindWithTheSameIndexMarksNothing()
         {
-            var hero = this.Node("Orrin", NavNodeKind.Hero, 3);
+            var hero = this.Node("Orrin", TestNavNodeKinds.Hero, 3);
             this.tree.Nodes.Add(hero);
 
             this.tree.MarkChanges([Change(CastleKind, 3)]);
@@ -261,7 +233,7 @@
         [Test]
         public void MarksAreTakenOffWhenTheChangesAreGone()
         {
-            var hero = this.Node("Orrin", NavNodeKind.Hero, 3);
+            var hero = this.Node("Orrin", TestNavNodeKinds.Hero, 3);
             this.tree.Nodes.Add(hero);
             this.tree.MarkChanges([Change(HeroKind, 3)]);
 

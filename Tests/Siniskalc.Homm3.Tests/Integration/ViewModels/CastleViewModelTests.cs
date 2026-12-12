@@ -1,7 +1,8 @@
-﻿using Siniskalc.Homm3.Entities;
+﻿using Siniskalc.Heroes.Wpf.ViewModels;
+using Siniskalc.Homm3.Entities;
+using Siniskalc.Homm3.Tests.ViewModels;
 using Siniskalc.Homm3.ViewModels;
 using Siniskalc.Wpf.ViewModels;
-using Siniskalc.Homm3.Tests.ViewModels;
 
 namespace Siniskalc.Homm3.Tests.Integration.ViewModels
 {
@@ -25,7 +26,7 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
         }
 
         private NavNodeViewModel CastleNode(string color, string name) =>
-            this.main.PlayerNodes().Single(n => n.Title == color).Descendants().Single(c => c.Kind == NavNodeKind.Castle && c.Title == name);
+            this.main.PlayerNodes().Single(n => n.Title == color).Descendants().Single(c => c.Kind == HeroesNavNodeKinds.Castle && c.Title == name);
 
         [Test]
         public void CastlesSitInTheTownsGroupOfTheirOwner()
@@ -33,9 +34,9 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
             var tan = this.main.PlayerNodes().Single(n => n.Title == "Tan");
             var towns = tan.Children.Single(c => c.Title == "Towns");
 
-            Assert.That(tan.Kind, Is.EqualTo(NavNodeKind.Player));
-            Assert.That(towns.Kind, Is.EqualTo(NavNodeKind.PlayerTab));
-            Assert.That(towns.Children[0].Kind, Is.EqualTo(NavNodeKind.Castle));
+            Assert.That(tan.Kind, Is.EqualTo(HeroesNavNodeKinds.Player));
+            Assert.That(towns.Kind, Is.EqualTo(HeroesNavNodeKinds.PlayerTab));
+            Assert.That(towns.Children[0].Kind, Is.EqualTo(HeroesNavNodeKinds.Castle));
             Assert.That(towns.Children[0].Title, Is.EqualTo("Castle Haret"));
             Assert.That(towns.Children[0].Subtitle, Is.EqualTo("Castle"));
             Assert.That(tan.Subtitle, Does.Contain("1 town"));
@@ -134,7 +135,7 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
         {
             var unowned = this.main.PlayerNodes().Single(n => n.Title == "Neutral");
 
-            Assert.That(unowned.Children.Single(c => c.Title == "Towns").Children.Where(c => c.Kind == NavNodeKind.Castle), Is.Not.Empty);
+            Assert.That(unowned.Children.Single(c => c.Title == "Towns").Children.Where(c => c.Kind == HeroesNavNodeKinds.Castle), Is.Not.Empty);
         }
 
         [Test]

@@ -55,8 +55,7 @@
 
             if (Bytes.ReadText(bytes, MapObjectLayout.SphinxRiddle, bytes.Length - MapObjectLayout.SphinxRiddle) != model.Riddle)
             {
-                bytes.AsSpan(MapObjectLayout.SphinxRiddle).Clear();
-                Encoding.Latin1.GetBytes(model.Riddle, bytes.AsSpan(MapObjectLayout.SphinxRiddle));
+                ZeroTerminatedText.Write(bytes.AsSpan(MapObjectLayout.SphinxRiddle), model.Riddle);
             }
 
             return chunk.WithBytes(bytes);

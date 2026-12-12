@@ -30,10 +30,10 @@ namespace Siniskalc.Homm2.ViewModels
 
         private static readonly IReadOnlyDictionary<NavNodeKind, ChunkKind> Kinds = new Dictionary<NavNodeKind, ChunkKind>
         {
-            [NavNodeKind.Player] = Homm2ChunkKinds.Player,
-            [NavNodeKind.Hero] = Homm2ChunkKinds.Hero,
-            [NavNodeKind.Castle] = Homm2ChunkKinds.Castle,
-            [NavNodeKind.Mine] = Homm2ChunkKinds.Mines,
+            [HeroesNavNodeKinds.Player] = Homm2ChunkKinds.Player,
+            [HeroesNavNodeKinds.Hero] = Homm2ChunkKinds.Hero,
+            [HeroesNavNodeKinds.Castle] = Homm2ChunkKinds.Castle,
+            [HeroesNavNodeKinds.Mine] = Homm2ChunkKinds.Mines,
         };
 
         private readonly BanishingTextProvider banishingText;
@@ -58,7 +58,7 @@ namespace Siniskalc.Homm2.ViewModels
             var document = game.History.Current;
             var castles = document.Castles().GetModels();
             var heroes = document.Heroes().GetModels();
-            foreach (var (index, node) in tree.CastleNodes)
+            foreach (var (index, node) in tree.CastleNodes())
             {
                 if (index < castles.Count)
                 {
@@ -66,7 +66,7 @@ namespace Siniskalc.Homm2.ViewModels
                 }
             }
 
-            foreach (var (index, node) in tree.PlayerNodes)
+            foreach (var (index, node) in tree.PlayerNodes())
             {
                 node.Notes = NotesOf(this.banishingText.Nav(document.Players().GetModel(index)));
             }
@@ -76,7 +76,7 @@ namespace Siniskalc.Homm2.ViewModels
         protected override void AddExtraNodes(NavigationTree tree, Game game, NavNodeViewModel overview)
         {
             var document = game.History.Current;
-            var node = new NavNodeViewModel("Map", this.mapText.Summarize(document.Shrines().Count, document.Sphinxes().Count), PlayerPalette.NoPlayer, NavNodeKind.Map, onSelected: tree.OnSelected);
+            var node = new NavNodeViewModel("Map", this.mapText.Summarize(document.Shrines().Count, document.Sphinxes().Count), PlayerPalette.NoPlayer, HeroesNavNodeKinds.Map, onSelected: tree.OnSelected);
             tree.Register(node);
             overview.Children.Add(node);
         }

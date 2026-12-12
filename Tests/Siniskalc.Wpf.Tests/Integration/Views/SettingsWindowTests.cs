@@ -7,6 +7,7 @@ using System.Windows.Threading;
 using Microsoft.Extensions.Logging;
 using Moq;
 using Siniskalc.Core.Runtime;
+using Siniskalc.Tests.Common;
 using Siniskalc.Wpf.ViewModels;
 using Siniskalc.Wpf.Tests.ViewModels;
 using Siniskalc.Wpf.Views;
@@ -43,19 +44,19 @@ namespace Siniskalc.Wpf.Tests.Integration.Views
                     Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
                     window.UpdateLayout();
 
-                    var levels = Descendants<ComboBox>(window).Single();
+                    var levels = VisualTree.Descendants<ComboBox>(window).Single();
                     Assert.That(levels.Items, Has.Count.EqualTo(7));
                     Assert.That(((LogLevelChoice)levels.SelectedItem).Level, Is.EqualTo(LogLevel.Debug));
                     Assert.That(levels.Items.OfType<LogLevelChoice>().First().Text, Does.Contain("serilog.json"));
-                    Assert.That(Descendants<TextBox>(window).Single(t => t.TemplatedParent is not ComboBox).Text, Is.EqualTo(Path.Combine(folder, "logs")));
-                    Assert.That(Descendants<Button>(window).Select(b => b.Content), Is.EquivalentTo(new object[] { "Browse...", "Use default", "OK", "Cancel" }));
-                    Assert.That(Descendants<CheckBox>(window).Select(c => (c.Content, c.IsChecked)), Is.EqualTo(new[] { ((object)"Back up on save", (bool?)true), ("Advanced mode", false) }));
-                    Assert.That(Descendants<TextBlock>(window).Select(t => t.Text), Is.SupersetOf(new[] { "Saving", "Tools", "Logging" }));
-                    Assert.That(Descendants<TextBlock>(window).Any(t => t.Text.Contains(Path.Combine(folder, "default"))), Is.True);
-                    var box = Descendants<TextBox>(window).Single(t => t.TemplatedParent is not ComboBox);
-                    var label = Descendants<TextBlock>(window).Single(t => t.Text == "Log folder");
-                    var browse = Descendants<Button>(window).Single(b => Equals(b.Content, "Browse..."));
-                    var useDefault = Descendants<Button>(window).Single(b => Equals(b.Content, "Use default"));
+                    Assert.That(VisualTree.Descendants<TextBox>(window).Single(t => t.TemplatedParent is not ComboBox).Text, Is.EqualTo(Path.Combine(folder, "logs")));
+                    Assert.That(VisualTree.Descendants<Button>(window).Select(b => b.Content), Is.EquivalentTo(new object[] { "Browse...", "Use default", "OK", "Cancel" }));
+                    Assert.That(VisualTree.Descendants<CheckBox>(window).Select(c => (c.Content, c.IsChecked)), Is.EqualTo(new[] { ((object)"Back up on save", (bool?)true), ("Advanced mode", false) }));
+                    Assert.That(VisualTree.Descendants<TextBlock>(window).Select(t => t.Text), Is.SupersetOf(new[] { "Saving", "Tools", "Logging" }));
+                    Assert.That(VisualTree.Descendants<TextBlock>(window).Any(t => t.Text.Contains(Path.Combine(folder, "default"))), Is.True);
+                    var box = VisualTree.Descendants<TextBox>(window).Single(t => t.TemplatedParent is not ComboBox);
+                    var label = VisualTree.Descendants<TextBlock>(window).Single(t => t.Text == "Log folder");
+                    var browse = VisualTree.Descendants<Button>(window).Single(b => Equals(b.Content, "Browse..."));
+                    var useDefault = VisualTree.Descendants<Button>(window).Single(b => Equals(b.Content, "Use default"));
                     Point TopLeft(FrameworkElement element) => element.TranslatePoint(new Point(0, 0), window);
                     Assert.That(box.ActualWidth, Is.GreaterThan(250), "the folder box takes the room of the row");
                     Assert.That(box.HorizontalContentAlignment, Is.EqualTo(HorizontalAlignment.Left));
@@ -74,24 +75,6 @@ namespace Siniskalc.Wpf.Tests.Integration.Views
             {
                 PresentationTraceSources.DataBindingSource.Listeners.Remove(errors);
                 Directory.Delete(folder, recursive: true);
-            }
-        }
-
-        private static IEnumerable<T> Descendants<T>(DependencyObject root)
-            where T : DependencyObject
-        {
-            for (var i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
-            {
-                var child = VisualTreeHelper.GetChild(root, i);
-                if (child is T match)
-                {
-                    yield return match;
-                }
-
-                foreach (var nested in Descendants<T>(child))
-                {
-                    yield return nested;
-                }
             }
         }
 

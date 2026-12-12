@@ -17,28 +17,8 @@ namespace Siniskalc.Homm3.Tests
         public static Frame HeroFrame(this Window window)
         {
             window.UpdateLayout();
-            var view = Find<NavigationEditorView>(window) ?? throw new AssertionException("The window shows no editor with a navigation tree.");
+            var view = VisualTree.Find<NavigationEditorView>(window) ?? throw new AssertionException("The window shows no editor with a navigation tree.");
             return (Frame)view.FindName("pageFrame");
-        }
-
-        private static T? Find<T>(DependencyObject root)
-            where T : DependencyObject
-        {
-            for (var i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
-            {
-                var child = VisualTreeHelper.GetChild(root, i);
-                if (child is T match)
-                {
-                    return match;
-                }
-
-                if (Find<T>(child) is { } nested)
-                {
-                    return nested;
-                }
-            }
-
-            return null;
         }
     }
 }

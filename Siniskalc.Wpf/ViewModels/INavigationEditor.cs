@@ -19,6 +19,16 @@
         string NavigationFilter { get; set; }
 
         /// <summary>
+        /// Gets what the search box of the tree shows while it is empty: what the game lets the user search for.
+        /// </summary>
+        string NavigationSearchPlaceholder { get; }
+
+        /// <summary>
+        /// Gets the tool tip of the search box of the tree.
+        /// </summary>
+        string NavigationSearchHint { get; }
+
+        /// <summary>
         /// Gets a value indicating whether a savegame is open.
         /// </summary>
         bool IsGameLoaded { get; }

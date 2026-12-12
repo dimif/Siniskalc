@@ -165,17 +165,28 @@ namespace Siniskalc.Wpf.Tests.Integration.ViewModels
         }
 
         [Test]
-        public void TheOpenFilterOffersEveryGameAndThenEachOfThem()
+        public void TheOpenFilterOffersEveryGameThenEachOfThemAndThenAllFiles()
         {
-            Assert.That(this.shell.OpenFilter, Is.EqualTo("Savegames |*.F1;*.F2;*.S1|First Game savegames |*.F1;*.F2|Second Game savegames |*.S1"));
+            Assert.That(this.shell.OpenFilter, Is.EqualTo("Savegames |*.F1;*.F2;*.S1|First Game savegames |*.F1;*.F2|Second Game savegames |*.S1|All files |*.*"));
         }
 
         [Test]
-        public void TheOpenFilterOfASingleGameOffersItsFilesOnly()
+        public void TheOpenFilterOfASingleGameOffersItsFilesAndThenAllFiles()
         {
             var single = new ShellViewModel([this.first], this.settings.Object, "Editor");
 
-            Assert.That(single.OpenFilter, Is.EqualTo("First Game savegames |*.F1;*.F2"));
+            Assert.That(single.OpenFilter, Is.EqualTo("First Game savegames |*.F1;*.F2|All files |*.*"));
+        }
+
+        [Test]
+        public void TheCatalogsAreThoseOfTheGameThatIsShown()
+        {
+            this.second.Editor.Catalogs = [];
+            Assert.That(this.shell.Catalogs.Select(c => c.Name), Is.EqualTo(new[] { "Things" }));
+
+            this.shell.LoadGame(this.WriteFile("save.S1", 0x22));
+
+            Assert.That(this.shell.Catalogs, Is.Empty);
         }
 
         [Test]

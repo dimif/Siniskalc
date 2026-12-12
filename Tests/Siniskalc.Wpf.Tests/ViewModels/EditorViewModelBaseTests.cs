@@ -7,6 +7,7 @@ namespace Siniskalc.Wpf.Tests.ViewModels
     using Moq;
     using Siniskalc.Core.Data;
     using Siniskalc.Core.Runtime;
+    using Siniskalc.Wpf.ViewModels;
 
     /// <summary>
     /// Tests what every game editor does around the game it holds: loading and reloading, the history and its pending changes, the
@@ -99,7 +100,7 @@ namespace Siniskalc.Wpf.Tests.ViewModels
 
             Assert.That(this.editor.Builder.Builds, Is.EqualTo(1));
             Assert.That(this.editor.NavigationNodes.Select(n => n.Title), Is.EqualTo(new[] { "Overview" }));
-            Assert.That(this.editor.Navigation.HeroNode(1)!.Title, Is.EqualTo("Record 1"));
+            Assert.That(this.editor.Navigation.Node(NavNodeKind.Record, 1)!.Title, Is.EqualTo("Record 1"));
             Assert.That(this.editor.PendingChanges, Is.Empty);
         }
 
@@ -129,8 +130,8 @@ namespace Siniskalc.Wpf.Tests.ViewModels
 
             Assert.That(this.editor.PendingChanges.Select(c => (c.OwnerName, c.Change.After)), Is.EqualTo(new[] { ("record 1", "99") }));
             Assert.That(this.editor.HasPendingChanges, Is.True);
-            Assert.That(this.editor.Navigation.HeroNode(1)!.HasChanges, Is.True);
-            Assert.That(this.editor.Navigation.HeroNode(0)!.HasChanges, Is.False);
+            Assert.That(this.editor.Navigation.Node(NavNodeKind.Record, 1)!.HasChanges, Is.True);
+            Assert.That(this.editor.Navigation.Node(NavNodeKind.Record, 0)!.HasChanges, Is.False);
             Assert.That(this.editor.Builder.Refreshes, Is.GreaterThan(0));
             Assert.That(this.editor.HistoryChanges, Is.EqualTo(1));
         }
@@ -202,13 +203,13 @@ namespace Siniskalc.Wpf.Tests.ViewModels
         {
             this.editor.LoadGame("a.GM1");
             this.editor.Show("record 1");
-            this.editor.Navigation.HeroNode(1)!.IsSelected = false;
+            this.editor.Navigation.Node(NavNodeKind.Record, 1)!.IsSelected = false;
 
             this.editor.Builder.Key = "two";
             this.editor.CurrentGame!.Edit(0, 99);
 
             Assert.That(this.editor.Builder.Builds, Is.EqualTo(2));
-            Assert.That(this.editor.Navigation.HeroNode(1)!.IsSelected, Is.True, "the page is revealed in the new tree");
+            Assert.That(this.editor.Navigation.Node(NavNodeKind.Record, 1)!.IsSelected, Is.True, "the page is revealed in the new tree");
         }
 
         [Test]
@@ -230,8 +231,8 @@ namespace Siniskalc.Wpf.Tests.ViewModels
 
             this.editor.CurrentGame!.Edit(0, 99);
 
-            Assert.That(this.editor.Navigation.HeroNode(0)!.IsVisible, Is.False);
-            Assert.That(this.editor.Navigation.HeroNode(1)!.IsVisible, Is.True);
+            Assert.That(this.editor.Navigation.Node(NavNodeKind.Record, 0)!.IsVisible, Is.False);
+            Assert.That(this.editor.Navigation.Node(NavNodeKind.Record, 1)!.IsVisible, Is.True);
         }
 
         [Test]
@@ -244,12 +245,12 @@ namespace Siniskalc.Wpf.Tests.ViewModels
             this.editor.NavigationFilter = "record 1";
 
             Assert.That(this.raised.Count(r => r == nameof(this.editor.NavigationFilter)), Is.EqualTo(1));
-            Assert.That(this.editor.Navigation.HeroNode(0)!.IsVisible, Is.False);
+            Assert.That(this.editor.Navigation.Node(NavNodeKind.Record, 0)!.IsVisible, Is.False);
 
             this.editor.NavigationFilter = null!;
 
             Assert.That(this.editor.NavigationFilter, Is.Empty);
-            Assert.That(this.editor.Navigation.HeroNode(0)!.IsVisible, Is.True);
+            Assert.That(this.editor.Navigation.Node(NavNodeKind.Record, 0)!.IsVisible, Is.True);
         }
 
         [Test]
@@ -274,7 +275,7 @@ namespace Siniskalc.Wpf.Tests.ViewModels
 
             this.editor.Show("record 1");
 
-            Assert.That(this.editor.Navigation.HeroNode(1)!.IsSelected, Is.True);
+            Assert.That(this.editor.Navigation.Node(NavNodeKind.Record, 1)!.IsSelected, Is.True);
         }
 
         [Test]
@@ -302,7 +303,7 @@ namespace Siniskalc.Wpf.Tests.ViewModels
         public void PickingANodeTellsTheEditorAndTheNodePickedStaysTheOneSelected()
         {
             this.editor.LoadGame("a.GM1");
-            var picked = this.editor.Navigation.HeroNode(0)!;
+            var picked = this.editor.Navigation.Node(NavNodeKind.Record, 0)!;
             this.editor.SelectedNodes.Clear();
 
             picked.IsSelected = true;
@@ -315,8 +316,8 @@ namespace Siniskalc.Wpf.Tests.ViewModels
         public void ThePickedNodeStaysTheSelectedOneEvenWhenThePageBelongsToAnotherNode()
         {
             this.editor.LoadGame("a.GM1");
-            var picked = this.editor.Navigation.HeroNode(1)!;
-            var owner = this.editor.Navigation.HeroNode(0)!;
+            var picked = this.editor.Navigation.Node(NavNodeKind.Record, 1)!;
+            var owner = this.editor.Navigation.Node(NavNodeKind.Record, 0)!;
             this.editor.PageOf = _ => "record 0";
 
             picked.IsSelected = true;
@@ -329,11 +330,11 @@ namespace Siniskalc.Wpf.Tests.ViewModels
         public void AfterThePickTheNodeOfThePageIsRevealedAgain()
         {
             this.editor.LoadGame("a.GM1");
-            this.editor.Navigation.HeroNode(1)!.IsSelected = true;
+            this.editor.Navigation.Node(NavNodeKind.Record, 1)!.IsSelected = true;
 
             this.editor.Show("record 0");
 
-            Assert.That(this.editor.Navigation.HeroNode(0)!.IsSelected, Is.True);
+            Assert.That(this.editor.Navigation.Node(NavNodeKind.Record, 0)!.IsSelected, Is.True);
         }
 
         [Test]

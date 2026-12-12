@@ -26,7 +26,7 @@ namespace Siniskalc.Homm3.Tests.Integration.ViewModels
         }
 
         private NavNodeViewModel PlayerNode(string color) =>
-            this.main.PlayerNodes().Single(n => n.Title == color && n.Kind == NavNodeKind.Player);
+            this.main.PlayerNodes().Single(n => n.Title == color && n.Kind == HeroesNavNodeKinds.Player);
 
         [Test]
         public void EditingAResourceIsUndoableAndMarksThePlayerAndItsNode()

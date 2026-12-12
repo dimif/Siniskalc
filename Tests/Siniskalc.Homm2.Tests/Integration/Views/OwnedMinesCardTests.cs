@@ -54,10 +54,10 @@ namespace Siniskalc.Homm2.Tests.Integration.Views
                 Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
                 window.UpdateLayout();
 
-                var texts = Descendants<TextBlock>(card).Where(t => t.IsVisible).Select(t => t.Text).ToList();
+                var texts = VisualTree.Descendants<TextBlock>(card).Where(t => t.IsVisible).Select(t => t.Text).ToList();
                 Assert.That(texts, Does.Contain("Guard (read-only)").And.Contain(summary));
-                Assert.That(Descendants<ComboBox>(card).Where(c => c.IsVisible).Count(), Is.EqualTo(page.Mines.Rows.Count), "only one owner picker per mine");
-                Assert.That(Descendants<TextBox>(card).Where(t => t.IsVisible), Is.Empty, "guardians have no editable count");
+                Assert.That(VisualTree.Descendants<ComboBox>(card).Where(c => c.IsVisible).Count(), Is.EqualTo(page.Mines.Rows.Count), "only one owner picker per mine");
+                Assert.That(VisualTree.Descendants<TextBox>(card).Where(t => t.IsVisible), Is.Empty, "guardians have no editable count");
                 Assert.That(game.History.GetPendingChanges().Count(), Is.EqualTo(changesBefore), "displaying the card does not edit the save");
             }
             finally
@@ -88,7 +88,7 @@ namespace Siniskalc.Homm2.Tests.Integration.Views
             {
                 Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
                 window.UpdateLayout();
-                var editor = Descendants<Siniskalc.Wpf.Views.HexEditor>(card).Single();
+                var editor = VisualTree.Descendants<Siniskalc.Wpf.Views.HexEditor>(card).Single();
                 var grid = (DataGrid)editor.FindName("bytesGrid");
                 var source = grid.ItemsSource;
                 Assert.That(grid.Items.Count, Is.GreaterThan(0));
@@ -109,24 +109,6 @@ namespace Siniskalc.Homm2.Tests.Integration.Views
             finally
             {
                 window.Close();
-            }
-        }
-
-        private static IEnumerable<T> Descendants<T>(DependencyObject root)
-            where T : DependencyObject
-        {
-            for (var i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
-            {
-                var child = VisualTreeHelper.GetChild(root, i);
-                if (child is T match)
-                {
-                    yield return match;
-                }
-
-                foreach (var nested in Descendants<T>(child))
-                {
-                    yield return nested;
-                }
             }
         }
     }

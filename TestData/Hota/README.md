@@ -3,7 +3,7 @@
 Horn of the Abyss savegames.
 The castle series each have a test class with the same name; `OtherFactions` has its own README with the order of its saves.
 Expected values come from the in-game screens.
-See `docs/KNOWLEDGE_BASE.md` for what was found in them.
+See `docs/homm2_3/KNOWLEDGE_BASE.md` for what was found in them.
 
 ## Single saves (this folder)
 

@@ -1,4 +1,4 @@
-using Siniskalc.Heroes.Models;
+using Siniskalc.Core.Models;
 using Siniskalc.Homm3.Entities;
 using Siniskalc.Homm3.Models;
 

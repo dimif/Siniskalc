@@ -4,6 +4,7 @@ namespace Siniskalc.Heroes.Wpf.Tests.MultiUnit.Views
     using System.Windows.Controls;
     using Siniskalc.Heroes.ViewModels;
     using Siniskalc.Heroes.Wpf.Views;
+    using Siniskalc.Tests.Common;
 
     /// <summary>
     /// Tests the choice of who owns a hero or a castle.
@@ -22,12 +23,12 @@ namespace Siniskalc.Heroes.Wpf.Tests.MultiUnit.Views
             var page = new FakeOwned { SelectedOwner = "Blue" };
             var picker = new OwnerPicker { DataContext = page };
 
-            using var hosted = WpfTestApplication.Show(picker);
+            using var hosted = VisualTree.Show(picker);
 
-            var list = WpfTestApplication.Descendants<ComboBox>(picker).Single();
+            var list = VisualTree.Descendants<ComboBox>(picker).Single();
             Assert.That(list.Items.Cast<string>(), Is.EqualTo(new[] { "Neutral", "Blue", "Red" }));
             Assert.That(list.SelectedItem, Is.EqualTo("Blue"));
-            Assert.That(WpfTestApplication.Descendants<TextBlock>(picker).Select(t => t.Text), Does.Contain("Owner"));
+            Assert.That(VisualTree.Descendants<TextBlock>(picker).Select(t => t.Text), Does.Contain("Owner"));
         }
 
         [Test]
@@ -35,9 +36,9 @@ namespace Siniskalc.Heroes.Wpf.Tests.MultiUnit.Views
         {
             var page = new FakeOwned { SelectedOwner = "Blue" };
             var picker = new OwnerPicker { DataContext = page };
-            using var hosted = WpfTestApplication.Show(picker);
+            using var hosted = VisualTree.Show(picker);
 
-            WpfTestApplication.Descendants<ComboBox>(picker).Single().SelectedItem = "Red";
+            VisualTree.Descendants<ComboBox>(picker).Single().SelectedItem = "Red";
 
             Assert.That(page.SelectedOwner, Is.EqualTo("Red"));
         }

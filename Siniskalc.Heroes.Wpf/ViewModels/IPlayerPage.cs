@@ -1,6 +1,7 @@
 ﻿namespace Siniskalc.Heroes.Wpf.ViewModels
 {
     using System.Collections.Generic;
+    using Siniskalc.Wpf.ViewModels;
 
     /// <summary>
     /// The page of a player in any game: its resources, and the heroes and towns it owns. A game's page adds what only that game has

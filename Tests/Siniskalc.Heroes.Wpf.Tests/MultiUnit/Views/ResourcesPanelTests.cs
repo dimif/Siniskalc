@@ -7,6 +7,7 @@ namespace Siniskalc.Heroes.Wpf.Tests.MultiUnit.Views
     using Siniskalc.Heroes.Models;
     using Siniskalc.Heroes.Wpf.ViewModels;
     using Siniskalc.Heroes.Wpf.Views;
+    using Siniskalc.Tests.Common;
     using Siniskalc.Wpf.ViewModels;
 
     /// <summary>
@@ -31,29 +32,29 @@ namespace Siniskalc.Heroes.Wpf.Tests.MultiUnit.Views
             var page = this.Page();
             var panel = new ResourcesPanel { Note = "Amounts are limited.", DataContext = page };
 
-            using var hosted = WpfTestApplication.Show(panel);
+            using var hosted = VisualTree.Show(panel);
 
-            var texts = WpfTestApplication.Descendants<TextBlock>(panel).Select(t => t.Text).ToList();
+            var texts = VisualTree.Descendants<TextBlock>(panel).Select(t => t.Text).ToList();
             Assert.That(texts, Does.Contain("Resources").And.Contain("Quick").And.Contain("Amounts are limited."));
             var names = new[] { "Wood", "Mercury", "Ore", "Sulfur", "Crystal", "Gems", "Gold" };
             Assert.That(texts.Where(names.Contains), Is.EqualTo(names));
-            Assert.That(WpfTestApplication.Descendants<Border>(panel).Count(b => b.Width == 672), Is.EqualTo(1), "one card of double width");
-            var buttons = WpfTestApplication.Descendants<Button>(panel).ToList();
+            Assert.That(VisualTree.Descendants<Border>(panel).Count(b => b.Width == 672), Is.EqualTo(1), "one card of double width");
+            var buttons = VisualTree.Descendants<Button>(panel).ToList();
             Assert.That(buttons.Select(b => b.Content), Is.SupersetOf(new object[] { "Res +100", "Gold +100k" }));
             Assert.That(buttons.First(b => Equals(b.Content, "Res +100")).Command, Is.SameAs(page.SetAllResourcesCommand));
             Assert.That(buttons.Count(b => Equals(b.Content, "+10")), Is.EqualTo(6), "a button on each resource but gold");
             Assert.That(buttons.Count(b => Equals(b.Content, "+10k")), Is.EqualTo(1), "and the thousands of gold");
-            Assert.That(WpfTestApplication.Descendants<System.Windows.Shapes.Ellipse>(panel).Select(e => e.Fill), Has.All.InstanceOf<System.Windows.Media.SolidColorBrush>(), "each resource has its colour");
+            Assert.That(VisualTree.Descendants<System.Windows.Shapes.Ellipse>(panel).Select(e => e.Fill), Has.All.InstanceOf<System.Windows.Media.SolidColorBrush>(), "each resource has its colour");
         }
 
         [Test]
         public void TheButtonOfAResourceAddsToIt()
         {
             var panel = new ResourcesPanel { DataContext = this.Page() };
-            using var hosted = WpfTestApplication.Show(panel);
+            using var hosted = VisualTree.Show(panel);
 
-            WpfTestApplication.Descendants<Button>(panel).First(b => Equals(b.Content, "+10")).Command.Execute(null);
-            WpfTestApplication.Descendants<Button>(panel).First(b => Equals(b.Content, "+10k")).Command.Execute(null);
+            VisualTree.Descendants<Button>(panel).First(b => Equals(b.Content, "+10")).Command.Execute(null);
+            VisualTree.Descendants<Button>(panel).First(b => Equals(b.Content, "+10k")).Command.Execute(null);
 
             Assert.That((this.state[Resource.Wood], this.state[Resource.Gold]), Is.EqualTo((10L, 10_000L)));
         }
@@ -64,9 +65,9 @@ namespace Siniskalc.Heroes.Wpf.Tests.MultiUnit.Views
             var banishing = new TextBlock { Text = "Banishing" };
             var panel = new ResourcesPanel { DataContext = this.Page(), Content = banishing };
 
-            using var hosted = WpfTestApplication.Show(panel);
+            using var hosted = VisualTree.Show(panel);
 
-            var resources = WpfTestApplication.Descendants<TextBlock>(panel).First(t => t.Text == "Resources");
+            var resources = VisualTree.Descendants<TextBlock>(panel).First(t => t.Text == "Resources");
             Assert.That(banishing.TranslatePoint(new Point(0, 0), panel).Y, Is.LessThan(resources.TranslatePoint(new Point(0, 0), panel).Y));
         }
 

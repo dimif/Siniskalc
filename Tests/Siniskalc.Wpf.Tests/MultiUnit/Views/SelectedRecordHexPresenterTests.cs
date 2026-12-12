@@ -7,6 +7,7 @@ namespace Siniskalc.Wpf.Tests.MultiUnit.Views
     using System.Windows.Threading;
     using Moq;
     using Siniskalc.Core.Data;
+    using Siniskalc.Tests.Common;
     using Siniskalc.Wpf.Views;
 
     /// <summary>
@@ -31,7 +32,7 @@ namespace Siniskalc.Wpf.Tests.MultiUnit.Views
             Assert.That(view.Grid.ItemsSource, Is.Null);
 
             view.Card.Visibility = Visibility.Visible;
-            Pump();
+            VisualTree.Pump();
             Assert.That(view.Context.FactoryCalls, Is.EqualTo(1));
             Assert.That(view.Grid.Items.Count, Is.GreaterThan(0));
         }
@@ -48,7 +49,7 @@ namespace Siniskalc.Wpf.Tests.MultiUnit.Views
             view.Context.Notify(string.Empty);
             view.Context.Notify(null);
             view.Context.Targets.Single().Raise(t => t.Changed += null, new ByteEditTargetChangedEventArgs(false));
-            Pump();
+            VisualTree.Pump();
 
             Assert.That(view.Context.FactoryCalls, Is.EqualTo(1));
             Assert.That(view.Grid.ItemsSource, Is.SameAs(source));
@@ -84,7 +85,7 @@ namespace Siniskalc.Wpf.Tests.MultiUnit.Views
             var old = view.Context;
             var replacement = new Context();
             view.Owner.DataContext = replacement;
-            Pump();
+            VisualTree.Pump();
             old.Targets.Single().Verify(t => t.Dispose(), Times.Once);
             old.Notifications.VerifyRemove(n => n.PropertyChanged -= It.IsAny<PropertyChangedEventHandler>(), Times.Once);
             replacement.Notifications.VerifyAdd(n => n.PropertyChanged += It.IsAny<PropertyChangedEventHandler>(), Times.Once);
@@ -106,7 +107,7 @@ namespace Siniskalc.Wpf.Tests.MultiUnit.Views
             view.Show();
             var old = view.Context;
             view.Card.Visibility = Visibility.Collapsed;
-            Pump();
+            VisualTree.Pump();
             old.Targets.Single().Verify(t => t.Dispose(), Times.Once);
             Assert.That(view.Grid.ItemsSource, Is.Null);
 
@@ -116,7 +117,7 @@ namespace Siniskalc.Wpf.Tests.MultiUnit.Views
             replacement.Notify();
             Assert.That(replacement.FactoryCalls, Is.Zero);
             view.Card.Visibility = Visibility.Visible;
-            Pump();
+            VisualTree.Pump();
             Assert.That(replacement.FactoryCalls, Is.EqualTo(1));
             Assert.That(replacement.CreatedKeys, Is.EqualTo(new[] { 4 }));
         }
@@ -127,7 +128,7 @@ namespace Siniskalc.Wpf.Tests.MultiUnit.Views
             using var view = new TestView();
             view.Show();
             view.Window.Content = null;
-            Pump();
+            VisualTree.Pump();
             view.Context.Targets.Single().Verify(t => t.Dispose(), Times.Once);
             view.Context.Notifications.VerifyRemove(n => n.PropertyChanged -= It.IsAny<PropertyChangedEventHandler>(), Times.Once);
             var reads = view.Context.SelectionReads;
@@ -139,7 +140,7 @@ namespace Siniskalc.Wpf.Tests.MultiUnit.Views
             view.Owner.DataContext = replacement;
             Assert.That(replacement.FactoryCalls, Is.Zero);
             view.Window.Content = view.Owner;
-            Pump();
+            VisualTree.Pump();
             Assert.That(replacement.FactoryCalls, Is.EqualTo(1));
             replacement.Notifications.VerifyAdd(n => n.PropertyChanged += It.IsAny<PropertyChangedEventHandler>(), Times.Once);
             replacement.Notify();
@@ -162,9 +163,9 @@ namespace Siniskalc.Wpf.Tests.MultiUnit.Views
             view.Card.Visibility = Visibility.Collapsed;
             view.Card.Visibility = Visibility.Visible;
             view.Window.Content = null;
-            Pump();
+            VisualTree.Pump();
             view.Window.Content = view.Owner;
-            Pump();
+            VisualTree.Pump();
             replacement.Notify();
             Assert.That(replacement.FactoryCalls, Is.Zero);
             replacement.Notifications.VerifyAdd(n => n.PropertyChanged += It.IsAny<PropertyChangedEventHandler>(), Times.Never);
@@ -209,8 +210,6 @@ namespace Siniskalc.Wpf.Tests.MultiUnit.Views
             view.Context.Notify();
             Assert.That(view.Context.FactoryCalls, Is.EqualTo(1));
         }
-
-        private static void Pump() => Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
 
         private sealed class Context
         {
@@ -298,15 +297,15 @@ namespace Siniskalc.Wpf.Tests.MultiUnit.Views
             public void Show()
             {
                 this.Window.Show();
-                Pump();
+                VisualTree.Pump();
                 this.Window.UpdateLayout();
-                Pump();
+                VisualTree.Pump();
             }
 
             public void Dispose()
             {
                 this.Window.Close();
-                Pump();
+                VisualTree.Pump();
                 this.Presenter.Dispose();
             }
         }

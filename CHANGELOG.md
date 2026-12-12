@@ -3,6 +3,14 @@
 All notable changes to Siniskalc.
 Versions follow [Semantic Versioning](https://semver.org/); a release is made by pushing a tag `vMAJOR.MINOR.PATCH` (see `.github/workflows/release.yml`).
 
+## [Unreleased]
+
+- Siniskalc now edits **Death Rally** (1996) savegames (`DR.SG0` to `DR.SG7`, and `DR.SW0` to `DR.SW7` of the shareware release): the player's car, upgrades, colour, damage, cash, points, record and black-market items, and each rival's car, upgrades, colour and points; also the name of the slot and the difficulty of the career. In advanced mode a driver's page has a Hex tab with the bytes of its record. A button on the overview arranges the drivers so that the next race gives you the car of the Adversary, the end-game boss.
+- **Help > About** lists the games; each is a link to the legal notices of that game.
+- **File > Open** asks each game which files it reads, and has an "All files" entry: a savegame is recognised by its content, so one under an unusual name opens too.
+- **File > Recent** keeps a list per game.
+- **Save As** no longer refuses a name the game would not list (a Death Rally name other than its slots, a Heroes II name longer than 8 characters): it says so and asks whether to save under it all the same.
+
 ## [2.0.0] - 2026-11-06
 
 - On top of **Heroes of Might and Magic III** (all official expansions + Horn of the Abyss), Siniskalc now edits **Heroes of Might and Magic II** savegames, both for base (The Succession Wars) and the expansion (The Price of Loyalty).
@@ -11,7 +19,7 @@ Versions follow [Semantic Versioning](https://semver.org/); a release is made by
 ### Highlights
 
 - **Heroes of Might and Magic II support.** The editor opens the savegames of the base game (`.GM1`) and of the Price of Loyalty (`.GX1`) next to the HoMM3 ones, and the window title follows the game. The editor presents a layout similar to the HoMM3's editor: a navigation tree of players, heroes and towns, tabs, "edited" marks, Reset, undo and the pending-changes list. You can edit player resources, heroes (skills, army, spells, artifacts) and castles (owner, buildings, dwellings, garrison, Mage Guild). Each page has a hex tab in Advanced mode.
-- **HoMM2 and HoMM3 game data is loaded from JSON files** Creatures, abilities, artifacts, factions, castle buildings, spells, hero classes, secondary skills and war machines come from the `GameData` folders. You can add content within the game's existing mechanics by editing those files and restarting. The editor validates them at start-up and, if a file is missing or invalid, stops and names the file and the problem. See `docs/GAME_DEFINITIONS.md`.
+- **HoMM2 and HoMM3 game data is loaded from JSON files** Creatures, abilities, artifacts, factions, castle buildings, spells, hero classes, secondary skills and war machines come from the `GameData` folders. You can add content within the game's existing mechanics by editing those files and restarting. The editor validates them at start-up and, if a file is missing or invalid, stops and names the file and the problem. See `docs/homm2_3/GAME_DEFINITIONS.md`.
 - **A log file and a Settings page for it.** The editor writes a plain-text log (`siniskalc-<date>.log`, the last 7 days kept) to `%LOCALAPPDATA%\Siniskalc\logs` (Linux and macOS: `~/.local/share`). It records what the editor did and every value it did not recognise and replaced with a stand-in. **Help > Show logs** opens the folder, and **Settings... > Logging** sets the level and the folder (applied at the next start). The format, destinations and number of days kept are in `serilog.json`, written next to `settings.json` on first start. If either file cannot be read, the editor says so at start-up and offers to reset it. See the user guide and `docs/LOGGING.md`.
 
 ### Added in both games

@@ -1,5 +1,6 @@
 ﻿namespace Siniskalc.Wpf.ViewModels
 {
+    using System.Collections.Generic;
     using System.ComponentModel;
     using Siniskalc.Core.Runtime;
 
@@ -9,17 +10,10 @@
     public interface IObservableGameEditor : IGameEditor, INotifyPropertyChanged
     {
         /// <summary>
-        /// Makes a read-only finder of every artifact of the open game, with the byte code of each, for the View menu.
+        /// Gets the catalogs of the game of this editor, in the order of the View menu; none when the game has nothing to list. A catalog
+        /// is made for the game that is open, so <see cref="EditorCatalog.Create"/> throws <see cref="System.InvalidOperationException"/>
+        /// when none is.
         /// </summary>
-        /// <returns>The finder; its rows have no action.</returns>
-        /// <exception cref="System.InvalidOperationException">No game is loaded.</exception>
-        AbstractFinderViewModel CreateArtifactCatalog();
-
-        /// <summary>
-        /// Makes a read-only finder of every creature of the open game, with the byte code of each, for the View menu.
-        /// </summary>
-        /// <returns>The finder; its rows have no action.</returns>
-        /// <exception cref="System.InvalidOperationException">No game is loaded.</exception>
-        AbstractFinderViewModel CreateCreatureCatalog();
+        IReadOnlyList<EditorCatalog> Catalogs { get; }
     }
 }

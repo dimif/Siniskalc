@@ -17,6 +17,43 @@
         <TextBlock Margin="0,4,0,0">
             <Hyperlink Command="{Binding OpenReleasesCommand}">Check for a newer version</Hyperlink>
         </TextBlock>
+        <!-- The games the application edits: each is a link to what the game says about itself, shown under the links. -->
+        <TextBlock Text="Games" Margin="0,14,0,0" FontWeight="SemiBold"/>
+        <ItemsControl x:Name="gameLinks" Margin="0,2,0,0" Focusable="False" ItemsSource="{Binding Games}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Margin="0,2,14,0">
+                        <Hyperlink Command="{Binding ShowCommand}" ToolTip="Show what the editor does for this game, and its notices"><Run Text="{Binding Name, Mode=OneWay}"/></Hyperlink>
+                    </TextBlock>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <Border x:Name="gameInfo" Margin="0,8,0,0" Padding="10,8" BorderThickness="1" BorderBrush="#33000000" CornerRadius="4" DataContext="{Binding SelectedGame}">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding}" Value="{x:Null}">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+            <StackPanel>
+                <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+                <ItemsControl ItemsSource="{Binding Notices}" Focusable="False">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding}" Margin="0,6,0,0" TextWrapping="Wrap" FontSize="11" Opacity="0.7"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
         <TextBlock Text="{Binding License}" Margin="0,12,0,0" TextWrapping="Wrap"/>
         <ItemsControl ItemsSource="{Binding Notices}">
             <ItemsControl.ItemTemplate>

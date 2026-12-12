@@ -1,4 +1,5 @@
 using Siniskalc.Core.Data;
+using Siniskalc.Heroes.Data;
 using Siniskalc.Homm3.Data;
 
 namespace Siniskalc.Homm3.Tests.Data
@@ -36,7 +37,7 @@ namespace Siniskalc.Homm3.Tests.Data
         {
             var regions = this.provider.GetRegions(Record(150));
 
-            Assert.That(regions.Where(r => r.Kind == ByteRegionKind.Creatures).Select(r => r.Name), Is.EqualTo(new[] { "Creature", "Creatures to hire" }));
+            Assert.That(regions.Where(r => r.Kind == HeroesByteRegionKinds.Creatures).Select(r => r.Name), Is.EqualTo(new[] { "Creature", "Creatures to hire" }));
             Assert.That(regions.Where(r => r.Kind == ByteRegionKind.Position).Select(r => r.Name), Is.EqualTo(new[] { "Pos X", "Pos Y", "Pos Lvl" }));
         }
 

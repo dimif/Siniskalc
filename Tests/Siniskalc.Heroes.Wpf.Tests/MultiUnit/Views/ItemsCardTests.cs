@@ -3,6 +3,7 @@ namespace Siniskalc.Heroes.Wpf.Tests.MultiUnit.Views
     using System.Windows;
     using System.Windows.Controls;
     using Siniskalc.Heroes.Wpf.Views;
+    using Siniskalc.Tests.Common;
 
     /// <summary>
     /// Tests the card with a heading and a list.
@@ -20,9 +21,9 @@ namespace Siniskalc.Heroes.Wpf.Tests.MultiUnit.Views
         {
             var card = new ItemsCard { Heading = "Heroes", ItemsSource = new[] { "Ariel", "Maximus" }, EmptyText = "This player has no heroes" };
 
-            using var hosted = WpfTestApplication.Show(card);
+            using var hosted = VisualTree.Show(card);
 
-            var texts = WpfTestApplication.Descendants<TextBlock>(card).Select(t => t.Text).ToList();
+            var texts = VisualTree.Descendants<TextBlock>(card).Select(t => t.Text).ToList();
             Assert.That(texts, Does.Contain("Heroes"));
             Assert.That(texts, Does.Contain("Ariel").And.Contain("Maximus"));
         }
@@ -31,8 +32,8 @@ namespace Siniskalc.Heroes.Wpf.Tests.MultiUnit.Views
         public void TheEmptyNoteShowsOnlyWhileTheListIsEmpty()
         {
             var card = new ItemsCard { Heading = "Towns", EmptyText = "This player has no towns", HasItems = true };
-            using var hosted = WpfTestApplication.Show(card);
-            var note = WpfTestApplication.Descendants<TextBlock>(card).Single(t => t.Text == "This player has no towns");
+            using var hosted = VisualTree.Show(card);
+            var note = VisualTree.Descendants<TextBlock>(card).Single(t => t.Text == "This player has no towns");
             Assert.That(note.Visibility, Is.EqualTo(Visibility.Collapsed));
 
             card.HasItems = false;

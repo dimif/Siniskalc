@@ -85,8 +85,8 @@
         <DockPanel Grid.Column="0" Background="{StaticResource PanelBrush}">
             <local:SearchBox DockPanel.Dock="Top" Margin="8" Padding="4,3"
                              x:Name="filterBox"
-                             Placeholder="Search players, heroes, towns..."
-                             ToolTip="Type part of a player's, hero's or town's name"
+                             Placeholder="{Binding NavigationSearchPlaceholder}"
+                             ToolTip="{Binding NavigationSearchHint}"
                              IsEnabled="{Binding IsGameLoaded}"
                              Text="{Binding NavigationFilter, UpdateSourceTrigger=PropertyChanged}"/>
             <TreeView x:Name="navTree" BorderThickness="0" Background="Transparent"

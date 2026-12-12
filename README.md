@@ -2,31 +2,45 @@
 
 ## What
 
-A Windows desktop savegame editor for **Heroes of Might and Magic III** and **Heroes of Might and Magic II**.
-For HoMM3 it supports the following versions/expansions: 
-  - Base, AKA: Restoration of Erathia
-  - Armageddon's Blade
-  - Shadow of Death 
-  - and Horn of the Abyss (HotA) (v1.8.1)
-  - Heroes Chronicles. *Note that this is entirely speculative and extracted from the work of Erki Suurjaak on h3sed, and only works for a limited subset of entities (heroes and towns), as I do not own a copy of the game.*
+A Windows desktop savegame editor for classic games.
 
-For HoMM2:
-  - Base, AKA: The Succession Wars
-  - The Price of Loyalty.
+| Game | What versions are supported |
+|---|---|
+| **Heroes of Might and Magic III** | Restoration of Erathia, Armageddon's Blade, The Shadow of Death, Horn of the Abyss (HotA, v1.8.1) and, in part, Heroes Chronicles |
+| **Heroes of Might and Magic II** | The Succession Wars and The Price of Loyalty |
+| **Death Rally** (1996) | The full game and the shareware release |
 
-With Siniskalc you can edit Heroes (skills, armies, spells, artifacts), Towns (buildings, garrisons, spells), Players (resources, mines, dwellings) and more!
+With Siniskalc, in Heroes of Might and Magic III and II you can edit Heroes (skills, armies, spells, artifacts), Towns (buildings, garrisons, spells), Players (resources, mines, dwellings) and the map.
+
+In Death Rally you can edit the player and the rivals (cars, upgrades, colours, points, cash, black-market items).
 See [Features](#features) for an expanded list.
 
-All the common savefile types used by the 2 titles are supported, for single player and hotseat sessions: `.GM1`, `.GM*`, `.GX1`, `.GX*`, `.CGM` etc.
+All the common savefile types of the games are supported:
+  - HoMM3 and HoMM2, for single player and hotseat sessions: `.GM1`, `.GM*`, `.GX1`, `.GX*`, `.CGM` etc.
+  - Death Rally: `DR.SG0` to `DR.SG7`, and `DR.SW0` to `DR.SW7` of the shareware release.
 
-Saves have been tested with Horn of The Abyss version 1.8.1, HoMM3 Complete and HoMM2 Complete from gog.com
+Saves have been tested with Horn of The Abyss version 1.8.1, HoMM3 Complete and HoMM2 Complete from gog.com, and with Death Rally from Steam.
+
+*Heroes Chronicles support is entirely speculative and extracted from the work of Erki Suurjaak on h3sed, and only works for a limited subset of entities (heroes and towns), as I do not own a copy of the game.*
 
 ## Features
 
-Siniskalc lets you edit many of the entities in a HoMM2 and HoMM3 savegame. They are all modelled in an easy-to-navigate UI that tracks all the pending changes and allows undo/redoing.
+### In every game
+
+Every game is modelled in an easy-to-navigate UI that tracks all the pending changes and allows undo/redoing.
+
+* A navigation tree of what the savegame holds, with a search box, and a page for each thing you can edit.
+* Pending-changes list showing every byte-level change before saving, undo, and revert all.
+* Recent files menu, with a list for each game.
+* Backup of the savegame before each save (on by default, numbered, see **Settings**).
+* Advanced mode (**Settings... > Tools > Advanced mode**): a raw hex editor page for anything the editor does not model yet, and the Advanced menu to export the save bytes to a file and load them back, useful for diffing saves.
+
+### Heroes of Might and Magic III and II
+
+Siniskalc lets you edit many of the entities in a HoMM2 and HoMM3 savegame.
 
 The left-hand navigation tree shows the **game**, then one node per **player**, each with a *Heroes*, *Towns*, *Mines* and *Dwellings* group (where it applies), then **Neutral** (what nobody owns, including the heroes the game keeps out of play) and the **Map**.
-A non extensive list of entities extracted from the save files:
+Some of what the editor reads and edits:
 
 **Game overview**
 * Map and game setup information read from the save (difficulty, game date, player control, and so on).
@@ -58,21 +72,35 @@ A non extensive list of entities extracted from the save files:
 * HoMM3 adventure-map Black Market stock under **Map > Merchants**.
 * Creature banks (Dragon Utopias, Cyclops Stockpiles, Dwarven Treasuries, Imp Caches, Medusa Stores and Naga Banks) under **Map > Creature banks**: rewards, guards, defeated state. 
 
-**Editing**
-* Pending-changes list showing every byte-level change before saving, undo, and revert all.
-* Recent files menu.
-* Backup of the savegame before each save (on by default, numbered, see **Settings**).
-* Advanced mode (**Settings... > Tools > Advanced mode**): a raw hex editor page for anything the editor does not model yet, and the Advanced menu to export the save bytes to a file and load them back, useful for diffing saves.
+### Death Rally
+
+The navigation tree lists the player and the 19 rivals in the order of the standings, each with its rank and the colour of its car.
+
+**Savegame**
+* The name of the slot and the difficulty of the career.
+* The standings, with a link to each driver.
+* **Drive the Adversary's car next race**: arranges the standings so that the game gives you the end-game boss's car for one race.
+
+**Player**
+* Name, car, colour (picked from the game's own paint strip) and damage.
+* Engine, tire and armor upgrades, within what each car takes.
+* Cash, points, wins and races, total income.
+* Black-market items: mines (up to 32, instead of the standard 8), spikes, rocket fuel and sabotage.
+
+**Rivals**
+* Name, car, upgrades, colour and points.
+
+### Guides
 
 New to the editor?
-Read the [user guide](docs/USER_GUIDE.md); it is also behind **Help > User guide** (F1).
+Read the [user guide](docs/USER_GUIDE.md); **Help > User guide** (F1) opens it on GitHub. What the pages of each game hold is in the guides of [Heroes of Might and Magic III and II](docs/homm2_3/USER_GUIDE_HOMM.md) and of [Death Rally](Siniskalc.DeathRally/docs/USER_GUIDE_DEATH_RALLY.md).
 
-See [FUTURE_WORK.md](docs/FUTURE_WORK.md) for what is planned.
+See [CHANGELOG.md](CHANGELOG.md) for what each release added, and [FUTURE_WORK.md](docs/FUTURE_WORK.md) and [FUTURE_WORK_HOMM.md](docs/homm2_3/FUTURE_WORK_HOMM.md) for what is planned.
 
 ## How? Download and run
 
 Download the latest zip from the Releases section of the repository, unzip it anywhere and run `Siniskalc.exe`.
-Keep the shipped `GameData` folders beside the executable; they contain the entity definitions required at startup.
+Keep the shipped `GameData` folders beside the executable; they contain the entity definitions of the Heroes of Might and Magic games, required at startup.
 No installation needed, but it requires the [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) (x64).
 
 ## Before you start - Warning!
@@ -84,16 +112,16 @@ No installation needed, but it requires the [.NET 8 Desktop Runtime](https://dot
 
 > This can be turned off under **Settings... > Saving > Back up on save**.
 
-### Game entity definitions
+### Game entity definitions (Heroes of Might and Magic)
 
-Siniskalc makes modelling of additional in-game entities not yet known by the editor possible: standard game entities are supplied as JSON in `GameData\Homm2` and `GameData\Homm3`. Keep these folders with the executable when distributing or moving it! 
+Siniskalc makes modelling of additional in-game entities not yet known by the editor possible: standard game entities of HoMM2 and HoMM3 are supplied as JSON in `GameData\Homm2` and `GameData\Homm3`. Keep these folders with the executable when distributing or moving it! 
 
 Definitions are loaded once at startup: after editing them, restart the editor to apply changes. Missing or invalid definitions stop startup, and the application will show an error identifying the file.
 
 If you want to add entities, do note that you must know the matching byte codes. You should be able to use Siniskalc's built-in hex viewer to see them (example: Load a save file with an unknown creature on a hero, check the hex for the hero's army, figure out the code of the unknown creature, update the JSON file, restart the editor, reload the file).
 
-See [Standard game definitions](docs/SINISKALC_ARCHITECTURE.md#standard-game-definitions) for the architecture and boundaries.
-See [Editing game definitions](docs/GAME_DEFINITIONS.md) for file formats, version inheritance and adding a faction.
+See [Standard game definitions](docs/homm2_3/SINISKALC_HOMM2_3_ARCHITECTURE.md#standard-game-definitions) for the architecture and boundaries.
+See [Editing game definitions](docs/homm2_3/GAME_DEFINITIONS.md) for file formats, version inheritance and adding a faction.
 
 ## Troubleshooting
 
@@ -105,7 +133,7 @@ See [Editing game definitions](docs/GAME_DEFINITIONS.md) for file formats, versi
 
 ## Who is this for
 
-Players, map creators and tinkerers in general.
+Players, map creators, modders and tinkerers who want to change a savegame without a hex editor, and to see exactly what changed before they save.
 
 ## Why
 
@@ -115,14 +143,15 @@ I couldn't find an editor that supported all of the features I wanted, nor as a 
 
 Siniskalc offers features to make further development easier and to even allow edits beyond the scope of the tool, with an HEX view of the entire file and of modelled entities, and the ability to export and import the entire savegame as a binary file.
 
-I would like to add support other games, and for Siniskalc to be easily extensible.
+Siniskalc is meant to be easily extensible, and to support other games: Death Rally is the first one outside the Heroes series, and I would like to add more.
 
 ## Contributor info: How it works
 
-The editing model is layered: a save is split into chunks (heroes, players, castles, ...), each deserialised into an immutable model.
+The editing model is layered and the same for every game: a save is split into chunks (heroes, players, castles, drivers, ...), each deserialised into an immutable model.
 Edits go through an *edit session* that records pending changes against the original bytes, and only those bytes are patched on save, so unknown parts of the file are left untouched.
+The engine and the shell know no game; each game is a project of its own that plugs into them, and the Heroes of Might and Magic games share two libraries between them. "Adding a game" in `docs/SINISKALC_ARCHITECTURE.md` says what a new game supplies.
 
-See `CLAUDE.md` for the repo rules and `docs/SINISKALC_ARCHITECTURE.md` for how the view models, models and edit sessions fit together.
+See `CLAUDE.md` for the repo rules and `docs/SINISKALC_ARCHITECTURE.md` for how the view models, models and edit sessions fit together (`docs/homm2_3/SINISKALC_HOMM2_3_ARCHITECTURE.md` for what the Heroes of Might and Magic editors add).
 
 ## Building
 
@@ -133,25 +162,18 @@ dotnet build Siniskalc.sln
 dotnet test Siniskalc.sln --artifacts-path .artifacts
 ```
 
-## Documents summary
-
-For a comprehensive list of what's been built, check  `CHANGELOG.md`, for how, check `docs/SINISKALC_ARCHITECTURE.md`, for what is known re: save formats etc. check `docs/KNOWLEDGE_BASE.md`. What is shared between the games and what is kept apart is in `.claude/agents/game-reconciler.md`. 
-
 ## Feature requests, feedback, bug reports
 
 If you need any feature, want to share feedback, report a bug, feel free to open an [issue](https://github.com/dimif/Siniskalc/issues) .
 
 ## Contributing
 
-* **Read list**: [`CLAUDE.md`](CLAUDE.md) has the repo rules. [`docs/SINISKALC_ARCHITECTURE.md`](docs/SINISKALC_ARCHITECTURE.md) shows how the projects, edit sessions, models and view models fit together.
-* **Where to start**: [`docs/FUTURE_WORK.md`](docs/FUTURE_WORK.md) lists open work and the saves that would settle open questions.
-* **Finding a new field in a savefile**: see [`docs/FUTURE_WORK.md`](docs/FUTURE_WORK.md) for the saves that would settle open questions, [`docs/LOCATING_ENTITIES.md`](docs/LOCATING_ENTITIES.md) for how things are located, and
-  [`docs/KNOWLEDGE_BASE.md`](docs/KNOWLEDGE_BASE.md) for what is already known. Record new findings there.
+* **Read list**: [`CLAUDE.md`](CLAUDE.md) has the repo rules for every game, and [`docs/homm2_3/RULES_HOMM.md`](docs/homm2_3/RULES_HOMM.md) those of the Heroes of Might and Magic projects. [`docs/SINISKALC_ARCHITECTURE.md`](docs/SINISKALC_ARCHITECTURE.md) shows how the projects, edit sessions, models and view models fit together; [`docs/homm2_3/SINISKALC_HOMM2_3_ARCHITECTURE.md`](docs/homm2_3/SINISKALC_HOMM2_3_ARCHITECTURE.md) has what the Heroes of Might and Magic editors add, [`docs/homm2_3/SHARING_DECISIONS.md`](docs/homm2_3/SHARING_DECISIONS.md) what those games share and what is kept apart, and [`Siniskalc.DeathRally/README.md`](Siniskalc.DeathRally/README.md) covers Death Rally.
+* **Where to start**: [`docs/FUTURE_WORK.md`](docs/FUTURE_WORK.md) lists the open work on the editor, and [`docs/homm2_3/FUTURE_WORK_HOMM.md`](docs/homm2_3/FUTURE_WORK_HOMM.md) the open work on the Heroes of Might and Magic games and the saves that would settle open questions.
+* **Finding a new field in a savefile**: [`docs/homm2_3/LOCATING_ENTITIES.md`](docs/homm2_3/LOCATING_ENTITIES.md) says how things are located and [`docs/homm2_3/KNOWLEDGE_BASE.md`](docs/homm2_3/KNOWLEDGE_BASE.md) what is already known; record new findings there (Death Rally's go in [`Siniskalc.DeathRally/README.md`](Siniskalc.DeathRally/README.md)). [`docs/homm2_3/FUTURE_WORK_HOMM.md`](docs/homm2_3/FUTURE_WORK_HOMM.md) lists the saves that would settle open questions.
 * **Test savegames**: name and place them by [`TestData/README.md`](TestData/README.md) and add a row to the README of their folder.
 * **Errors and logging**: see [`docs/ERROR_MODEL.md`](docs/ERROR_MODEL.md) and [`docs/LOGGING.md`](docs/LOGGING.md) (the logger, the levels, `serilog.json`).
 * **Before opening a PR**: run the whole suite (`dotnet test`); if the editor is running and locks the build output, add `--artifacts-path <another folder>`. Note user-visible changes in [`CHANGELOG.md`](CHANGELOG.md).
-
-Write established facts in `KNOWLEDGE_BASE.md`.
 
 ## Credits and acknowledgements
 
@@ -172,6 +194,9 @@ Write established facts in `KNOWLEDGE_BASE.md`.
 
 Heroes of Might and Magic is a trademark of Ubisoft.
 This project is not affiliated with or endorsed by Ubisoft.
+
+Death Rally is a trademark of Remedy Entertainment.
+This project is not affiliated with or endorsed by Remedy Entertainment or Apogee.
 
 ## License
 

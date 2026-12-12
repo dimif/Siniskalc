@@ -4,6 +4,7 @@ namespace Siniskalc.Tests.Integration
     using Microsoft.Extensions.Logging.Abstractions;
     using Siniskalc.Core.Data;
     using Siniskalc.Core.Runtime;
+    using Siniskalc.DeathRally.ViewModels;
     using Siniskalc.Homm2.ViewModels;
     using Siniskalc.Homm3.ViewModels;
     using Siniskalc.Wpf.ViewModels;
@@ -33,11 +34,11 @@ namespace Siniskalc.Tests.Integration
         public void DeleteFolder() => Directory.Delete(this.folder, recursive: true);
 
         [Test]
-        public void TheShellStartsOnTheFirstGameAndKnowsBoth()
+        public void TheShellStartsWithoutAGameAndKnowsTheThreeGames()
         {
-            Assert.That(this.shell.Modules.Select(m => m.Name), Is.EqualTo(new[] { "Heroes of Might and Magic III", "Heroes of Might and Magic II" }));
+            Assert.That(this.shell.Modules.Select(m => m.Name), Is.EqualTo(new[] { "Heroes of Might and Magic III", "Heroes of Might and Magic II", "Death Rally" }));
             Assert.That(this.shell.Title, Is.EqualTo("Siniskalc - Save game editor"));
-            Assert.That(this.shell.OpenFilter, Does.StartWith("Savegames |*.CGM;*.GM*;*.GM?;*.GX?|"));
+            Assert.That(this.shell.OpenFilter, Does.StartWith("Savegames |*.CGM;*.GM*;*.GM?;*.GX?;*.SG?;*.SW?|"));
         }
 
         [Test]
@@ -62,6 +63,20 @@ namespace Siniskalc.Tests.Integration
             Assert.That(this.shell.Title, Does.StartWith("Siniskalc - Heroes of Might and Magic III"));
             Assert.That(this.shell.CurrentModule, Is.SameAs(this.services.Homm3));
             Assert.That(this.shell.Editor, Is.InstanceOf<Homm3EditorViewModel>());
+        }
+
+        [Test]
+        public void OpeningADeathRallySavegameAfterAHeroes3OneSwitchesTheTitleAndTheEditorToThoseOfTheGame()
+        {
+            var save = Saves.DeathRally();
+            this.shell.LoadGame(Saves.Homm3());
+
+            this.shell.LoadGame(save);
+
+            Assert.That(this.shell.Title, Is.EqualTo($"Siniskalc - Death Rally - {Path.GetFullPath(save)}"));
+            Assert.That(this.shell.CurrentModule, Is.SameAs(this.services.DeathRally));
+            Assert.That(this.shell.Editor, Is.InstanceOf<DeathRallyEditorViewModel>());
+            Assert.That(this.shell.Editor.Catalogs, Is.Empty);
         }
 
         [Test]

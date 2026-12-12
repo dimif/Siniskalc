@@ -108,7 +108,7 @@ namespace Siniskalc.Homm3.Tests
             var recentFiles = CreateRecentFiles();
             var shownMessages = messages ?? CancellingMessages();
             var files = new SavegameFileCommands(recentFiles, new Mock<IFileDialogs>().Object, shownMessages);
-            return new ShellWindow(new RecentFilesMenuViewModel(recentFiles), launcher ?? new ShellUrlLauncher(_ => { }), About, Help, shownMessages, files) { DataContext = shell };
+            return new ShellWindow(new RecentFilesMenuViewModel(recentFiles, shell.Modules), launcher ?? new ShellUrlLauncher(_ => { }), About, Help, shownMessages, files) { DataContext = shell };
         }
 
         private static IMessageService CancellingMessages()

@@ -12,9 +12,9 @@ namespace Siniskalc.Wpf.Tests.ViewModels
     [Category(TestKinds.Unit)]
     internal sealed class NavNodeViewModelTests
     {
-        private static NavNodeViewModel Node(string title, NavNodeKind kind = NavNodeKind.Group, Action<NavNodeViewModel>? onSelected = null, params NavNodeViewModel[] children)
+        private static NavNodeViewModel Node(string title, NavNodeKind? kind = null, Action<NavNodeViewModel>? onSelected = null, params NavNodeViewModel[] children)
         {
-            var node = new NavNodeViewModel(title, "sub", "#FF0000", kind, onSelected: onSelected);
+            var node = new NavNodeViewModel(title, "sub", "#FF0000", kind ?? NavNodeKind.Group, onSelected: onSelected);
             foreach (var child in children)
             {
                 node.Children.Add(child);
@@ -33,20 +33,11 @@ namespace Siniskalc.Wpf.Tests.ViewModels
         [Test]
         public void ANodeShowsWhatItWasGivenAndStartsVisibleAndNotSelectedOrExpanded()
         {
-            var node = new NavNodeViewModel("Orrin", "Knight", "#0000FF", NavNodeKind.Hero, 4, 2);
+            var node = new NavNodeViewModel("Orrin", "Knight", "#0000FF", TestNavNodeKinds.Hero, 4, 2);
 
-            Assert.That((node.Title, node.Subtitle, node.ColorHex, node.Kind, node.Index, node.Tab), Is.EqualTo(("Orrin", "Knight", "#0000FF", NavNodeKind.Hero, 4, 2)));
+            Assert.That((node.Title, node.Subtitle, node.ColorHex, node.Kind, node.Index, node.Tab), Is.EqualTo(("Orrin", "Knight", "#0000FF", TestNavNodeKinds.Hero, 4, 2)));
             Assert.That((node.IsVisible, node.IsSelected, node.IsExpanded, node.HasChanges), Is.EqualTo((true, false, false, false)));
             Assert.That(node.Children, Is.Empty);
-        }
-
-        [Test]
-        public void ANodeIsAHeroOrACastleByItsKind()
-        {
-            Assert.That(Node("a", NavNodeKind.Hero).IsHero, Is.True);
-            Assert.That(Node("a", NavNodeKind.Hero).IsCastle, Is.False);
-            Assert.That(Node("a", NavNodeKind.Castle).IsCastle, Is.True);
-            Assert.That(Node("a", NavNodeKind.Player).IsHero, Is.False);
         }
 
         [Test]
@@ -154,6 +145,18 @@ namespace Siniskalc.Wpf.Tests.ViewModels
             tree.ApplyFilter(" RED ");
 
             Assert.That(tree.Children.Select(c => (c.Title, c.IsVisible)), Is.EqualTo(new[] { ("Red", true), ("Blue", false) }));
+        }
+
+        [Test]
+        public void AFilterAlsoFindsANodeByItsKeywordsWhichItsTitleDoesNotHold()
+        {
+            var tree = Node("Drivers", children: [Node("Jane"), Node("Duke")]);
+            var jane = new NavNodeViewModel("Jane", "you", "#000000", TestNavNodeKinds.Hero) { Keywords = "Vagabond" };
+            tree.Children[0] = jane;
+
+            tree.ApplyFilter("vaga");
+
+            Assert.That(tree.Children.Select(c => (c.Title, c.IsVisible)), Is.EqualTo(new[] { ("Jane", true), ("Duke", false) }));
         }
 
         [Test]

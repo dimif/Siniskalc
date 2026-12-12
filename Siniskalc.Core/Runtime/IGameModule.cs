@@ -9,9 +9,25 @@
     public interface IGameModule<out TEditor>
     {
         /// <summary>
+        /// Gets the stable identifier of the game, such as <c>homm3</c>. It keys what the settings keep per game (the recent files), so it
+        /// never changes once released, and no two games share one.
+        /// </summary>
+        string Id { get; }
+
+        /// <summary>
         /// Gets what the game is called, for the title of the window.
         /// </summary>
         string Name { get; }
+
+        /// <summary>
+        /// Gets the short name of the game, such as <c>HoMM3</c>, for the headers of the recent files menu.
+        /// </summary>
+        string ShortName { get; }
+
+        /// <summary>
+        /// Gets what the About window says about the game: the application lists its games there, and each links to this.
+        /// </summary>
+        GameAbout About { get; }
 
         /// <summary>
         /// Gets the file types to offer when opening a savefile of the game, as a Windows file dialog filter entry (<c>"*.GM1;*.GM2"</c>, no
@@ -45,7 +61,7 @@
 
         /// <summary>
         /// Tells whether the game can list a savegame with this file name (the name with its extension, no folder): <c>null</c> when it can,
-        /// else what is wrong, in a sentence for the user. Used before the game is saved to a new file. Any name is fine by default.
+        /// else what is wrong, in a sentence for the user. Used before the game is saved to a new file: the user is told and may save under the name all the same. Any name is fine by default.
         /// </summary>
         /// <param name="fileName">The file name with its extension, without a folder.</param>
         /// <returns><see langword="null"/> if the name is fine; otherwise a sentence for the user saying what is wrong.</returns>

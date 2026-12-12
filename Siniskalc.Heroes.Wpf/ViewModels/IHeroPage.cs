@@ -1,6 +1,7 @@
 ﻿namespace Siniskalc.Heroes.Wpf.ViewModels
 {
     using Siniskalc.Heroes.ViewModels;
+    using Siniskalc.Wpf.ViewModels;
 
     /// <summary>
     /// The page of a hero in any game: its name and colour, a line under the name, the tab shown, its owner, and Reset. A game's page adds

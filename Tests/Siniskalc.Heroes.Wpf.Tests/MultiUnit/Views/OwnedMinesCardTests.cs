@@ -10,6 +10,7 @@ namespace Siniskalc.Heroes.Wpf.Tests.MultiUnit.Views
     using Siniskalc.Heroes.Wpf.Tests.ViewModels;
     using Siniskalc.Heroes.Wpf.ViewModels;
     using Siniskalc.Heroes.Wpf.Views;
+    using Siniskalc.Tests.Common;
 
     /// <summary>
     /// Tests what the card of the mines of one owner shows, over a page of a made-up game: a card whose template did not apply is empty and
@@ -76,10 +77,10 @@ namespace Siniskalc.Heroes.Wpf.Tests.MultiUnit.Views
 
             using var hosted = ShowOutsideAdvancedMode(card);
 
-            var texts = WpfTestApplication.Descendants<TextBlock>(card).Where(t => t.IsVisible).Select(t => t.Text).ToList();
+            var texts = VisualTree.Descendants<TextBlock>(card).Where(t => t.IsVisible).Select(t => t.Text).ToList();
             Assert.That(texts, Is.SupersetOf(new[] { "Mines", "Who owns each mine this player owns.", "Guard (read-only)", "Wood", "Ore", "The guard of the picked mine" }));
             Assert.That(texts, Has.None.EqualTo("Gold").And.None.EqualTo("Crystal"), "the mines of other owners are not listed");
-            Assert.That(WpfTestApplication.Descendants<ComboBox>(card).Count(c => c.IsVisible), Is.EqualTo(2), "one owner picker for each mine of the owner");
+            Assert.That(VisualTree.Descendants<ComboBox>(card).Count(c => c.IsVisible), Is.EqualTo(2), "one owner picker for each mine of the owner");
             Assert.That(texts, Has.None.EqualTo("Level"), "a card that does not show the level has no level column");
             Assert.That(texts, Has.None.EqualTo("Hex: the bytes of the mine that is picked"), "the bytes are hidden outside the advanced mode");
         }
@@ -89,9 +90,9 @@ namespace Siniskalc.Heroes.Wpf.Tests.MultiUnit.Views
         {
             var card = new OwnedMinesCard { DataContext = new Page(TestColor.Red), ShowLevel = true };
 
-            using var hosted = WpfTestApplication.Show(card);
+            using var hosted = VisualTree.Show(card);
 
-            var texts = WpfTestApplication.Descendants<TextBlock>(card).Where(t => t.IsVisible).Select(t => t.Text).ToList();
+            var texts = VisualTree.Descendants<TextBlock>(card).Where(t => t.IsVisible).Select(t => t.Text).ToList();
             Assert.That(texts, Does.Contain("Level"));
         }
 
@@ -108,7 +109,7 @@ namespace Siniskalc.Heroes.Wpf.Tests.MultiUnit.Views
             window.DataContext = new { IsAdvancedMode = true };
             Idle();
             Assert.That(page.AskedBytes, Is.EqualTo(new[] { 0 }));
-            Assert.That(WpfTestApplication.Descendants<TextBlock>(card).Where(t => t.IsVisible).Select(t => t.Text), Does.Contain("Hex: the bytes of the mine that is picked"));
+            Assert.That(VisualTree.Descendants<TextBlock>(card).Where(t => t.IsVisible).Select(t => t.Text), Does.Contain("Hex: the bytes of the mine that is picked"));
 
             page.Mines.PickMine(2);
             Idle();

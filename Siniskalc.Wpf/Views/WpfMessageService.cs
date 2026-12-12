@@ -43,6 +43,9 @@
             _ => MessageAnswer.Cancel,
         };
 
+        /// <inheritdoc/>
+        public bool Confirm(string title, string message) => Show(title, message, MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes;
+
         private static Window? OwnerWindow()
         {
             var application = Application.Current;

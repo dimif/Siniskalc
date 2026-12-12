@@ -3,6 +3,7 @@
     using System.Collections.Generic;
     using System.Linq;
     using Siniskalc.Core.Data;
+    using Siniskalc.Heroes.Data;
 
     /// <summary>
     /// Describes where each known field lives in the record of a mine, using the offsets of <see cref="MineLayout"/>.
@@ -30,8 +31,8 @@
 
         private static ByteRegion Slots(string name, int start, int count, int size)
         {
-            var parts = Enumerable.Range(0, count).Select(i => new ByteRegion($"Slot {i + 1}", start + (i * size), size, ByteRegionKind.Creatures, name)).ToList();
-            return new ByteRegion(name, start, count * size, ByteRegionKind.Creatures, null, null, parts);
+            var parts = Enumerable.Range(0, count).Select(i => new ByteRegion($"Slot {i + 1}", start + (i * size), size, HeroesByteRegionKinds.Creatures, name)).ToList();
+            return new ByteRegion(name, start, count * size, HeroesByteRegionKinds.Creatures, null, null, parts);
         }
     }
 }

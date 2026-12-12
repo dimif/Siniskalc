@@ -16,6 +16,7 @@
         private ShellViewModel shell = null!;
         private readonly List<string> warnings = [];
         private string? nextPath;
+        private bool saveAnyway;
         private SavegameFileCommands commands = null!;
 
         [SetUp]
@@ -29,7 +30,7 @@
             var dialogs = new Mock<IFileDialogs>();
             dialogs.Setup(d => d.PickFileToSave(It.IsAny<string>(), It.IsAny<string?>(), It.IsAny<string?>())).Returns(() => this.nextPath);
             var messages = new Mock<IMessageService>();
-            messages.Setup(m => m.ShowWarning(It.IsAny<string>(), It.IsAny<string>())).Callback<string, string>((_, message) => this.warnings.Add(message));
+            messages.Setup(m => m.Confirm(It.IsAny<string>(), It.IsAny<string>())).Callback<string, string>((_, message) => this.warnings.Add(message)).Returns(() => this.saveAnyway);
             messages.Setup(m => m.AskYesNoCancel(It.IsAny<string>(), It.IsAny<string>())).Returns(MessageAnswer.No);
             this.commands = new SavegameFileCommands(this.services.RecentFiles, dialogs.Object, messages.Object);
             this.shell.LoadGame(Saves.BrokenAllianceSave(5));
@@ -50,7 +51,7 @@
         [TestCase("my save.GM1")]
         [TestCase(".GM1")]
         [TestCase("sa+e.GM1")]
-        public void NamesTheGameDoesNotListAreRefusedWithAReason(string name) =>
+        public void NamesTheGameDoesNotListGetAReason(string name) =>
             Assert.That(this.services.Module.ValidateSavegameName(name), Does.Contain("would not show in the game"));
 
         [Test]
@@ -58,9 +59,10 @@
             Assert.That(this.services.Module.ValidateSavegameName("ABCDEFGH.GM1"), Is.Null);
 
         [Test]
-        public void SaveAsWithALongNameWarnsAndWritesNothing()
+        public void SaveAsWithALongNameSaysTheGameWouldNotListItAndWritesNothingWhenTheAnswerIsNo()
         {
             this.nextPath = Path.Combine(this.folder, "far_too_long_a_name.GM1");
+            this.saveAnyway = false;
 
             var saved = this.commands.SaveAs(this.shell);
 
@@ -68,6 +70,19 @@
             Assert.That(File.Exists(this.nextPath), Is.False);
             Assert.That(this.warnings, Has.Count.EqualTo(1));
             Assert.That(this.warnings[0], Does.Contain("8"));
+        }
+
+        [Test]
+        public void SaveAsWithALongNameSavesUnderItWhenTheAnswerIsYes()
+        {
+            this.nextPath = Path.Combine(this.folder, "far_too_long_a_name.GM1");
+            this.saveAnyway = true;
+
+            var saved = this.commands.SaveAs(this.shell);
+
+            Assert.That(saved, Is.EqualTo(this.nextPath));
+            Assert.That(File.Exists(this.nextPath), Is.True);
+            Assert.That(this.warnings.Single(), Does.Contain("would not show in the game").And.Contain("Save under this name anyway?"));
         }
 
         [Test]

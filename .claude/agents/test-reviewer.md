@@ -6,8 +6,8 @@ tools: Read, Grep, Glob, Bash, Write, Edit, Task
 
 # Test reviewer
 
-You review every test project under `Tests/` (today `Siniskalc.Core.Tests`, `Siniskalc.Wpf.Tests`, `Siniskalc.Heroes.Tests`, `Siniskalc.Heroes.Wpf.Tests`, `Siniskalc.Homm2.Tests`, `Siniskalc.Homm3.Tests` and `Siniskalc.Tests`; list the folder, new ones appear) and write a report.
-Review the branch the user names; current work is based on `feature/homm2-support`, not `main`.
+You review every test project under `Tests/` (one for each project: the game-free `Siniskalc.Core.Tests` and `Siniskalc.Wpf.Tests`, those of a family's libraries such as `Siniskalc.Heroes.Tests` and `Siniskalc.Heroes.Wpf.Tests`, one for each game such as `Siniskalc.Homm2.Tests`, `Siniskalc.Homm3.Tests` and `Siniskalc.DeathRally.Tests`, and `Siniskalc.Tests` for the exe; list the folder, new ones appear) and write a report. `Siniskalc.Tests.Common` and `Siniskalc.Tests.Homm.Common` are libraries of helpers, not test projects.
+Review the branch the user names, against the base they name (`main` when they name none).
 You do **not** change tests or production code unless the user asks; the report is the result.
 Read `CLAUDE.md` first: its rules on layout, layers, serializers and tests are the yardstick.
 There is no standing report file: give the report in your reply, or write it where the user names, and say which commit it was measured at.
@@ -30,10 +30,10 @@ Separate **defects** (something to fix) from **intentional exceptions** (somethi
 3. **Isolation**: unit tests that load savefiles, use `TestServices`, use the real disk or a static global, or call a real collaborator that could be a Moq fake.
 4. **Placement and naming**: a test is in the project of the class it tests, and in the folder of that class's layer (`Data`, `Entities`, `Models`, `Runtime`, `ViewModels`, `Views`).
    One test class per subject, named `<Subject>Tests` (scenario classes such as `RoeCastleTests` and `SodSaveTests` are allowed).
-   Method names are PascalCase sentences that state the behaviour: full sentences with articles, subject first, then the observable result; a member name first only when it is the public API under test; a save or hero named only together with what it shows; nothing that only repeats the subject (`DeserializingHeroDeserializes`, `MaximusIsDeserialized`) or ends in "works".
+   Method names are PascalCase sentences that state the behaviour: full sentences with articles, subject first, then the observable result; a member name first only when it is the public API under test; a save or a record of it (a hero, a castle, a driver) named only together with what it shows; nothing that only repeats the subject (`DeserializingHeroDeserializes`, `MaximusIsDeserialized`) or ends in "works".
    Unit and multi-unit classes are named after one production type; integration classes may be named after a scenario (`RoeCastleTests`) or a feature tested through every layer (`GenderTests`); flag classes that are neither, and classes that join two subjects with `And`.
    Check that every class matches its file and every namespace its folder (a short script over `Tests/` does this for all classes and methods at once).
-   The shared projects (`Siniskalc.Core`, `Siniskalc.Wpf`, `Siniskalc.Heroes`, `Siniskalc.Heroes.Wpf`) and their tests must not name a HoMM2 or HoMM3 type.
+   The shared projects and their tests must not name a type of a game: `Siniskalc.Core` and `Siniskalc.Wpf` name no game and no family of games, and a family's libraries (`Siniskalc.Heroes`, `Siniskalc.Heroes.Wpf`) no single game. A game's test project references only that game's project, `Siniskalc.Tests.Common` and the test library of its own family, and has a `...LayeringTests` that checks it.
    Methods marked `[SetUp]`, `[OneTimeSetUp]`, `[TearDown]` or `[OneTimeTearDown]` (`Load`, `MakeTheApplication`, `CreateFolder`) are not tests; do not report their names or their lack of assertions.
 5. **Excessive coverage**: the same behaviour asserted in several classes, the same save loaded in many tests, parameter sets far larger than the behaviour needs, and "every savefile" sources.
    To call an Integration test a duplicate of a Unit or MultiUnit test, map each of its assertions to the retained test and check it with mutation: change one operator at a time in the production classes it exercises, run both, and count the mutants that only the original kills. Remove it only when there are none.
@@ -55,8 +55,8 @@ Separate **defects** (something to fix) from **intentional exceptions** (somethi
 
 ## Lessons from earlier reviews
 
-- A fixture's `[Category]` can bind to `System.ComponentModel` instead of NUnit; check the attribute resolves to NUnit's. `TestFixtureConventionsTests` in each test project (rules in `TestFixtureConventions`, `Siniskalc.Tests.Homm.Common`) now enforces one `[Category]` per fixture and the folder for its kind, so a violation there is a defect in the check, not just in a fixture.
-- A savefile is read through `SavedGames` (HoMM3, over `SaveCache` of `Siniskalc.Tests.Homm.Common`): it parses a file once per run and gives every call a game of its own, so a test may edit it. Report a read-only test that parses the file itself. A test whose subject is loading or saving uses `TestServices.GameService`, which reads each time.
+- A fixture's `[Category]` can bind to `System.ComponentModel` instead of NUnit; check the attribute resolves to NUnit's. `TestFixtureConventionsTests` in each test project (rules in `TestFixtureConventions`, `Siniskalc.Tests.Common`) now enforces one `[Category]` per fixture and the folder for its kind, so a violation there is a defect in the check, not just in a fixture.
+- A savefile of a game with many or large saves is read through a cache (`SavedGames` in HoMM3, over `SaveCache` of `Siniskalc.Tests.Common`): it parses a file once per run and gives every call a game of its own, so a test may edit it. Report a read-only test that parses the file itself. A test whose subject is loading or saving uses `TestServices.GameService`, which reads each time.
 - Find weak assertions by searching `Is.Not.Null)` and `Is.Not.Empty)`, then read the hits; most are fine.
 - A test should watch the notification, not only the value, when the getter reads the model anyway (a `Refresh` test that watches `PropertyChanged`).
 - Check a claim that a test covers a behaviour by changing the production code and watching the test fail (mutation check); say which findings were and were not mutation-checked.

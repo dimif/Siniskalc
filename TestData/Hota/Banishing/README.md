@@ -3,7 +3,7 @@
 A hotseat game in which Blue loses his last town, regains one, loses it again, and is banished after the 7 days.
 The other players are not touched.
 Used by `PlayerBanishingTests`, `BanishingViewModelTests` and `PlayerBytesLoaderTests`.
-Findings are in `docs/KNOWLEDGE_BASE.md` ("Players", byte 22).
+Findings are in `docs/homm2_3/KNOWLEDGE_BASE.md` ("Players", byte 22).
 
 The numbers follow the order the saves were made in.
 The ones the game wrote at the start of a day (`.GM2` autosaves) are named after the day of the game; the others were saved by hand at the moment the name says.

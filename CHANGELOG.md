@@ -3,7 +3,7 @@
 All notable changes to Siniskalc.
 Versions follow [Semantic Versioning](https://semver.org/); a release is made by pushing a tag `vMAJOR.MINOR.PATCH` (see `.github/workflows/release.yml`).
 
-## [Unreleased]
+## [2.1.0] - 2026-12-12
 
 - Siniskalc now edits **Death Rally** (1996) savegames (`DR.SG0` to `DR.SG7`, and `DR.SW0` to `DR.SW7` of the shareware release): the player's car, upgrades, colour, damage, cash, points, record and black-market items, and each rival's car, upgrades, colour and points; also the name of the slot and the difficulty of the career. In advanced mode a driver's page has a Hex tab with the bytes of its record. A button on the overview arranges the drivers so that the next race gives you the car of the Adversary, the end-game boss.
 - **Help > About** lists the games; each is a link to the legal notices of that game.

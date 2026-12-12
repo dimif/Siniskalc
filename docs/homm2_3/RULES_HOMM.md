@@ -11,7 +11,10 @@ See [SINISKALC_HOMM2_3_ARCHITECTURE.md](SINISKALC_HOMM2_3_ARCHITECTURE.md) for h
 
 - The root namespaces are `Siniskalc.Homm3`, `Siniskalc.Homm2`, `Siniskalc.Heroes` and `Siniskalc.Heroes.Wpf`.
 - **What the games of the series share, and no single game, lives in `Siniskalc.Heroes` (no UI) or `Siniskalc.Heroes.Wpf` (WPF).** Neither references a game's project (`HeroesLayeringTests` checks it).
-  A value goes there only when it means the same in every game (`Resource`, `GameDate`); a thing each game has its own set of (a colour, a faction, a skill) is an interface there (`IPlayerColor`, `IFaction`, ...) that each game implements with its own types (a colour or faction is an `AbstractEnumeration` class of the game; the owner of what no player has is the colour `Neutral` and a castle of no known faction has the faction `Neutral`, never `null`), and a page is made of the blocks of `Siniskalc.Heroes.Wpf` and binds to what `IPlayerPage` / `ICastlePage` say it has.
+  A value goes there only when it means the same in every game (`Resource`, `GameDate`).
+  A thing each game has its own set of (a colour, a faction, a skill) is an interface there (`IPlayerColor`, `IFaction`, ...) that each game implements with its own types.
+  The owner of what no player has is the colour `Neutral`, and a castle of no known faction has the faction `Neutral`, never `null`.
+  A page is made of the blocks of `Siniskalc.Heroes.Wpf` and binds to what `IPlayerPage` / `ICastlePage` say it has.
   Do not merge two games' tables (creatures, spells, artifacts) or enums (colours, skill levels) that differ in codes, sets or meaning.
   Add a type to the game's project (`Siniskalc.Homm3` or `Siniskalc.Homm2`) when it needs a layout, rule or entity of that game.
 - The wrappers of generic Core types that keep the game in their name are `Homm3Enumeration`, `Homm2EditSessions`, `Homm2PendingChangesFactory`, `Homm2SaveDocuments`, `Homm2ChunkKinds` and their HoMM3 counterparts; the entry points are `Homm2Module`/`Homm3Module`, `Homm2EditorViewModel`/`Homm3EditorViewModel` and `Homm2EditorView`/`Homm3EditorView`.
@@ -21,11 +24,10 @@ See [SINISKALC_HOMM2_3_ARCHITECTURE.md](SINISKALC_HOMM2_3_ARCHITECTURE.md) for h
 ## Layers
 
 - When a change in one part of a hero must change another (equipped artifacts change the spells a hero can cast and its skills), a reducer on `HeroModel` does it, so the model is never left half updated.
-- **View models and views never use byte chunks** (`HeroChunk`, `CastleChunk`, `PlayerChunk`, `BytesChunk`, `byte[]` of a savefile).
+- The chunks that view models never see (`CLAUDE.md`) are `HeroChunk`, `CastleChunk`, `PlayerChunk` and the other chunks of the games.
   They ask the collection classes (heroes by hero ID or name, castles, players by colour) for models.
 - The byte layouts are `HeroOffsets`, `CastleLayout`, `PlayerLayout` and the other `...Layout` classes of each game's `Data` folder.
-- When a field's byte can mean more than the model says (an unknown creature, an owner byte that is no colour, a flag that is any non-zero value), the serializer looks at the byte in the chunk and leaves it alone while the model does not disagree with what that byte reads as.
-- **A value the editor does not know never stops a load.** A deserializer reads a byte that is no known entity as the first known one (a hero class that is unknown reads as `Knight`, a facing that is no direction as `North`; for a colour or a faction that is none or unknown, as its `Neutral` member; `null` only for a value that really can be absent) and does not throw.
+- Where a byte holds something the editor does not know, `CLAUDE.md` says what the deserializer and the serializer do. In these games: an unknown hero class reads as `Knight`, a facing that is no direction as `North`, and an unknown colour or faction as its `Neutral` member.
 
 ## Dependencies
 

@@ -2,7 +2,7 @@
 
 Horn of the Abyss hotseat saves (`.GM2`) of the test map of `Mines` ("Island of HOTA tests 6p"). Red's Tazar flags the creature generators of the Castle faction one by one, from the guardhouse (level 1) to the portal of glory (level 7); Blue's Orrin follows a turn behind and flags to Blue what Tazar took.
 
-Result (`docs/KNOWLEDGE_BASE.md`, "Dwellings"): a two-byte count after the complete owner/guard table precedes 75-byte owner-first records. Owner is +0 (FF none, 0 Red, 1 Blue), object type +1, creature code byte +3 (0 Pikeman, 2 Archer, 4 Griffin, 6 Swordsman, ... 14 Centaur ...), uint32 stock +7, and tile +15..17. There are 62 records; the former 150-byte stride combined pairs and skipped every second dwelling. Read by `DwellingTests`.
+Result (`docs/homm2_3/KNOWLEDGE_BASE.md`, "Dwellings"): a two-byte count after the complete owner/guard table precedes 75-byte owner-first records. Owner is +0 (FF none, 0 Red, 1 Blue), object type +1, creature code byte +3 (0 Pikeman, 2 Archer, 4 Griffin, 6 Swordsman, ... 14 Centaur ...), uint32 stock +7, and tile +15..17. There are 62 records; the former 150-byte stride combined pairs and skipped every second dwelling. Read by `DwellingTests`.
 
 The 75 bytes describe owner-to-owner spacing, not the editable extent. Chunks contain only the 74 known payload bytes through the last guard count; the next byte can belong to another block's marker, as established on the Arts map. `DwellingFindingTests` also checks unchanged round trips across the save corpus.
 

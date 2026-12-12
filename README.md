@@ -10,7 +10,7 @@ A Windows desktop savegame editor for classic games.
 | **Heroes of Might and Magic II** | The Succession Wars and The Price of Loyalty |
 | **Death Rally** (1996) | The full game and the shareware release |
 
-With Siniskalc, in Heroes of Might and Magic III and II you can edit Heroes (skills, armies, spells, artifacts), Towns (buildings, garrisons, spells), Players (resources, mines, dwellings) and more!
+With Siniskalc, in Heroes of Might and Magic III and II you can edit Heroes (skills, armies, spells, artifacts), Towns (buildings, garrisons, spells), Players (resources, mines, dwellings) and the map.
 
 In Death Rally you can edit the player and the rivals (cars, upgrades, colours, points, cash, black-market items).
 See [Features](#features) for an expanded list.
@@ -25,7 +25,7 @@ Saves have been tested with Horn of The Abyss version 1.8.1, HoMM3 Complete and 
 
 ## Features
 
-### Game-agnostic
+### In every game
 
 Every game is modelled in an easy-to-navigate UI that tracks all the pending changes and allows undo/redoing.
 
@@ -40,7 +40,7 @@ Every game is modelled in an easy-to-navigate UI that tracks all the pending cha
 Siniskalc lets you edit many of the entities in a HoMM2 and HoMM3 savegame.
 
 The left-hand navigation tree shows the **game**, then one node per **player**, each with a *Heroes*, *Towns*, *Mines* and *Dwellings* group (where it applies), then **Neutral** (what nobody owns, including the heroes the game keeps out of play) and the **Map**.
-A non extensive list of entities extracted from the save files:
+Some of what the editor reads and edits:
 
 **Game overview**
 * Map and game setup information read from the save (difficulty, game date, player control, and so on).
@@ -93,9 +93,9 @@ The navigation tree lists the player and the 19 rivals in the order of the stand
 ### Guides
 
 New to the editor?
-Read the [user guide](docs/USER_GUIDE.md); it is also behind **Help > User guide** (F1). What the pages of each game hold is in the guides of [Heroes of Might and Magic III and II](docs/homm2_3/USER_GUIDE_HOMM.md) and of [Death Rally](Siniskalc.DeathRally/docs/USER_GUIDE_DEATH_RALLY.md).
+Read the [user guide](docs/USER_GUIDE.md); **Help > User guide** (F1) opens it on GitHub. What the pages of each game hold is in the guides of [Heroes of Might and Magic III and II](docs/homm2_3/USER_GUIDE_HOMM.md) and of [Death Rally](Siniskalc.DeathRally/docs/USER_GUIDE_DEATH_RALLY.md).
 
-See [FUTURE_WORK.md](docs/FUTURE_WORK.md) for what is planned for the editor, and [FUTURE_WORK_HOMM.md](docs/homm2_3/FUTURE_WORK_HOMM.md) for the Heroes of Might and Magic games.
+See [CHANGELOG.md](CHANGELOG.md) for what each release added, and [FUTURE_WORK.md](docs/FUTURE_WORK.md) and [FUTURE_WORK_HOMM.md](docs/homm2_3/FUTURE_WORK_HOMM.md) for what is planned.
 
 ## How? Download and run
 
@@ -133,7 +133,7 @@ See [Editing game definitions](docs/homm2_3/GAME_DEFINITIONS.md) for file format
 
 ## Who is this for
 
-Players, map creators, modders and tinkerers in general.
+Players, map creators, modders and tinkerers who want to change a savegame without a hex editor, and to see exactly what changed before they save.
 
 ## Why
 
@@ -162,25 +162,18 @@ dotnet build Siniskalc.sln
 dotnet test Siniskalc.sln --artifacts-path .artifacts
 ```
 
-## Documents summary
-
-For a comprehensive list of what's been built, check  `CHANGELOG.md`, for how, check `docs/SINISKALC_ARCHITECTURE.md`, for what is known re: save formats etc. check `docs/homm2_3/KNOWLEDGE_BASE.md` (HoMM2 and HoMM3) and `Siniskalc.DeathRally/README.md` (Death Rally). What is shared between the Heroes of Might and Magic games and what is kept apart is in `docs/homm2_3/SHARING_DECISIONS.md`. 
-
 ## Feature requests, feedback, bug reports
 
 If you need any feature, want to share feedback, report a bug, feel free to open an [issue](https://github.com/dimif/Siniskalc/issues) .
 
 ## Contributing
 
-* **Read list**: [`CLAUDE.md`](CLAUDE.md) has the repo rules for every game, and [`docs/homm2_3/RULES_HOMM.md`](docs/homm2_3/RULES_HOMM.md) those of the Heroes of Might and Magic projects. [`docs/SINISKALC_ARCHITECTURE.md`](docs/SINISKALC_ARCHITECTURE.md) shows how the projects, edit sessions, models and view models fit together; [`docs/homm2_3/SINISKALC_HOMM2_3_ARCHITECTURE.md`](docs/homm2_3/SINISKALC_HOMM2_3_ARCHITECTURE.md) has what the Heroes of Might and Magic editors add, and [`Siniskalc.DeathRally/README.md`](Siniskalc.DeathRally/README.md) has Death Rally.
+* **Read list**: [`CLAUDE.md`](CLAUDE.md) has the repo rules for every game, and [`docs/homm2_3/RULES_HOMM.md`](docs/homm2_3/RULES_HOMM.md) those of the Heroes of Might and Magic projects. [`docs/SINISKALC_ARCHITECTURE.md`](docs/SINISKALC_ARCHITECTURE.md) shows how the projects, edit sessions, models and view models fit together; [`docs/homm2_3/SINISKALC_HOMM2_3_ARCHITECTURE.md`](docs/homm2_3/SINISKALC_HOMM2_3_ARCHITECTURE.md) has what the Heroes of Might and Magic editors add, [`docs/homm2_3/SHARING_DECISIONS.md`](docs/homm2_3/SHARING_DECISIONS.md) what those games share and what is kept apart, and [`Siniskalc.DeathRally/README.md`](Siniskalc.DeathRally/README.md) covers Death Rally.
 * **Where to start**: [`docs/FUTURE_WORK.md`](docs/FUTURE_WORK.md) lists the open work on the editor, and [`docs/homm2_3/FUTURE_WORK_HOMM.md`](docs/homm2_3/FUTURE_WORK_HOMM.md) the open work on the Heroes of Might and Magic games and the saves that would settle open questions.
-* **Finding a new field in a savefile**: see [`docs/homm2_3/FUTURE_WORK_HOMM.md`](docs/homm2_3/FUTURE_WORK_HOMM.md) for the saves that would settle open questions, [`docs/homm2_3/LOCATING_ENTITIES.md`](docs/homm2_3/LOCATING_ENTITIES.md) for how things are located, and
-  [`docs/homm2_3/KNOWLEDGE_BASE.md`](docs/homm2_3/KNOWLEDGE_BASE.md) for what is already known. Record new findings there.
+* **Finding a new field in a savefile**: [`docs/homm2_3/LOCATING_ENTITIES.md`](docs/homm2_3/LOCATING_ENTITIES.md) says how things are located and [`docs/homm2_3/KNOWLEDGE_BASE.md`](docs/homm2_3/KNOWLEDGE_BASE.md) what is already known; record new findings there (Death Rally's go in [`Siniskalc.DeathRally/README.md`](Siniskalc.DeathRally/README.md)). [`docs/homm2_3/FUTURE_WORK_HOMM.md`](docs/homm2_3/FUTURE_WORK_HOMM.md) lists the saves that would settle open questions.
 * **Test savegames**: name and place them by [`TestData/README.md`](TestData/README.md) and add a row to the README of their folder.
 * **Errors and logging**: see [`docs/ERROR_MODEL.md`](docs/ERROR_MODEL.md) and [`docs/LOGGING.md`](docs/LOGGING.md) (the logger, the levels, `serilog.json`).
 * **Before opening a PR**: run the whole suite (`dotnet test`); if the editor is running and locks the build output, add `--artifacts-path <another folder>`. Note user-visible changes in [`CHANGELOG.md`](CHANGELOG.md).
-
-Write established facts in `docs/homm2_3/KNOWLEDGE_BASE.md` (Death Rally's are in `Siniskalc.DeathRally/README.md`).
 
 ## Credits and acknowledgements
 

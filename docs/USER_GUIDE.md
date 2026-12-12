@@ -5,7 +5,7 @@ Siniskalc edits savegames of several games. This page is about the editor itself
 - [Heroes of Might and Magic III and II](homm2_3/USER_GUIDE_HOMM.md): players, heroes, towns, mines, dwellings, the map, the standard game definitions.
 - [Death Rally](../Siniskalc.DeathRally/docs/USER_GUIDE_DEATH_RALLY.md): the drivers, their cars and upgrades, the black market and the Adversary's car.
 
-It needs Windows and the .NET 8 runtime; there is nothing to install, unzip a release and run `Siniskalc.exe`.
+It needs Windows and the .NET 8 Desktop Runtime. There is nothing to install: unzip a release and run `Siniskalc.exe`.
 
 ## Before you start: back up your saves
 
@@ -40,7 +40,7 @@ The portable ZIP does not register file associations with Windows.
 - **Edit > Undo** (Ctrl+Z) and **Redo** (Ctrl+Y) step through your edits.
 - **View > Pending changes** lists every value that differs from the file, before and after, each with an Undo button.
   Look at it before you save.
-- **View > View Artifacts...** and **View > View Creatures...** (the games that have them; Death Rally has neither, and hides the Catalogs menu) open a read-only list of every artifact or creature of the game, with the byte code the savefile uses (in hex, such as `0x2A`) left of the name. Search by name, effect, town or level as in the finders, or type a code (`2A`, `0x2A` or `42`) to find it. Nothing here changes the savegame. Both need a game to be open.
+- **View > View Artifacts...** and **View > View Creatures...** (the Heroes of Might and Magic games have them; Death Rally lists none) open a read-only list of every artifact or creature of the game, with the byte code the savefile uses (in hex, such as `0x2A`) left of the name. Search by name, effect, town or level as in the finders, or type a code (`2A`, `0x2A` or `42`) to find it. Nothing here changes the savegame. Both need a game to be open.
 - **Edit > Revert all changes** puts everything back to what the savegame had.
 
 ## Settings
@@ -115,8 +115,8 @@ Nothing that was edited is lost.
 - The save does not load: the editor says when the file is not a savegame of a game it knows, or is damaged.
   Check it is a real savegame (see the guide of the game for its file names) and not a map.
   Make a copy, then try again.
-- **File > Reload** is off for a game loaded from a dump until you save it, as a dump has no savegame to read again.
-- The game rejects or crashes on an edited save: restore a copy (`.bak`, `.bak1`, ... see [Backups](#backups)) and tell us what you changed.
+- **File > Reload** is disabled after **Advanced > Load save from bytes** until you save, because there is no savegame file to read again.
+- The game rejects or crashes on an edited save: restore a copy (`.bak`, `.bak1`, ... see [Backups](#backups)) and say what you changed when you report it.
 
 To report a problem use **Help > Report an issue**, or <https://github.com/dimif/Siniskalc/issues>.
 Say which game and version it is and what you did, and attach the savegame (or a dump from the Advanced menu) if you can.

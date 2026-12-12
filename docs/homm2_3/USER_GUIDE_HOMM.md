@@ -52,8 +52,7 @@ Besides the **Hex** tab on every player, hero and town:
 
 ## Things you may notice
 
-- Heroes, creatures or towns the editor does not know (from a mod or a newer version of the game) should still load.
-  They show up as the first entity in the game list (a hero class the editor does not know shows as Knight, the first hero class) and the file keeps its original byte until you change that field yourself.
+- Heroes, creatures or towns the editor does not know (from a mod or a newer version of the game) still load, as the first entity in the list (an unknown hero class shows as Knight); see [the user guide](../USER_GUIDE.md#things-you-may-notice).
 
 ## Troubleshooting
 

@@ -2,7 +2,7 @@
 
 Red's castle Ellesmere with the heroes Akka (id 211) and Oidana (id 199).
 Used by `HotaSleepGarrisonVisitingTests`.
-Findings are in `docs/KNOWLEDGE_BASE.md` ("Heroes", garrison, visit and swap).
+Findings are in `docs/homm2_3/KNOWLEDGE_BASE.md` ("Heroes", garrison, visit and swap).
 
 | Save | State | What it checks |
 |---|---|---|
